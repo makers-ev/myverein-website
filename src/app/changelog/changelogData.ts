@@ -703,8 +703,8 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
                 type: 'feature',
                 title: { de: 'Interessenten und Probetraining', en: 'Enquiries and trial sessions' },
                 description: {
-                    de: 'Auf der Vereinsseite können sich Interessierte melden, zum Beispiel für ein Probetraining. Der Vorstand führt die Anfragen in einer Liste mit Status und Notizen, pflegt eine Warteliste je Abteilung und macht aus einer Anfrage einen Aufnahmeantrag. Das Formular erscheint nur mit veröffentlichtem Datenschutzhinweis.',
-                    en: 'Interested people can get in touch on the club page, for example for a trial session. The board keeps the enquiries in a list with status and notes, maintains a waiting list per department and turns an enquiry into a membership application. The form only appears with a published privacy notice.',
+                    de: 'Auf der Vereinsseite können sich Interessierte melden, zum Beispiel für ein Probetraining. Der Vorstand führt die Anfragen in einer Liste mit Status und Notizen, pflegt eine Warteliste je Abteilung und übernimmt eine Anfrage als Mitglied ohne Konto. Das Formular erscheint nur mit veröffentlichtem Datenschutzhinweis.',
+                    en: 'Interested people can get in touch on the club page, for example for a trial session. The board keeps the enquiries in a list with status and notes, maintains a waiting list per department and takes an enquiry over as a member without an account. The form only appears with a published privacy notice.',
                 },
             },
             {
