@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react';
-import { ExternalLink, MapPin, Search, Users } from 'lucide-react';
+import { ExternalLink, MapPin, Search } from 'lucide-react';
 
 import ClubSearchResults from '@/components/publicClub/ClubSearchResults';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -99,11 +99,7 @@ export default function ClubSearchPage() {
         <>
             <section className="border-b border-hairline bg-primary-soft/60">
                 <div className="mx-auto max-w-3xl px-4 pb-10 pt-12 sm:px-6 sm:pb-14 sm:pt-16">
-                    <p className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-xs font-semibold text-primary-text shadow-card">
-                        <Users aria-hidden className="h-3.5 w-3.5" />
-                        {t('cs.eyebrow')}
-                    </p>
-                    <h1 className="mt-4 font-display text-4xl leading-[1.08] text-foreground sm:text-5xl">{t('cs.title')}</h1>
+                    <h1 className="font-display text-4xl leading-[1.08] text-foreground sm:text-5xl">{t('cs.title')}</h1>
                     <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">{t('cs.intro')}</p>
 
                     <form role="search" aria-label={t('cs.form.label')} onSubmit={onSubmit} className="mt-8 rounded-2xl bg-card p-4 shadow-card sm:p-5">
