@@ -1,37 +1,34 @@
 'use client';
 
 import Link from 'next/link';
+import { Search } from 'lucide-react';
 
 import { useLanguage } from '@/contexts/LanguageContext';
 
-import { Draw, Marker } from './Sketch';
+import { MK_BTN_ON_PRIMARY, MK_BTN_OUTLINE_ON_PRIMARY, MK_WRAP } from './Sketch';
 
+/** Last chapter: one dark card with the two ways in (found a club, find a club). */
 export default function Finale() {
     const { t } = useLanguage();
 
     return (
-        <section id="finale" className="border-t border-hairline" aria-labelledby="mk-finale-title">
-            <div className="mx-auto max-w-4xl px-4 py-24 text-center sm:px-6 sm:py-32">
-                <h2 id="mk-finale-title" className="font-display text-5xl leading-[1.05] text-foreground sm:text-6xl">
-                    {t('mk.finale.title.pre')} <Marker>{t('mk.finale.title.mark')}</Marker>
-                </h2>
-                {/* The last stroke of the whole page: a hand-drawn underline that finishes the picture. */}
-                <Draw
-                    paths={['M6 24 C60 8 140 32 230 14 C270 8 290 14 294 18', 'M240 34 C262 30 280 30 292 26']}
-                    viewBox="0 0 300 40"
-                    className="mx-auto mt-3 h-8 w-64 max-w-full sm:w-80"
-                    pathClassName="stroke-accent stroke-[3]"
-                    delay={3}
-                />
-                <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-muted-foreground">{t('mk.finale.body')}</p>
-                <div className="mt-8 flex flex-col items-center gap-3">
-                    <Link
-                        href="/contact#beta"
-                        className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-6 text-base font-medium text-primary-foreground transition-[filter,transform] hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-text"
-                    >
-                        {t('mk.finale.cta')}
-                    </Link>
-                    <p className="text-sm text-muted-foreground">{t('mk.finale.honest')}</p>
+        <section id="finale" aria-labelledby="mk-finale-title" className="pb-16 sm:pb-24">
+            <div className={MK_WRAP}>
+                <div className="rounded-[2rem] bg-primary px-6 py-16 text-center text-primary-foreground shadow-hero sm:px-12 sm:py-20">
+                    <h2 id="mk-finale-title" className="text-[2.5rem] font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-[3.5rem]">
+                        {t('mk.finale.title.pre')}
+                        <span className="block">{t('mk.finale.title.mark')}</span>
+                    </h2>
+                    <p className="mx-auto mb-8 mt-5 max-w-[35rem] text-lg sm:text-[1.1875rem]">{t('mk.finale.body')}</p>
+                    <div className="flex flex-wrap justify-center gap-3">
+                        <Link href="/login-signup" className={MK_BTN_ON_PRIMARY}>
+                            {t('mk.finale.cta')}
+                        </Link>
+                        <a href="#verein-finden" className={MK_BTN_OUTLINE_ON_PRIMARY}>
+                            <Search className="size-[1.125rem]" strokeWidth={1.7} aria-hidden="true" />
+                            {t('mk.hero.cta-find')}
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
