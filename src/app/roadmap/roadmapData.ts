@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { Boxes, FileText, IdCard, Languages, QrCode, ScanLine, Smartphone, Timer } from 'lucide-react';
+import { Boxes, FileSpreadsheet, FileText, IdCard, Languages, QrCode, ScanLine, Smartphone, Timer, TimerReset } from 'lucide-react';
 
 export type RoadmapStatus = 'planned' | 'in-progress' | 'done';
 
@@ -27,8 +27,8 @@ export interface RoadmapItem {
 }
 
 /**
- * The MyVerein roadmap, shown at /roadmap. Updated 2026-11-22: everything that
- * shipped (time tracking, member card, documents, public club page, club
+ * The MyVerein roadmap, shown at /roadmap. Updated 2026-11-28: everything that
+ * shipped (time tracking incl. fixing forgotten clock-outs, "Who is available?" while planning events, member card, documents, public club page, club
  * search, enquiries and trial sessions, sponsors, federation report, help
  * portal) moved to /features and /changelog. What remains are the honest
  * leftovers from the Feature List's "Weiterhin offen" sections. Nothing here
@@ -134,6 +134,38 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
         status: 'planned',
         period: 'Später',
         sortKey: 999006,
+    },
+    {
+        id: 'zeit-hilfe-app',
+        icon: TimerReset,
+        type: 'feature',
+        title: {
+            de: 'Hilfe bei hängenden Zeiteinträgen auch in der App',
+            en: 'Help with stuck time entries in the app too',
+        },
+        description: {
+            de: 'Hat jemand das Ausstempeln vergessen, kann der Vorstand den Eintrag heute nur auf der Website beenden oder ablehnen. In der App sieht er die Markierung, hat aber noch keine Aktion dafür.',
+            en: 'If someone forgot to clock out, the board can only end or reject the entry on the website today. In the app they see the mark but have no action for it yet.',
+        },
+        status: 'planned',
+        period: 'Später',
+        sortKey: 999007,
+    },
+    {
+        id: 'verbandsmeldung-ausbau',
+        icon: FileSpreadsheet,
+        type: 'feature',
+        title: {
+            de: 'Verbandsmeldung ausbauen',
+            en: 'Extend the federation report',
+        },
+        description: {
+            de: 'Die Verbandsmeldung gibt es heute als CSV auf der Website. Excel, ein festes Verbandsformat und die App sind noch nicht gebaut.',
+            en: 'The federation report is available as a CSV on the website today. Excel, a fixed federation format and the app are not built yet.',
+        },
+        status: 'planned',
+        period: 'Später',
+        sortKey: 999008,
     },
     {
         id: 'beitrittslink',
