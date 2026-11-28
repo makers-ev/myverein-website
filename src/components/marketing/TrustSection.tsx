@@ -31,10 +31,8 @@ export default function TrustSection() {
                 })}
             </ul>
 
-            <p className="mt-10 max-w-[45rem] text-sm">{t('mk.trust.honest')}</p>
-
             {consents.status === 'soon' && (
-                <p className="mt-4 max-w-[45rem] rounded-2xl border border-dashed border-primary-foreground/60 px-5 py-4 text-sm">
+                <p className="mt-10 max-w-[45rem] rounded-2xl border border-dashed border-primary-foreground/60 px-5 py-4 text-sm">
                     <b>{t('mk.trust.soon.title')}.</b> {t('mk.trust.soon.body')}
                 </p>
             )}

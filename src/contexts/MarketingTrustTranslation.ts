@@ -13,7 +13,6 @@ const MarketingTrustTranslation: Translation = {
         'mk.trust.check.profile-photo-minors': 'Prüf es nach: Bei Kindern greift beim Profilfoto die strengere Regel.',
         'mk.trust.check.signed-links': 'Prüf es nach: Ein kopierter Bildlink funktioniert nach kurzer Zeit nicht mehr.',
         'mk.trust.check.sensitive-audit': 'Prüf es nach: Das Öffnen sensibler Dokumente steht im Protokoll.',
-        'mk.trust.honest': 'Wir werben nicht mit Siegeln oder Zertifikaten. Vorlagen wie der Datenschutzhinweis und die Aufbewahrungsfristen sind Vorschläge und keine Rechtsberatung.',
         'mk.trust.soon.title': 'Noch auf dem Zeichentisch: Einwilligungen',
         'mk.trust.soon.body': 'Die Verwaltung von Foto- und Video-Einwilligungen, samt Widerruf, folgt. Bis dahin gilt: Das gibt es noch nicht.',
 
@@ -90,7 +89,6 @@ const MarketingTrustTranslation: Translation = {
         'mk.help.guides.body': 'Kurze Szenarien wie „Helferplan anlegen“, „Anwesenheit erfassen“ oder „Versammlung durchführen“.',
         'mk.help.guides.cta': 'Zu den Anleitungen',
         'mk.help.guides.label': 'Zu den Anleitungen (öffnet in neuem Tab)',
-        'mk.help.note': 'Die Hilfe gibt es bisher nur auf Deutsch. Sie öffnet sich in einem neuen Tab.',
     },
     en: {
         'mk.trust.title.pre': 'Trust instead of',
@@ -100,7 +98,6 @@ const MarketingTrustTranslation: Translation = {
         'mk.trust.check.profile-photo-minors': 'Check it yourself: for children, the stricter rule applies to the profile photo.',
         'mk.trust.check.signed-links': 'Check it yourself: a copied image link stops working after a short time.',
         'mk.trust.check.sensitive-audit': 'Check it yourself: opening sensitive documents shows up in the log.',
-        'mk.trust.honest': 'We do not advertise seals or certificates. Templates such as the privacy notice and the retention periods are suggestions, not legal advice.',
         'mk.trust.soon.title': 'Still on the drawing board: consents',
         'mk.trust.soon.body': 'Managing photo and video consents, including withdrawal, is coming. Until then: this does not exist yet.',
 
@@ -177,7 +174,6 @@ const MarketingTrustTranslation: Translation = {
         'mk.help.guides.body': 'Short scenarios such as "create a helper plan", "record attendance" or "hold an assembly".',
         'mk.help.guides.cta': 'Open the guides',
         'mk.help.guides.label': 'Open the guides (opens in a new tab)',
-        'mk.help.note': 'The help is only available in German for now. It opens in a new tab.',
     },
 };
 

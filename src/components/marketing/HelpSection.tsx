@@ -29,7 +29,6 @@ export default function HelpSection() {
                     }
                     intro={t('mk.help.intro')}
                 />
-                <p className="mt-3.5 text-sm text-muted-foreground">{t('mk.help.note')}</p>
             </div>
 
             <ul className="border-b border-border">

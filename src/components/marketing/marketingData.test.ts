@@ -96,7 +96,7 @@ describe('marketingData', () => {
         for (const n of range(heroCardLineCount)) keys.push(`mk.hero.card.l${n}`);
         for (const g of roadmapGroups) keys.push(`mk.road.group.${g}`);
         for (const id of ['setup', 'handbook', 'guides']) keys.push(`mk.help.${id}.title`, `mk.help.${id}.body`, `mk.help.${id}.cta`, `mk.help.${id}.label`);
-        keys.push('mk.help.title.pre', 'mk.help.title.mark', 'mk.help.intro', 'mk.help.note');
+        keys.push('mk.help.title.pre', 'mk.help.title.mark', 'mk.help.intro');
         keys.push('mk.out.title.pre', 'mk.out.title.mark', 'mk.out.intro', 'mk.out.note');
         for (const id of outreachItemIds) keys.push(`mk.out.${id}.title`, `mk.out.${id}.body`);
         for (const part of ['alt', 'tag', 'title', 'photo', 'name', 'meta', 'cta', 'supporters', 'logo']) keys.push(`mk.out.preview.${part}`);
