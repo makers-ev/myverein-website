@@ -749,4 +749,90 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
             },
         ],
     },
+    {
+        id: '2026-11-23-kleine-verbesserungen',
+        date: '2026-11-23',
+        title: { de: 'Passwort anzeigen, Systemstatus und helles Design', en: 'Show password, system status and light design' },
+        changes: [
+            {
+                type: 'improvement',
+                title: { de: 'Passwort anzeigen', en: 'Show password' },
+                description: {
+                    de: 'Beim Anmelden und Registrieren kannst du das Passwort mit einem Auge-Symbol ein- und ausblenden. Bei der Registrierung gibt es zusätzlich ein Feld zur Bestätigung.',
+                    en: 'When signing in and signing up you can show or hide the password with an eye icon. Signing up also has a field to confirm it.',
+                },
+            },
+            {
+                type: 'feature',
+                title: { de: 'Link zum Systemstatus', en: 'System status link' },
+                description: {
+                    de: 'Im Fuß der Website führt „Systemstatus“ zu einer Seite, auf der du siehst, ob MyVerein gerade erreichbar ist.',
+                    en: 'In the footer of the website, "System status" leads to a page showing whether MyVerein is currently available.',
+                },
+            },
+            {
+                type: 'improvement',
+                title: { de: 'Standardmäßig helles Design', en: 'Light design by default' },
+                description: {
+                    de: 'App und Website starten immer hell, unabhängig von der Einstellung deines Geräts. Den dunklen Modus schaltest du selbst um; deine Wahl bleibt gespeichert.',
+                    en: 'App and website always start light, regardless of your device setting. You switch to dark mode yourself; your choice is remembered.',
+                },
+            },
+        ],
+    },
+    {
+        id: '2026-11-28-zeiterfassung-wer-hat-zeit',
+        date: '2026-11-28',
+        title: { de: 'Zeiterfassung ohne Sackgasse und „Wer hat Zeit?“', en: 'Time tracking without dead ends and "Who is available?"' },
+        changes: [
+            {
+                type: 'feature',
+                title: { de: 'Ende nachtragen und Eintrag verwerfen', en: 'Add the end time or discard an entry' },
+                description: {
+                    de: 'Wer das Ausstempeln vergessen hat, trägt die Endzeit nachträglich ein oder verwirft den Eintrag. Ein Hinweis erscheint, wenn die Zeit schon lange läuft. Das geht auf der Website und in der App; korrigierte Einträge sind in der Liste markiert.',
+                    en: 'If you forgot to clock out, you add the end time afterwards or discard the entry. A notice appears when the timer has been running for a long time. This works on the website and in the app; corrected entries are marked in the list.',
+                },
+            },
+            {
+                type: 'feature',
+                title: { de: 'Hilfe durch den Vorstand', en: 'Help from the board' },
+                description: {
+                    de: 'Bleibt ein Eintrag hängen, kann der Vorstand ihn mit einer Endzeit beenden oder ablehnen (die Abteilungsleitung für die eigene Abteilung); die Person wird benachrichtigt. Das geht bisher nur auf der Website. Überfällige Einträge stehen in der Team-Ansicht zuerst.',
+                    en: 'If an entry gets stuck, the board can end it with an end time or reject it (department leads for their own department); the person is notified. So far this is only possible on the website. Overdue entries come first in the team view.',
+                },
+            },
+            {
+                type: 'feature',
+                title: { de: 'Automatisches Beenden nach 24 Stunden', en: 'Automatic ending after 24 hours' },
+                description: {
+                    de: 'Läuft ein Eintrag länger als 24 Stunden, wird er automatisch beendet und als „automatisch beendet“ gekennzeichnet; bestätigt wird er weiterhin von Hand. Sehr alte Einträge (über ein Jahr) werden verworfen. Die Person bekommt jeweils eine Mitteilung.',
+                    en: 'If an entry runs for more than 24 hours, it is ended automatically and marked "automatically ended"; it is still confirmed by hand. Very old entries (over a year) are discarded. The person gets a notification each time.',
+                },
+            },
+            {
+                type: 'feature',
+                title: { de: 'Erinnerung nach 10 Stunden', en: 'Reminder after 10 hours' },
+                description: {
+                    de: '„Noch eingestempelt?“ kommt einmal pro Eintrag als Mitteilung. Du schaltest sie über die Erinnerungen in den Benachrichtigungs-Einstellungen ab; im Posteingang bleibt sie sichtbar.',
+                    en: '"Still clocked in?" arrives once per entry as a notification. You turn it off via the reminders in your notification settings; it stays visible in your inbox.',
+                },
+            },
+            {
+                type: 'improvement',
+                title: { de: 'Markierungen im Stundenbericht', en: 'Marks in the hours report' },
+                description: {
+                    de: 'Der Stundenbericht zählt, wie viele Einträge korrigiert oder automatisch beendet wurden, auch im CSV- und Excel-Export. Mitgezählt werden nur bestätigte Einträge.',
+                    en: 'The hours report counts how many entries were corrected or ended automatically, also in the CSV and Excel export. Only confirmed entries are counted.',
+                },
+            },
+            {
+                type: 'feature',
+                title: { de: '„Wer hat Zeit?“ bei der Terminplanung', en: '"Who is available?" when planning events' },
+                description: {
+                    de: 'Beim Anlegen und Bearbeiten eines Termins siehst du, wie viele aus dem Kreis verfügbar, nicht verfügbar oder unbekannt sind (keine Angaben hinterlegt). Namen sehen nur, die den Kalender verwalten. Es ist ein Hinweis und hindert dich nie am Speichern. Auf Website und in der App.',
+                    en: 'When you create or edit an event, you see how many people in the group are available, unavailable or unknown (no information entered). Only those who manage the calendar see names. It is a hint and never stops you from saving. On the website and in the app.',
+                },
+            },
+        ],
+    },
 ];

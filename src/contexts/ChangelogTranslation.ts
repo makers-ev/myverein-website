@@ -10,7 +10,7 @@ type Translation = {
 const ChangelogTranslation: Translation = {
     de: {
         'changelog.title': 'Änderungsprotokoll',
-        'changelog.intro': 'Was in MyVerein zuletzt neu dazugekommen ist, chronologisch.',
+        'changelog.intro': 'Was in MyVerein zuletzt neu dazugekommen ist.',
         'changelog.empty': 'Noch keine Releases veröffentlicht.',
         'changelog.type.feature': 'Neu',
         'changelog.type.improvement': 'Verbessert',
@@ -18,7 +18,7 @@ const ChangelogTranslation: Translation = {
     },
     en: {
         'changelog.title': 'Changelog',
-        'changelog.intro': "What's newly shipped in MyVerein, in chronological order.",
+        'changelog.intro': "What's newly shipped in MyVerein.",
         'changelog.empty': 'No releases published yet.',
         'changelog.type.feature': 'New',
         'changelog.type.improvement': 'Improved',
