@@ -160,8 +160,8 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
             en: 'Extend the federation report',
         },
         description: {
-            de: 'Die Verbandsmeldung gibt es heute als CSV auf der Website. Excel, ein festes Verbandsformat und die App sind noch nicht gebaut.',
-            en: 'The federation report is available as a CSV on the website today. Excel, a fixed federation format and the app are not built yet.',
+            de: 'Die Verbandsmeldung gibt es heute als CSV auf der Website. Eine Tabellendatei (XLSX), ein festes Verbandsformat und die App sind noch nicht gebaut.',
+            en: 'The federation report is available as a CSV on the website today. A spreadsheet file (XLSX), a fixed federation format and the app are not built yet.',
         },
         status: 'planned',
         period: 'Später',

@@ -357,7 +357,7 @@ export const BUILT_FEATURE_AREAS: BuiltFeatureArea[] = [
                 platform: 'web',
             },
             {
-                label: { de: 'Export als CSV und Excel als Berechnungsgrundlage (keine Abrechnung, keine Auszahlung)', en: 'Export as CSV and Excel as a basis for calculation (no billing, no payout)' },
+                label: { de: 'Export als CSV und Tabellendatei (XLSX) als Berechnungsgrundlage (keine Abrechnung, keine Auszahlung)', en: 'Export as CSV and spreadsheet file (XLSX) as a basis for calculation (no billing, no payout)' },
                 platform: 'web',
             },
             {

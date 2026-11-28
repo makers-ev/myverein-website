@@ -210,8 +210,8 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
                 type: 'feature',
                 title: { de: 'CSV-Import und -Export', en: 'CSV import and export' },
                 description: {
-                    de: 'Alte Excel-Listen importieren, mit Prüfbericht vor dem Übernehmen, und Mitglieder wieder exportieren.',
-                    en: 'Import old Excel lists with a check report before applying, and export members again.',
+                    de: 'Alte Tabellenlisten importieren, mit Prüfbericht vor dem Übernehmen, und Mitglieder wieder exportieren.',
+                    en: 'Import old spreadsheet lists with a check report before applying, and export members again.',
                 },
             },
             {
@@ -601,8 +601,8 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
                 type: 'feature',
                 title: { de: 'Stundenbericht mit Export', en: 'Hours report with export' },
                 description: {
-                    de: 'Stunden nach Person, Rolle, Abteilung und Termin, als CSV oder Excel. Das ist eine Berechnungsgrundlage, keine Abrechnung und keine Auszahlung; Beträge sieht nur, wer das darf.',
-                    en: 'Hours by person, role, department and event, as CSV or Excel. This is a basis for calculation, not billing and not a payout; only those allowed to see amounts see them.',
+                    de: 'Stunden nach Person, Rolle, Abteilung und Termin, als CSV oder Tabellendatei (XLSX). Das ist eine Berechnungsgrundlage, keine Abrechnung und keine Auszahlung; Beträge sieht nur, wer das darf.',
+                    en: 'Hours by person, role, department and event, as CSV or spreadsheet file (XLSX). This is a basis for calculation, not billing and not a payout; only those allowed to see amounts see them.',
                 },
             },
             {
@@ -821,8 +821,8 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
                 type: 'improvement',
                 title: { de: 'Markierungen im Stundenbericht', en: 'Marks in the hours report' },
                 description: {
-                    de: 'Der Stundenbericht zählt, wie viele Einträge korrigiert oder automatisch beendet wurden, auch im CSV- und Excel-Export. Mitgezählt werden nur bestätigte Einträge.',
-                    en: 'The hours report counts how many entries were corrected or ended automatically, also in the CSV and Excel export. Only confirmed entries are counted.',
+                    de: 'Der Stundenbericht zählt, wie viele Einträge korrigiert oder automatisch beendet wurden, auch im CSV- und XLSX-Export. Mitgezählt werden nur bestätigte Einträge.',
+                    en: 'The hours report counts how many entries were corrected or ended automatically, also in the CSV and XLSX export. Only confirmed entries are counted.',
                 },
             },
             {
