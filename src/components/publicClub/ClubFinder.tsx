@@ -20,13 +20,26 @@ type State = { kind: 'idle' } | { kind: 'loading' } | { kind: 'ok'; hits: ClubHi
  * but is hidden. A hit leads into the normal joining flow: with `onPick` (club page, no-club state) the code is handed over, without it
  * (home page) the code is remembered and the person goes to `/verein` (which asks for sign-in first).
  */
-export default function ClubFinder({ onPick, heading = 'h2' }: { onPick?: (slug: string) => void; heading?: 'h2' | 'h3' }) {
+export default function ClubFinder({
+    onPick,
+    heading = 'h2',
+    variant = 'card',
+}: {
+    onPick?: (slug: string) => void;
+    heading?: 'h2' | 'h3';
+    /** `inline` (marketing homepage): no card, no heading or intro (the chapter brings its own), pill fields and a "search now" button. */
+    variant?: 'card' | 'inline';
+}) {
     const { t } = useLanguage();
     const id = useId();
     const [q, setQ] = useState('');
     const [city, setCity] = useState('');
     const [state, setState] = useState<State>({ kind: 'idle' });
     const seq = useRef(0);
+    // The inline variant's button searches right away instead of waiting for the debounce.
+    const [now, setNow] = useState(0);
+    const immediate = useRef(false);
+    const inline = variant === 'inline';
 
     useEffect(() => {
         const mySeq = ++seq.current;
@@ -37,45 +50,79 @@ export default function ClubFinder({ onPick, heading = 'h2' }: { onPick?: (slug:
             return;
         }
         const controller = new AbortController();
+        const delay = immediate.current ? 0 : DEBOUNCE_MS;
+        immediate.current = false;
         const timer = setTimeout(() => {
             setState({ kind: 'loading' });
             void searchClubs(q, city, controller.signal).then((r) => {
                 if (mySeq !== seq.current) return;
                 setState(r.kind === 'ok' ? { kind: 'ok', hits: r.hits } : r.kind === 'tooShort' ? { kind: 'idle' } : { kind: 'error' });
             });
-        }, DEBOUNCE_MS);
+        }, delay);
         return () => {
             clearTimeout(timer);
             controller.abort();
         };
-    }, [q, city]);
+    }, [q, city, now]);
 
     const Heading = heading;
+    const fieldClass = inline ? `${UI_INPUT} min-h-12 rounded-full px-4 text-base` : UI_INPUT;
     return (
-        <section aria-labelledby={`${id}-title`} className="rounded-xl bg-card p-5 shadow-card">
-            <Heading id={`${id}-title`} className="text-base font-semibold text-foreground">
-                {t('finder.title')}
-            </Heading>
-            <p className="mt-1 text-sm text-muted-foreground">{t('finder.intro')}</p>
-            <form role="search" onSubmit={(e) => e.preventDefault()} className="mt-4 grid gap-3 sm:grid-cols-2">
+        <section aria-labelledby={inline ? undefined : `${id}-title`} aria-label={inline ? t('finder.title') : undefined} className={inline ? '' : 'rounded-xl bg-card p-5 shadow-card'}>
+            {!inline && (
+                <>
+                    <Heading id={`${id}-title`} className="text-base font-semibold text-foreground">
+                        {t('finder.title')}
+                    </Heading>
+                    <p className="mt-1 text-sm text-muted-foreground">{t('finder.intro')}</p>
+                </>
+            )}
+            <form
+                role="search"
+                onSubmit={(e) => {
+                    e.preventDefault();
+                    if (inline && isSearchable(q, city)) {
+                        immediate.current = true;
+                        setNow((n) => n + 1);
+                    }
+                }}
+                className={inline ? 'grid gap-3 sm:grid-cols-2' : 'mt-4 grid gap-3 sm:grid-cols-2'}
+            >
                 <div>
-                    <label htmlFor={`${id}-q`} className={UI_LABEL}>
+                    <label htmlFor={`${id}-q`} className={inline ? 'sr-only' : UI_LABEL}>
                         {t('finder.q')}
                     </label>
                     <div className="relative">
-                        <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                        <input id={`${id}-q`} type="search" value={q} onChange={(e) => setQ(e.target.value)} maxLength={80} autoComplete="off" aria-describedby={`${id}-hint`} className={`${UI_INPUT} pl-9`} />
+                        <Search aria-hidden className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted-foreground ${inline ? 'left-4 size-[1.125rem]' : 'left-3 h-4 w-4'}`} />
+                        <input
+                            id={`${id}-q`}
+                            type="search"
+                            value={q}
+                            onChange={(e) => setQ(e.target.value)}
+                            maxLength={80}
+                            autoComplete="off"
+                            placeholder={inline ? t('finder.q') : undefined}
+                            aria-describedby={`${id}-hint`}
+                            className={`${fieldClass} ${inline ? 'pl-11' : 'pl-9'}`}
+                        />
                     </div>
-                    <p id={`${id}-hint`} className="mt-1 text-xs text-muted-foreground">
+                    <p id={`${id}-hint`} className={inline ? 'sr-only' : 'mt-1 text-xs text-muted-foreground'}>
                         {t('finder.q.hint', { min: MIN_SEARCH_LENGTH })}
                     </p>
                 </div>
                 <div>
-                    <label htmlFor={`${id}-city`} className={UI_LABEL}>
+                    <label htmlFor={`${id}-city`} className={inline ? 'sr-only' : UI_LABEL}>
                         {t('finder.city')}
                     </label>
-                    <input id={`${id}-city`} type="text" value={city} onChange={(e) => setCity(e.target.value)} maxLength={80} autoComplete="off" className={UI_INPUT} />
+                    <input id={`${id}-city`} type="text" value={city} onChange={(e) => setCity(e.target.value)} maxLength={80} autoComplete="off" placeholder={inline ? t('finder.city') : undefined} className={fieldClass} />
                 </div>
+                {inline && (
+                    <div className="sm:col-span-2">
+                        <button type="submit" className="inline-flex min-h-13 items-center justify-center rounded-lg bg-primary px-7 text-base font-semibold text-primary-foreground shadow-hero transition-[filter,transform] hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-text">
+                            {t('mk.hero.cta-find')}
+                        </button>
+                    </div>
+                )}
             </form>
 
             <div aria-live="polite" className="mt-4">

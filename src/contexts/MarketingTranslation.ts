@@ -15,9 +15,6 @@ const MarketingTranslation: Translation = {
         'mk.role.abteilungsleitung.name': 'Abteilungsleitung',
         'mk.role.eltern.name': 'Eltern',
         'mk.role.ohne-konto.name': 'Mitglied ohne Konto',
-        'mk.group.alt': 'Gruppenbild eines Vereins: Vorstand, Abteilungsleitungen, Mitglieder, Eltern, Kinder und Senioren',
-        'mk.group.alt.active': 'Gruppenbild eines Vereins, hervorgehoben: {{role}}',
-        'mk.net.alt': 'Ein Geflecht aus Menschen, die miteinander trainieren, singen und helfen. Ein neues Mitglied knüpft sich dazu.',
 
         // ---- live ----
         'mk.item.members-no-account.title': 'Auch ohne Konto dabei',
@@ -161,9 +158,6 @@ const MarketingTranslation: Translation = {
         'mk.role.abteilungsleitung.name': 'Department lead',
         'mk.role.eltern.name': 'Parents',
         'mk.role.ohne-konto.name': 'Member without an account',
-        'mk.group.alt': 'Group picture of a club: board, department leads, members, parents, children and seniors',
-        'mk.group.alt.active': 'Group picture of a club, highlighted: {{role}}',
-        'mk.net.alt': 'A web of people who train, sing and help each other. A new member knits themselves in.',
 
         // ---- live ----
         'mk.item.members-no-account.title': 'On board without an account',

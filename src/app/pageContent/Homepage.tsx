@@ -14,9 +14,11 @@ import TrustSection from '@/components/marketing/TrustSection';
 import WeekStage from '@/components/marketing/WeekStage';
 
 /**
- * Marketing homepage. Chapter order is the story (see README "Marketing homepage"): hero -> media breaks ->
- * a week in the club -> roles -> club types -> help & guides (docs portal) -> outreach (club page, enquiries, sponsors, federation report) -> find your club (opt-in club search) -> trust -> boundaries (billing) and roadmap link -> quiz -> finale. All copy and the live/planned
- * status of every feature come from `components/marketing/marketingData.ts` + the `Marketing*Translation.ts` files.
+ * Marketing homepage. Chapter order is the story (see README "Marketing homepage"): hero stage -> five places (old tools
+ * next to what replaces them) -> a week in the club -> role figures -> club types -> help & guides (docs portal) -> outreach
+ * (club page, enquiries, sponsors, federation report) -> find your club (opt-in club search) -> trust -> what we leave out
+ * (billing) and roadmap link -> tool quiz -> finale. All copy and the live/planned status of every feature come from
+ * `components/marketing/marketingData.ts` + the `Marketing*Translation.ts` files.
  */
 export default function HomepagePageContent() {
     return (
