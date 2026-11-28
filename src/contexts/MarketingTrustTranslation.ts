@@ -48,8 +48,9 @@ const MarketingTrustTranslation: Translation = {
 
         'mk.finale.title.pre': 'Weniger organisieren.',
         'mk.finale.title.mark': 'Mehr Verein.',
-        'mk.finale.body': 'Lege deinen Verein an oder finde den, in dem du schon dabei bist. Abrechnung gehört nicht dazu, alles andere schon.',
-        'mk.finale.cta': 'Kostenlos starten',
+        'mk.finale.body': 'Wir suchen Pilotvereine, die MyVerein im Alltag ausprobieren. Chor, Feuerwehr oder Kleingartenverein, alle sind willkommen.',
+        'mk.finale.cta': 'Pilotverein werden',
+        'mk.finale.honest': 'MyVerein ist noch nicht öffentlich verfügbar. Du bekommst frühen Zugang, wenn du dich meldest.',
         'mk.out.title.pre': 'Dein Verein',
         'mk.out.title.mark': 'nach außen',
         'mk.out.intro': 'Eine eigene Seite, Interessierte, die dich finden, Sponsoren in der Verwaltung und die Meldung an den Verband. Alles freiwillig, nichts davon zeigt Mitgliederdaten.',
@@ -134,8 +135,9 @@ const MarketingTrustTranslation: Translation = {
 
         'mk.finale.title.pre': 'Organise less.',
         'mk.finale.title.mark': 'More club.',
-        'mk.finale.body': 'Set up your club or find the one you already belong to. Billing is not part of it, everything else is.',
-        'mk.finale.cta': 'Get started for free',
+        'mk.finale.body': 'We are looking for pilot clubs that try MyVerein in everyday club life. Choir, fire brigade or allotment club, all are welcome.',
+        'mk.finale.cta': 'Become a pilot club',
+        'mk.finale.honest': 'MyVerein is not publicly available yet. Get in touch and you get early access.',
         'mk.out.title.pre': 'Your club',
         'mk.out.title.mark': 'to the outside',
         'mk.out.intro': 'A page of your own, interested people who find you, sponsors in the administration and the report to the federation. All optional, none of it shows member data.',

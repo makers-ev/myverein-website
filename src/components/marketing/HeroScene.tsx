@@ -43,7 +43,7 @@ export default function HeroScene() {
                     </h1>
                     <p className="max-w-[30rem] text-lg leading-relaxed text-muted-foreground sm:text-[1.1875rem]">{t('mk.hero.subtitle')}</p>
                     <div className="flex flex-wrap gap-3">
-                        <Link href="/login-signup" className={MK_BTN_PRIMARY}>
+                        <Link href="/contact#beta" className={MK_BTN_PRIMARY}>
                             {t('mk.hero.cta')}
                             <ArrowRight className="size-[1.125rem]" strokeWidth={1.7} aria-hidden="true" />
                         </Link>

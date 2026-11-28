@@ -21,7 +21,7 @@ export default function Finale() {
                     </h2>
                     <p className="mx-auto mb-8 mt-5 max-w-[35rem] text-lg sm:text-[1.1875rem]">{t('mk.finale.body')}</p>
                     <div className="flex flex-wrap justify-center gap-3">
-                        <Link href="/login-signup" className={MK_BTN_ON_PRIMARY}>
+                        <Link href="/contact#beta" className={MK_BTN_ON_PRIMARY}>
                             {t('mk.finale.cta')}
                         </Link>
                         <a href="#verein-finden" className={MK_BTN_OUTLINE_ON_PRIMARY}>
@@ -29,6 +29,7 @@ export default function Finale() {
                             {t('mk.hero.cta-find')}
                         </a>
                     </div>
+                    <p className="mx-auto mt-6 max-w-[35rem] text-sm">{t('mk.finale.honest')}</p>
                 </div>
             </div>
         </section>
