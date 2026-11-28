@@ -39,7 +39,7 @@ export interface BuiltFeatureArea {
  * capability tagged with the platform(s) it ships on. See /roadmap for
  * what's planned but not yet built.
  *
- * Updated 2026-11-22 for the delivered work up to the outreach block (Feature List §11-§23).
+ * Updated 2026-11-28 for the delivered work up to the time tracking recovery and availability hints (Feature List §11-§24).
  * Sourced 1:1 from the internal Feature List (`lpj-its-vault`, "Feature
  * List - MyVerein.md"), which is the verified source of truth for shipped
  * status. Only customer-visible ✅ rows are included here -- backend-only
@@ -165,6 +165,13 @@ export const BUILT_FEATURE_AREAS: BuiltFeatureArea[] = [
             },
             {
                 label: { de: 'Terminfindung per Verfügbarkeitsabgleich', en: 'Scheduling polls based on real availability' },
+                platform: 'both',
+            },
+            {
+                label: {
+                    de: '„Wer hat Zeit?“ beim Planen: Zähler für verfügbar, nicht verfügbar und unbekannt, nur als Hinweis',
+                    en: '"Who is available?" while planning: counts for available, unavailable and unknown, as a hint only',
+                },
                 platform: 'both',
             },
             {
@@ -350,12 +357,28 @@ export const BUILT_FEATURE_AREAS: BuiltFeatureArea[] = [
                 platform: 'web',
             },
             {
-                label: { de: 'Export als CSV und Excel als Berechnungsgrundlage (keine Abrechnung, keine Auszahlung)', en: 'Export as CSV and Excel as a basis for calculation (no billing, no payout)' },
+                label: { de: 'Export als CSV und Tabellendatei (XLSX) als Berechnungsgrundlage (keine Abrechnung, keine Auszahlung)', en: 'Export as CSV and spreadsheet file (XLSX) as a basis for calculation (no billing, no payout)' },
                 platform: 'web',
             },
             {
                 label: { de: '„Meine Stunden“ und „Team-Stunden“ pro Monat', en: '"My hours" and "Team hours" per month' },
                 platform: 'app',
+            },
+            {
+                label: { de: 'Vergessenes Ausstempeln beheben: Ende nachtragen oder Eintrag verwerfen, mit Hinweis bei langer Laufzeit', en: 'Fix a forgotten clock-out: add the end time or discard the entry, with a notice when it runs long' },
+                platform: 'both',
+            },
+            {
+                label: { de: 'Vorstand beendet oder lehnt hängende Einträge anderer ab, die Person wird benachrichtigt', en: 'The board ends or rejects stuck entries of others, the person is notified' },
+                platform: 'web',
+            },
+            {
+                label: { de: 'Automatisches Beenden nach 24 Stunden und Erinnerung nach 10 Stunden; Bestätigung bleibt von Hand', en: 'Automatic ending after 24 hours and a reminder after 10 hours; confirmation stays manual' },
+                platform: 'both',
+            },
+            {
+                label: { de: 'Korrigierte und automatisch beendete Einträge sind markiert, auch im Stundenbericht', en: 'Corrected and automatically ended entries are marked, also in the hours report' },
+                platform: 'both',
             },
         ],
     },
@@ -588,6 +611,10 @@ export const BUILT_FEATURE_AREAS: BuiltFeatureArea[] = [
                 platform: 'app',
             },
             {
+                label: { de: 'Passwort beim Anmelden anzeigen oder verbergen, standardmäßig helles Design', en: 'Show or hide the password when signing in, light design by default' },
+                platform: 'both',
+            },
+            {
                 label: { de: 'Hilfe-Portal mit Handbuch, Anleitungen, Glossar und FAQ, mit Link zur passenden Seite (nur Deutsch)', en: 'Help portal with manual, guides, glossary and FAQ, with a link to the matching page (German only)' },
                 platform: 'both',
             },
@@ -610,7 +637,7 @@ export const BUILT_FEATURE_AREAS: BuiltFeatureArea[] = [
                 platform: 'both',
             },
             {
-                label: { de: 'Anfragen und Probetraining über die Vereinsseite, Liste mit Status und Notizen, Wartelisten, Übernahme als Aufnahmeantrag', en: 'Enquiries and trial sessions via the club page, list with status and notes, waiting lists, conversion into a membership application' },
+                label: { de: 'Anfragen und Probetraining über die Vereinsseite, Liste mit Status und Notizen, Wartelisten, Übernahme als Mitglied ohne Konto', en: 'Enquiries and trial sessions via the club page, list with status and notes, waiting lists, conversion into a member without an account' },
                 platform: 'web',
             },
             {
@@ -623,6 +650,10 @@ export const BUILT_FEATURE_AREAS: BuiltFeatureArea[] = [
             },
             {
                 label: { de: 'Verbandsmeldung als CSV mit Stichtag und wählbaren Spalten', en: 'Federation report as CSV with cut-off date and selectable columns' },
+                platform: 'web',
+            },
+            {
+                label: { de: 'Externe Zugänge für Sponsoren und Dienstleister einladen, widerrufen und Einsätze freigeben', en: 'Invite and revoke external access for sponsors and service providers and release assignments' },
                 platform: 'web',
             },
             {
