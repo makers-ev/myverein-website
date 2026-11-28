@@ -148,12 +148,29 @@ export function roleWave(role: Role): number | undefined {
 export const weekDayIds = ['mo', 'di', 'mi', 'do', 'fr', 'sa', 'so'] as const;
 export const heroWordCount = 7;
 export const heroToolIds = ['excel', 'whatsapp', 'doodle', 'zettel', 'anwesenheit'] as const;
+export type ToolId = (typeof heroToolIds)[number];
+
+/** Which MyVerein feature takes over from which classic place (chapter "Fünf Orte"). The status comes from the item, so flipping it turns the row into a "still planned" one. */
+const BREAK_ITEMS: Record<ToolId, string> = {
+    excel: 'csv-import-export',
+    doodle: 'scheduling-poll',
+    whatsapp: 'broadcast',
+    zettel: 'bulletin-board',
+    anwesenheit: 'training-attendance',
+};
+export const breakRows: { tool: ToolId; item: string; status: Status }[] = heroToolIds.map((tool) => ({
+    tool,
+    item: BREAK_ITEMS[tool],
+    status: getItem(BREAK_ITEMS[tool]).status,
+}));
 export const heroCardLineCount = 4;
+/** Trust chapter points in reading order; each needs `mk.trust.check.<id>`. */
+export const trustPointIds = ['rights-deny-default', 'signed-links', 'profile-photo-minors', 'sensitive-audit'] as const;
 export const rolePointCount = 4;
 export const clubIds = ['sport', 'chor', 'feuerwehr', 'schach', 'tanz', 'schuetzen', 'kleingarten', 'musik'] as const;
 export const clubListKeys = ['cat', 'dep', 'rol'] as const;
 /** Groups that may hold planned items; everything has shipped today, so the list is empty and RoadmapSketches only shows the billing boundary. */
 export const roadmapGroups = [] as const;
-/** Items of the "Außenwirkung" chapter, in display order. */
-export const outreachItemIds = ['public-page', 'lead-inbox', 'sponsor-profiles', 'association-export', 'external-access'] as const;
+/** Items of the "Dein Verein nach außen" chapter, in display order (external access is covered on the features page). */
+export const outreachItemIds = ['public-page', 'lead-inbox', 'sponsor-profiles', 'association-export'] as const;
 export const quizToolIds = ['excel', 'whatsapp', 'doodle', 'attendance', 'notes'] as const;

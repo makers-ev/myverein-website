@@ -260,15 +260,13 @@ body {
   box-shadow: var(--shadow-md);
 }
 
-/* Highlighter stroke: used once, behind the hero's key phrase. */
+/* Highlighter stroke behind the key words of a chapter title: a pale gold band along the lower third. The text stays readable without it. */
 .mk-marker {
   padding: 0 0.12em;
   margin: 0 -0.12em;
   background-image: linear-gradient(
-    transparent 62%,
-    color-mix(in srgb, var(--accent) 34%, transparent) 62%,
-    color-mix(in srgb, var(--accent) 34%, transparent) 94%,
-    transparent 94%
+    transparent 64%,
+    color-mix(in srgb, var(--accent) 22%, var(--accent-soft)) 64%
   );
   background-repeat: no-repeat;
   background-size: 100% 100%;
@@ -325,66 +323,40 @@ body {
   }
 }
 
-/* mk:b1 */
-/* Hero stage: tool objects are hidden inside the card (tidy = SSR/no-JS state) and spread out when `.mk-b1-messy` is set. */
-.mk-b1-obj {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, -50%) scale(0.6);
-}
-.mk-b1-o1 { --b1-x: 15%; --b1-y: 12%; --b1-rot: -6deg; }
-.mk-b1-o2 { --b1-x: 85%; --b1-y: 14%; --b1-rot: 5deg; }
-.mk-b1-o3 { --b1-x: 12%; --b1-y: 54%; --b1-rot: 4deg; }
-.mk-b1-o4 { --b1-x: 88%; --b1-y: 56%; --b1-rot: -4deg; }
-.mk-b1-o5 { --b1-x: 50%; --b1-y: 90%; --b1-rot: 2deg; }
-.mk-b1-messy .mk-b1-obj {
-  left: var(--b1-x);
-  top: var(--b1-y);
-  opacity: 1;
-  transform: translate(-50%, -50%) rotate(var(--b1-rot));
-}
-.mk-b1-messy .mk-b1-card { opacity: 0.8; transform: scale(0.96); }
+/* mk:home */
+/* Handwritten asides: system handwriting faces only, never for anything that has to be read as UI. */
+.mk-hand { font-family: "Bradley Hand", "Segoe Print", "Marker Felt", "Comic Sans MS", cursive; }
 
-/* Fly-in rows (MediaBreaks): SSR and reduced motion show them in place. */
-.mk-b1-fly { transform: none; }
+/* Photo slot: quiet diagonal stripes until a real photo exists. */
+.mk-photo {
+  background-color: var(--muted);
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0 9px,
+    color-mix(in srgb, var(--foreground) 6%, transparent) 9px 14px
+  );
+}
+
+/* Hero stage. The server renders the tidy end state (zone collapsed, everything in the card); once JS runs `.is-messy`
+ * opens the zone and the five places lie scattered above the card. Toggling "Aufräumen" sinks them into the card. */
+.mk-zone { display: grid; grid-template-rows: 0fr; opacity: 0; }
+.mk-zone > div { min-height: 0; overflow: hidden; }
+.is-messy .mk-zone { grid-template-rows: 1fr; opacity: 1; }
+.mk-chip { opacity: 0; transform: translateY(3rem) scale(0.8); }
+.is-messy .mk-chip { opacity: 1; transform: rotate(var(--chip-r, 0deg)) translateY(var(--chip-y, 0px)); }
+.mk-chip-1 { --chip-r: -4deg; --chip-y: 10px; }
+.mk-chip-2 { --chip-r: 3deg; --chip-y: -4px; }
+.mk-chip-3 { --chip-r: -2deg; --chip-y: 12px; }
+.mk-chip-4 { --chip-r: 5deg; --chip-y: 2px; }
+.mk-chip-5 { --chip-r: -3deg; --chip-y: 8px; }
+.mk-arrows { opacity: 0.9; }
+
+/* Day list (a week in the club): only colour changes between the days. */
+.mk-day-row[aria-current="true"] { background-color: var(--primary-soft); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .mk-b1-obj {
-    transition: left 700ms var(--ease-out) var(--mk-delay, 0s),
-      top 700ms var(--ease-out) var(--mk-delay, 0s),
-      transform 700ms var(--ease-out) var(--mk-delay, 0s),
-      opacity 400ms var(--ease-out) var(--mk-delay, 0s);
-  }
-  .mk-b1-card { transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); }
-
-  .mk-b1-word { display: inline-block; animation: mk-b1-word 360ms var(--ease-out) both; }
-  @keyframes mk-b1-word {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: none; }
-  }
-
-  .mk-b1-fly {
-    transition: transform 500ms var(--ease-out) var(--mk-delay, 0s), opacity 400ms var(--ease-out) var(--mk-delay, 0s);
-  }
-  .mk-ready:not(.is-in) .mk-b1-fly { opacity: 0; transform: translateY(12px); }
+  .mk-zone { transition: grid-template-rows 600ms var(--ease-out), opacity 400ms var(--ease-out); }
+  .mk-chip { transition: opacity 400ms var(--ease-out) var(--mk-delay, 0s), transform 600ms var(--ease-out) var(--mk-delay, 0s); }
+  .mk-day-row { transition: background-color 200ms var(--ease-out); }
 }
-/* mk:b1 end */
-
-/* mk:b2 */
-/* Week stage: inactive days only soften frame and illustration; text keeps full contrast (only once JS runs). */
-.mk-week-js .mk-day:not(.is-active):not(:focus-within) > * { border-color: color-mix(in srgb, var(--foreground) 24%, transparent); }
-.mk-week-js .mk-day:not(.is-active):not(:focus-within) svg { opacity: 0.55; }
-@media (prefers-reduced-motion: no-preference) {
-  .mk-week-js .mk-day > *, .mk-week-js .mk-day svg { transition: border-color 250ms var(--ease-out), opacity 250ms var(--ease-out); }
-}
-/* mk:b2 end */
-
-/* mk:b3 */
-@media (prefers-reduced-motion: no-preference) {
-  .mk-shackle { transition: transform 250ms var(--ease-out); }
-  .mk-trust:hover .mk-shackle { transform: translateY(-3px); }
-}
-/* mk:b3 end */
+/* mk:home end */
