@@ -24,7 +24,6 @@ const HomeTranslation: Translation = {
         'home.pagenav-fuer-wen': 'Für wen',
         'home.pagenav-next': 'Was kommt noch',
 
-        'home.overview-eyebrow': 'Funktionen',
         'home.overview-title': 'Alles, was ein Verein täglich braucht',
         'home.overview-subtitle': 'Kein Flickenteppich aus Einzellösungen, sondern ein zentraler, rollenbasierter Ort für den ganzen Verein.',
         'home.card.mitglieder.title': 'Mitgliederverwaltung',
@@ -41,7 +40,6 @@ const HomeTranslation: Translation = {
         'home.card.vereinsinfo.body': 'Vorstand und Abteilungen mit Ansprechpartnern auf einen Blick, granulare Vereinsrollen statt eines einzigen Admin-Schalters, inklusive Mehrfach-Vereinsmitgliedschaft.',
         'home.overview-cta': 'Alle Funktionen ansehen',
 
-        'home.personas-eyebrow': 'Für wen',
         'home.personas-title': 'Für jeden im Verein die passende Sicht',
         'home.personas-subtitle': 'Vereinsübergreifend gedacht: Sport, Kultur, Musik, Feuerwehr, Kleingarten oder Förderverein, mit vergleichbarer Grundstruktur.',
         'home.persona.mitglieder.title': 'Aktive Mitglieder',
@@ -55,7 +53,6 @@ const HomeTranslation: Translation = {
         'home.persona.externe.title': 'Externe Dienstleister & Sponsoren',
         'home.persona.externe.body': 'Zutritts- und Standortinfo, ganz ohne Zugriff auf Mitgliederdaten.',
 
-        'home.next-eyebrow': 'Was als Nächstes kommt',
         'home.next-title': 'Wir bauen weiter',
         'home.next-subtitle': 'Diese Ideen stehen auf der Roadmap, noch ohne festen Termin, aber schon konkret geplant.',
         'home.next.kommunikation.title': 'Kommunikation',
@@ -89,7 +86,6 @@ const HomeTranslation: Translation = {
         'home.pagenav-fuer-wen': 'Who it’s for',
         'home.pagenav-next': "What's next",
 
-        'home.overview-eyebrow': 'Features',
         'home.overview-title': 'Everything a club needs day to day',
         'home.overview-subtitle': 'No patchwork of separate tools, just one central, role-based place for the whole club.',
         'home.card.mitglieder.title': 'Member management',
@@ -106,7 +102,6 @@ const HomeTranslation: Translation = {
         'home.card.vereinsinfo.body': 'Board and departments with contacts at a glance, granular club roles instead of a single admin switch, including multi-club membership.',
         'home.overview-cta': 'See the full feature list',
 
-        'home.personas-eyebrow': "Who it's for",
         'home.personas-title': 'A view that fits everyone in the club',
         'home.personas-subtitle': 'Built across club types: sports, culture, music, volunteer fire brigades, garden clubs, or fundraising associations, all sharing the same basic structure.',
         'home.persona.mitglieder.title': 'Active members',
@@ -120,7 +115,6 @@ const HomeTranslation: Translation = {
         'home.persona.externe.title': 'External providers & sponsors',
         'home.persona.externe.body': 'Access and location info, with no access to member data at all.',
 
-        'home.next-eyebrow': "What's next",
         'home.next-title': "We're still building",
         'home.next-subtitle': "These ideas are on the roadmap, with no fixed date yet, but already concretely planned.",
         'home.next.kommunikation.title': 'Communication',
@@ -154,7 +148,6 @@ const HomeTranslation: Translation = {
         'home.pagenav-fuer-wen': 'Pour qui',
         'home.pagenav-next': 'La suite',
 
-        'home.overview-eyebrow': 'Fonctionnalités',
         'home.overview-title': 'Tout ce dont une association a besoin au quotidien',
         'home.overview-subtitle': 'Pas de patchwork d’outils séparés, mais un seul endroit centralisé et basé sur les rôles pour toute l’association.',
         'home.card.mitglieder.title': 'Gestion des membres',
@@ -171,7 +164,6 @@ const HomeTranslation: Translation = {
         'home.card.vereinsinfo.body': 'Bureau et sections avec contacts en un coup d’œil, des rôles granulaires plutôt qu’un simple interrupteur admin, y compris l’adhésion à plusieurs associations.',
         'home.overview-cta': 'Voir toutes les fonctionnalités',
 
-        'home.personas-eyebrow': 'Pour qui',
         'home.personas-title': 'Une vue adaptée à chacun dans l’association',
         'home.personas-subtitle': 'Pensé pour tous les types d’associations : sport, culture, musique, pompiers volontaires, jardins partagés ou associations caritatives, avec une structure comparable.',
         'home.persona.mitglieder.title': 'Membres actifs',
@@ -185,7 +177,6 @@ const HomeTranslation: Translation = {
         'home.persona.externe.title': 'Prestataires externes & sponsors',
         'home.persona.externe.body': 'Infos d’accès et de site, sans aucun accès aux données des membres.',
 
-        'home.next-eyebrow': 'La suite',
         'home.next-title': 'On continue à construire',
         'home.next-subtitle': 'Ces idées sont sur la feuille de route, pas encore de date fixe, mais déjà planifiées concrètement.',
         'home.next.kommunikation.title': 'Communication',
@@ -219,7 +210,6 @@ const HomeTranslation: Translation = {
         'home.pagenav-fuer-wen': 'Para quién',
         'home.pagenav-next': 'Qué viene',
 
-        'home.overview-eyebrow': 'Funciones',
         'home.overview-title': 'Todo lo que una asociación necesita día a día',
         'home.overview-subtitle': 'Sin un mosaico de herramientas sueltas, sino un único lugar centralizado y basado en roles para toda la asociación.',
         'home.card.mitglieder.title': 'Gestión de socios',
@@ -236,7 +226,6 @@ const HomeTranslation: Translation = {
         'home.card.vereinsinfo.body': 'Junta y secciones con contactos de un vistazo, roles granulares en vez de un único interruptor de administrador, incluida la pertenencia a varias asociaciones.',
         'home.overview-cta': 'Ver todas las funciones',
 
-        'home.personas-eyebrow': 'Para quién',
         'home.personas-title': 'Una vista adecuada para cada persona de la asociación',
         'home.personas-subtitle': 'Pensado para cualquier tipo de asociación: deporte, cultura, música, bomberos voluntarios, huertos comunitarios o asociaciones benéficas, con una estructura similar.',
         'home.persona.mitglieder.title': 'Socios activos',
@@ -250,7 +239,6 @@ const HomeTranslation: Translation = {
         'home.persona.externe.title': 'Proveedores externos y patrocinadores',
         'home.persona.externe.body': 'Información de acceso y sede, sin ningún acceso a los datos de los socios.',
 
-        'home.next-eyebrow': 'Qué viene',
         'home.next-title': 'Seguimos construyendo',
         'home.next-subtitle': 'Estas ideas están en la hoja de ruta, todavía sin fecha fija, pero ya planificadas de forma concreta.',
         'home.next.kommunikation.title': 'Comunicación',
@@ -284,7 +272,6 @@ const HomeTranslation: Translation = {
         'home.pagenav-fuer-wen': 'Para quem',
         'home.pagenav-next': 'O que vem a seguir',
 
-        'home.overview-eyebrow': 'Funcionalidades',
         'home.overview-title': 'Tudo o que uma associação precisa no dia a dia',
         'home.overview-subtitle': 'Sem um mosaico de ferramentas soltas, mas sim um único lugar centralizado e baseado em funções para toda a associação.',
         'home.card.mitglieder.title': 'Gestão de sócios',
@@ -301,7 +288,6 @@ const HomeTranslation: Translation = {
         'home.card.vereinsinfo.body': 'Direção e secções com contactos num só olhar, funções granulares em vez de um único interruptor de administrador, incluindo participação em várias associações.',
         'home.overview-cta': 'Ver todas as funcionalidades',
 
-        'home.personas-eyebrow': 'Para quem',
         'home.personas-title': 'Uma vista adequada a cada pessoa na associação',
         'home.personas-subtitle': 'Pensado para qualquer tipo de associação: desporto, cultura, música, bombeiros voluntários, hortas comunitárias ou associações de apoio, com uma estrutura semelhante.',
         'home.persona.mitglieder.title': 'Sócios ativos',
@@ -315,7 +301,6 @@ const HomeTranslation: Translation = {
         'home.persona.externe.title': 'Prestadores externos e patrocinadores',
         'home.persona.externe.body': 'Informação de acesso e de local, sem qualquer acesso aos dados dos sócios.',
 
-        'home.next-eyebrow': 'O que vem a seguir',
         'home.next-title': 'Continuamos a construir',
         'home.next-subtitle': 'Estas ideias estão no roteiro, ainda sem data fixa, mas já planeadas de forma concreta.',
         'home.next.kommunikation.title': 'Comunicação',
@@ -349,7 +334,6 @@ const HomeTranslation: Translation = {
         'home.pagenav-fuer-wen': 'Per chi',
         'home.pagenav-next': 'Cosa arriva',
 
-        'home.overview-eyebrow': 'Funzionalità',
         'home.overview-title': 'Tutto ciò di cui un’associazione ha bisogno ogni giorno',
         'home.overview-subtitle': 'Nessun mosaico di strumenti separati, ma un unico luogo centralizzato e basato sui ruoli per tutta l’associazione.',
         'home.card.mitglieder.title': 'Gestione socie/i',
@@ -366,7 +350,6 @@ const HomeTranslation: Translation = {
         'home.card.vereinsinfo.body': 'Direttivo e sezioni con referenti a colpo d’occhio, ruoli granulari invece di un unico interruttore admin, inclusa l’iscrizione a più associazioni.',
         'home.overview-cta': 'Vedi tutte le funzionalità',
 
-        'home.personas-eyebrow': 'Per chi',
         'home.personas-title': 'Una vista adatta a ognuno nell’associazione',
         'home.personas-subtitle': 'Pensato per ogni tipo di associazione: sport, cultura, musica, vigili del fuoco volontari, orti comunitari o associazioni di beneficenza, con una struttura simile.',
         'home.persona.mitglieder.title': 'Socie/i attivi',
@@ -380,7 +363,6 @@ const HomeTranslation: Translation = {
         'home.persona.externe.title': 'Fornitori esterni e sponsor',
         'home.persona.externe.body': 'Info su accesso e sede, senza alcun accesso ai dati delle socie/i.',
 
-        'home.next-eyebrow': 'Cosa arriva',
         'home.next-title': 'Continuiamo a costruire',
         'home.next-subtitle': 'Queste idee sono sulla roadmap, ancora senza data fissa, ma già pianificate concretamente.',
         'home.next.kommunikation.title': 'Comunicazione',
@@ -414,7 +396,6 @@ const HomeTranslation: Translation = {
         'home.pagenav-fuer-wen': 'Voor wie',
         'home.pagenav-next': 'Wat komt er nog',
 
-        'home.overview-eyebrow': 'Functies',
         'home.overview-title': 'Alles wat een vereniging dagelijks nodig heeft',
         'home.overview-subtitle': 'Geen lappendeken van losse tools, maar één centrale, rolgebaseerde plek voor de hele vereniging.',
         'home.card.mitglieder.title': 'Ledenbeheer',
@@ -431,7 +412,6 @@ const HomeTranslation: Translation = {
         'home.card.vereinsinfo.body': 'Bestuur en afdelingen met contactpersonen in één overzicht, granulaire verenigingsrollen in plaats van één enkele beheerdersschakelaar, inclusief lidmaatschap van meerdere verenigingen.',
         'home.overview-cta': 'Bekijk alle functies',
 
-        'home.personas-eyebrow': 'Voor wie',
         'home.personas-title': 'Een passend overzicht voor iedereen in de vereniging',
         'home.personas-subtitle': 'Bedacht voor elk type vereniging: sport, cultuur, muziek, vrijwillige brandweer, volkstuinen of steunverenigingen, met een vergelijkbare basisstructuur.',
         'home.persona.mitglieder.title': 'Actieve leden',
@@ -445,7 +425,6 @@ const HomeTranslation: Translation = {
         'home.persona.externe.title': 'Externe dienstverleners & sponsors',
         'home.persona.externe.body': 'Toegangs- en locatie-info, zonder enige toegang tot ledengegevens.',
 
-        'home.next-eyebrow': 'Wat komt er nog',
         'home.next-title': 'We blijven bouwen',
         'home.next-subtitle': 'Deze ideeën staan op de roadmap, nog zonder vaste datum, maar al concreet gepland.',
         'home.next.kommunikation.title': 'Communicatie',
@@ -479,7 +458,6 @@ const HomeTranslation: Translation = {
         'home.pagenav-fuer-wen': 'Dla kogo',
         'home.pagenav-next': 'Co dalej',
 
-        'home.overview-eyebrow': 'Funkcje',
         'home.overview-title': 'Wszystko, czego klub potrzebuje na co dzień',
         'home.overview-subtitle': 'Żadnej łataniny z osobnych narzędzi, tylko jedno centralne miejsce oparte na rolach dla całego klubu.',
         'home.card.mitglieder.title': 'Zarządzanie członkami',
@@ -496,7 +474,6 @@ const HomeTranslation: Translation = {
         'home.card.vereinsinfo.body': 'Zarząd i sekcje z osobami kontaktowymi na pierwszy rzut oka, szczegółowe role klubowe zamiast jednego przełącznika administratora, w tym wielokrotne członkostwo w klubach.',
         'home.overview-cta': 'Zobacz wszystkie funkcje',
 
-        'home.personas-eyebrow': 'Dla kogo',
         'home.personas-title': 'Odpowiedni widok dla każdego w klubie',
         'home.personas-subtitle': 'Zaprojektowane dla różnych typów klubów: sportowych, kulturalnych, muzycznych, ochotniczej straży pożarnej, ogrodów działkowych czy stowarzyszeń wsparcia, o podobnej strukturze podstawowej.',
         'home.persona.mitglieder.title': 'Aktywni członkowie',
@@ -510,7 +487,6 @@ const HomeTranslation: Translation = {
         'home.persona.externe.title': 'Zewnętrzni dostawcy i sponsorzy',
         'home.persona.externe.body': 'Informacje o dostępie i lokalizacji, bez żadnego dostępu do danych członków.',
 
-        'home.next-eyebrow': 'Co dalej',
         'home.next-title': 'Wciąż rozwijamy produkt',
         'home.next-subtitle': 'Te pomysły znajdują się na mapie rozwoju, jeszcze bez ustalonej daty, ale już konkretnie zaplanowane.',
         'home.next.kommunikation.title': 'Komunikacja',
@@ -544,7 +520,6 @@ const HomeTranslation: Translation = {
         'home.pagenav-fuer-wen': 'Для кого',
         'home.pagenav-next': 'Что дальше',
 
-        'home.overview-eyebrow': 'Функции',
         'home.overview-title': 'Всё, что нужно клубу каждый день',
         'home.overview-subtitle': 'Никакой мозаики из разрозненных инструментов, а одно центральное место на основе ролей для всего клуба.',
         'home.card.mitglieder.title': 'Управление членами',
@@ -561,7 +536,6 @@ const HomeTranslation: Translation = {
         'home.card.vereinsinfo.body': 'Правление и секции с контактными лицами наглядно, детальные роли клуба вместо одного общего переключателя администратора, включая членство в нескольких клубах.',
         'home.overview-cta': 'Смотреть все функции',
 
-        'home.personas-eyebrow': 'Для кого',
         'home.personas-title': 'Подходящий вид для каждого в клубе',
         'home.personas-subtitle': 'Разработано для клубов любого типа: спортивных, культурных, музыкальных, добровольных пожарных дружин, садовых товариществ или благотворительных объединений с похожей базовой структурой.',
         'home.persona.mitglieder.title': 'Активные члены',
@@ -575,7 +549,6 @@ const HomeTranslation: Translation = {
         'home.persona.externe.title': 'Внешние поставщики услуг и спонсоры',
         'home.persona.externe.body': 'Информация о доступе и локации без какого-либо доступа к данным членов.',
 
-        'home.next-eyebrow': 'Что дальше',
         'home.next-title': 'Мы продолжаем разрабатывать продукт',
         'home.next-subtitle': 'Эти идеи есть в дорожной карте, пока без фиксированной даты, но уже конкретно запланированы.',
         'home.next.kommunikation.title': 'Коммуникация',
@@ -609,7 +582,6 @@ const HomeTranslation: Translation = {
         'home.pagenav-fuer-wen': '対象者',
         'home.pagenav-next': '今後の予定',
 
-        'home.overview-eyebrow': '機能',
         'home.overview-title': '団体が日々必要とするすべてを',
         'home.overview-subtitle': '個別ツールの寄せ集めではなく、団体全体のための権限別の一つの場所です。',
         'home.card.mitglieder.title': '会員管理',
@@ -626,7 +598,6 @@ const HomeTranslation: Translation = {
         'home.card.vereinsinfo.body': '役員・部門とその担当者を一目で確認でき、単一の管理者スイッチではなく細かい団体内権限を採用、複数団体への同時所属にも対応します。',
         'home.overview-cta': 'すべての機能を見る',
 
-        'home.personas-eyebrow': '対象者',
         'home.personas-title': '団体内の誰にも合った表示',
         'home.personas-subtitle': 'スポーツ、文化、音楽、消防団、市民農園、支援団体など、似た基本構造を持つあらゆる団体を想定して設計されています。',
         'home.persona.mitglieder.title': '活動中の会員',
@@ -640,7 +611,6 @@ const HomeTranslation: Translation = {
         'home.persona.externe.title': '外部業者・スポンサー',
         'home.persona.externe.body': '会員データへのアクセスなしに、入場・拠点情報のみを取得できます。',
 
-        'home.next-eyebrow': '今後の予定',
         'home.next-title': '開発は続きます',
         'home.next-subtitle': 'これらのアイデアはロードマップに載っており、まだ確定日はありませんが、具体的に計画されています。',
         'home.next.kommunikation.title': 'コミュニケーション',
@@ -674,7 +644,6 @@ const HomeTranslation: Translation = {
         'home.pagenav-fuer-wen': '适用对象',
         'home.pagenav-next': '未来计划',
 
-        'home.overview-eyebrow': '功能',
         'home.overview-title': '社团日常所需的一切',
         'home.overview-subtitle': '不再拼凑各种独立工具，而是一个基于角色的中心平台，服务整个社团。',
         'home.card.mitglieder.title': '会员管理',
@@ -691,7 +660,6 @@ const HomeTranslation: Translation = {
         'home.card.vereinsinfo.body': '一目了然地查看理事会和各部门及其联系人，细粒度的社团角色而非单一的管理员开关，支持同时加入多个社团。',
         'home.overview-cta': '查看所有功能',
 
-        'home.personas-eyebrow': '适用对象',
         'home.personas-title': '为社团中的每个人提供合适的视图',
         'home.personas-subtitle': '面向各类社团设计：体育、文化、音乐、志愿消防队、社区花园或公益协会，具有相似的基本结构。',
         'home.persona.mitglieder.title': '活跃会员',
@@ -705,7 +673,6 @@ const HomeTranslation: Translation = {
         'home.persona.externe.title': '外部服务商与赞助商',
         'home.persona.externe.body': '获取门禁和场地信息，完全无法访问会员数据。',
 
-        'home.next-eyebrow': '未来计划',
         'home.next-title': '我们仍在持续开发',
         'home.next-subtitle': '以下想法已列入路线图，尚无确定日期，但已有具体规划。',
         'home.next.kommunikation.title': '沟通',
