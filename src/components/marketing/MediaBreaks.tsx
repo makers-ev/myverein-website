@@ -2,58 +2,41 @@
 
 import { useLanguage } from '@/contexts/LanguageContext';
 
-import { ToolIcon, type ToolId } from './HeroScene';
-import { getItem } from './marketingData';
-import { MK_SECTION, SectionHead, StatusSketch } from './Sketch';
-import { useInView } from './useInView';
+import { breakRows } from './marketingData';
+import { Band, SectionHead } from './Sketch';
 
-// Which MyVerein feature takes over from which classic tool. Status and wave come from marketingData, so flipping an
-// item to 'live' there turns the dashed sketch into ink here.
-const BREAKS: { tool: ToolId; item: string }[] = [
-    { tool: 'excel', item: 'csv-import-export' },
-    { tool: 'doodle', item: 'scheduling-poll' },
-    { tool: 'whatsapp', item: 'broadcast' },
-    { tool: 'zettel', item: 'bulletin-board' },
-    { tool: 'anwesenheit', item: 'training-attendance' },
-];
-
-/** Chapter 1: five classic tools fly into one app card as the section scrolls into view. */
+/**
+ * Chapter 1 "Fünf Orte für einen Verein": every classic place (struck through, "Bisher") next to what takes over. Status
+ * comes from marketingData, so a planned item would be marked as such instead of being presented as available.
+ */
 export default function MediaBreaks() {
     const { t } = useLanguage();
-    const { ref, stateClass } = useInView<HTMLDivElement>({ threshold: 0.25 });
 
     return (
-        <section aria-labelledby="mk-breaks-title" className={MK_SECTION}>
-            <SectionHead id="mk-breaks-title" title={t('mk.breaks.title')} intro={t('mk.breaks.intro')} />
-
-            <div ref={ref} className={`${stateClass} mt-12 overflow-x-clip`}>
-                <div className="rounded-3xl border border-border bg-muted/50 p-4 sm:p-6">
-                    <p className="mb-4 px-1 text-lg font-semibold text-foreground">{t('mk.breaks.app')}</p>
-                    <ul className="grid gap-4 md:grid-cols-6">
-                        {BREAKS.map(({ tool, item }, i) => {
-                            const entry = getItem(item);
-                            return (
-                                <li key={tool} className={`mk-b1-fly mk-b1-fly-${i + 1} mk-d${i + 1} ${i < 3 ? 'md:col-span-2' : 'md:col-span-3'}`}>
-                                    <StatusSketch status={entry.status} className="h-full">
-                                        <p className="flex items-center gap-2 text-sm text-muted-foreground">
-                                            <ToolIcon tool={tool} className="size-6" />
-                                            <span>
-                                                {t('mk.breaks.from')} <span className="font-medium">{t(`mk.hero.obj.${tool}`)}</span>
-                                            </span>
-                                        </p>
-                                        <h3 className="mt-4 text-lg font-semibold leading-snug">
-                                            <span className="sr-only">{t('mk.breaks.to')} </span>
-                                            {t(`${entry.i18nKey}.title`)}
-                                        </h3>
-                                        <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground">{t(`${entry.i18nKey}.body`)}</p>
-                                    </StatusSketch>
-                                </li>
-                            );
-                        })}
-                    </ul>
-                </div>
-                <p className="mt-4 max-w-2xl text-sm text-muted-foreground">{t('mk.breaks.legend')}</p>
+        <Band tone="card" labelledBy="mk-breaks-title" className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)] lg:gap-16">
+            <div className="flex flex-col gap-5">
+                <SectionHead id="mk-breaks-title" title={t('mk.breaks.title')} intro={t('mk.breaks.intro')} />
+                <p className="mk-hand max-w-sm -rotate-[1.5deg] rounded-2xl bg-accent-soft px-5 py-4 text-[1.1875rem] leading-snug text-accent-soft-foreground">{t('mk.breaks.note')}</p>
             </div>
-        </section>
+
+            <ul className="border-b border-border">
+                {breakRows.map(({ tool, status }) => (
+                    <li key={tool} className="grid gap-1 border-t border-border py-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] sm:items-baseline sm:gap-6 sm:py-[1.125rem]">
+                        <p className="text-[0.9375rem] text-muted-foreground">
+                            <span className="line-through decoration-accent decoration-2">{t(`mk.breaks.${tool}.from`)}</span>
+                            <span className="block text-[0.8125rem]">{t('mk.breaks.before')}</span>
+                        </p>
+                        <div>
+                            <h3 className="text-lg font-bold tracking-[-0.01em] text-foreground">
+                                <span className="sr-only">{t('mk.breaks.to')} </span>
+                                {t(`mk.breaks.${tool}.to`)}
+                            </h3>
+                            <p className="mt-0.5 text-[0.9375rem] text-muted-foreground">{t(`mk.breaks.${tool}.body`)}</p>
+                            {status === 'soon' && <p className="mt-1 text-sm font-medium text-muted-foreground">{t('mk.breaks.soon')}</p>}
+                        </div>
+                    </li>
+                ))}
+            </ul>
+        </Band>
     );
 }
