@@ -1,16 +1,60 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Search } from 'lucide-react';
 
 import { useLanguage } from '@/contexts/LanguageContext';
 
-import { heroCardLineCount, heroToolIds, heroWordCount } from './marketingData';
+import { heroCardLineCount, heroToolIds, heroWordCount, type ToolId } from './marketingData';
+import Network from './Network';
 import { CheckMark, Draw, MK_BTN_PRIMARY, MK_BTN_SECONDARY, MK_WRAP } from './Sketch';
 import { useInView } from './useInView';
 
 const WORD_KEYS = Array.from({ length: heroWordCount }, (_, i) => `mk.hero.word.${i}`);
+const ICONS: Record<ToolId, ReactNode> = {
+    excel: (
+        <>
+            <rect x="4" y="5" width="24" height="22" rx="2" />
+            <path d="M4 12h24M4 19h24M12 5v22M20 5v22" />
+        </>
+    ),
+    whatsapp: (
+        <>
+            <path d="M6 7h20a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H15l-6 5v-5H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z" />
+            <path d="M10 14h.01M16 14h.01M22 14h.01" strokeWidth="3" />
+        </>
+    ),
+    doodle: (
+        <>
+            <rect x="4" y="6" width="24" height="21" rx="2" />
+            <path d="M4 12h24M10 3v6M22 3v6M9 20l2.5 2.5L15 17M19 20h6" />
+        </>
+    ),
+    zettel: (
+        <>
+            <path d="M6 5h20v16l-6 6H6z" />
+            <path d="M20 27v-6h6M10 11h12M10 16h8" />
+        </>
+    ),
+    anwesenheit: (
+        <>
+            <rect x="7" y="6" width="18" height="22" rx="2" />
+            <rect x="12" y="3" width="8" height="5" rx="1" />
+            <path d="M11 14l1.5 1.5L15 12M18 14h4M11 21l1.5 1.5L15 19M18 21h4" />
+        </>
+    ),
+};
+
+/** Small hand-drawn glyph for one of the five classic club places. Decorative; the label is always next to it. */
+function ToolIcon({ tool }: { tool: ToolId }) {
+    return (
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-8 shrink-0 stroke-current">
+            {ICONS[tool]}
+        </svg>
+    );
+}
+
 const CARD_LINES = Array.from({ length: heroCardLineCount }, (_, i) => `mk.hero.card.l${i + 1}`);
 
 /**
@@ -55,49 +99,36 @@ export default function HeroScene() {
                     <p className="max-w-[28rem] text-sm leading-relaxed text-muted-foreground">{t('mk.hero.words.sr', { words: WORD_KEYS.map((key) => t(key)).join(', ') })}</p>
                 </div>
 
-                <div
-                    ref={ref}
-                    role="group"
-                    aria-label={t('mk.hero.stage.alt')}
-                    className={`flex min-h-[32rem] flex-col justify-center rounded-[2rem] bg-muted p-4 sm:min-h-[37.5rem] sm:p-6 ${messy ? 'is-messy' : ''}`}
-                >
-                    <div className="mk-zone">
-                        <div>
-                            <ul className="flex flex-wrap justify-center gap-x-3 gap-y-4 px-1 pb-2 pt-4 sm:justify-start sm:gap-x-4">
-                                {heroToolIds.map((tool, i) => (
-                                    <li
-                                        key={tool}
-                                        className={`mk-chip mk-chip-${i + 1} mk-d${i + 1} flex items-center gap-2 rounded-xl border-[1.5px] border-dashed border-control bg-card px-3 py-2 text-[0.8125rem] font-semibold text-card-foreground shadow-xs sm:px-3.5 sm:text-sm`}
-                                    >
-                                        <CheckMark className="size-4 text-success" />
-                                        {t(`mk.hero.obj.${tool}`)}
-                                    </li>
-                                ))}
-                            </ul>
-                            <svg viewBox="0 0 520 70" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="none" className="mk-arrows block h-14 w-full sm:h-[4.25rem]">
-                                <g strokeWidth="2" strokeLinecap="round" className="stroke-control">
-                                    <path d="M60 4C60 40 200 36 260 62" vectorEffect="non-scaling-stroke" />
-                                    <path d="M180 4C180 36 230 40 260 62" vectorEffect="non-scaling-stroke" />
-                                    <path d="M330 4C330 36 290 44 262 62" vectorEffect="non-scaling-stroke" />
-                                    <path d="M130 4C130 40 220 40 258 62" vectorEffect="non-scaling-stroke" />
-                                    <path d="M250 4C250 30 256 44 260 62" vectorEffect="non-scaling-stroke" />
-                                </g>
-                                <path d="M250 54l10 12 10-12" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" className="stroke-primary-text" />
-                            </svg>
+                <div>
+                    <div
+                        ref={ref}
+                        role="group"
+                        aria-label={t('mk.hero.stage.alt')}
+                        className={`relative h-[32rem] overflow-hidden rounded-[2rem] bg-muted sm:h-[34rem] lg:h-[37.5rem] ${messy ? 'mk-b1-messy' : ''}`}
+                    >
+                        <Network className="absolute inset-0 size-full opacity-40" />
+                        <div className="absolute inset-0 flex items-center justify-center">
+                            <div className="mk-b1-card w-[15.5rem] rounded-3xl border-t-[6px] border-accent bg-primary p-5 text-primary-foreground shadow-hero sm:w-80 sm:p-6">
+                                <p className="text-[1.5rem] font-extrabold tracking-[-0.03em] sm:text-[1.75rem]">{t('mk.hero.card.title')}</p>
+                                <ul className="mt-3 space-y-2.5 text-[0.9375rem] sm:mt-4 sm:space-y-3 sm:text-base">
+                                    {CARD_LINES.map((key) => (
+                                        <li key={key} className="flex gap-2.5">
+                                            <CheckMark className="mt-0.5 size-[1.125rem]" />
+                                            {t(key)}
+                                        </li>
+                                    ))}
+                                </ul>
+                                <p className="mt-4 text-[0.8125rem]">{t('mk.hero.card.note')}</p>
+                            </div>
                         </div>
-                    </div>
-
-                    <div className="rounded-3xl border-t-[6px] border-accent bg-primary p-5 text-primary-foreground shadow-hero sm:p-6">
-                        <p className="text-[1.75rem] font-extrabold tracking-[-0.03em]">{t('mk.hero.card.title')}</p>
-                        <ul className="mt-4 space-y-3 text-base">
-                            {CARD_LINES.map((key) => (
-                                <li key={key} className="flex items-center gap-2.5">
-                                    <CheckMark className="size-[1.125rem]" />
-                                    {t(key)}
-                                </li>
-                            ))}
-                        </ul>
-                        <p className="mt-4 text-[0.8125rem]">{t('mk.hero.card.note')}</p>
+                        {heroToolIds.map((tool, i) => (
+                            <div key={tool} aria-hidden="true" className={`mk-b1-obj mk-b1-o${i + 1} mk-d${i + 1}`}>
+                                <div className="flex w-[5.5rem] flex-col items-center gap-1.5 rounded-xl bg-card px-2 py-3 text-foreground shadow-md sm:w-28">
+                                    <ToolIcon tool={tool} />
+                                    <span className="text-center text-xs font-medium leading-tight">{t(`mk.hero.obj.${tool}`)}</span>
+                                </div>
+                            </div>
+                        ))}
                     </div>
 
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
