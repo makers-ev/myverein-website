@@ -174,14 +174,18 @@ function ShellBody({ switchKey, children }: { switchKey: number; children: React
     );
 }
 
-/** Signed-in app frame (Wave 14 S1): club switcher + search + breadcrumbs header, collapsible grouped sidebar (drawer on small screens). */
-export default function AppShell({ children }: { children: ReactNode }) {
+/** Signed-in app frame (Wave 14 S1; `overlay` = dialogs that read the active club, e.g. the intro): club switcher + search + breadcrumbs header, collapsible grouped sidebar (drawer on small screens). */
+export default function AppShell({ children, overlay }: { children: ReactNode; overlay?: ReactNode }) {
     return (
         <ActiveClubProvider>
             {(switchKey) => (
-                <Suspense fallback={<Skeleton className="mx-auto max-w-6xl px-4 py-10" />}>
-                    <ShellBody switchKey={switchKey}>{children}</ShellBody>
-                </Suspense>
+                <>
+                    <Suspense fallback={<Skeleton className="mx-auto max-w-6xl px-4 py-10" />}>
+                        <ShellBody switchKey={switchKey}>{children}</ShellBody>
+                    </Suspense>
+                    {/* Needs the active club's rights (same source as the sidebar) but must not remount on a club switch. */}
+                    {overlay}
+                </>
             )}
         </ActiveClubProvider>
     );
