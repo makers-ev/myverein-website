@@ -24,12 +24,12 @@ pipeline {
             env.TARGET  = 'prod'
             env.TAG     = sha
             env.OVERLAY = 'myverein/overlays/prod'
-            env.API_URL = 'https://api.myverein.lpj.app'
+            env.API_URL = 'https://api.myverein.space'
           } else {
             env.TARGET  = 'dev'
             env.TAG     = "dev-${sha}"
             env.OVERLAY = 'myverein/overlays/test'
-            env.API_URL = 'https://testapi.myverein.lpj.app'
+            env.API_URL = 'https://testapi.myverein.space'
           }
           echo "branch=${env.BRANCH_NAME} target=${env.TARGET} tag=${env.TAG}"
         }

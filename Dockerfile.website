@@ -19,9 +19,9 @@ COPY . .
 # as defaults (keep in sync with .env.example). Override one with
 # `--build-arg NAME=value` (the Jenkinsfile does this for the staging backend).
 # Never pass an empty value: "" would override the in-code fallbacks.
-ARG NEXT_PUBLIC_BACKEND_URL=https://api.myverein.lpj.app
-ARG NEXT_PUBLIC_SITE_URL=https://myverein.lpj.app
-ARG NEXT_PUBLIC_DOCS_URL=https://docs.myverein.lpj.app
+ARG NEXT_PUBLIC_BACKEND_URL=https://api.myverein.space
+ARG NEXT_PUBLIC_SITE_URL=https://myverein.space
+ARG NEXT_PUBLIC_DOCS_URL=https://docs.myverein.space
 ENV NEXT_PUBLIC_BACKEND_URL=$NEXT_PUBLIC_BACKEND_URL \
     NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
     NEXT_PUBLIC_DOCS_URL=$NEXT_PUBLIC_DOCS_URL

@@ -735,8 +735,8 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
                 type: 'improvement',
                 title: { de: 'Hilfe-Portal online', en: 'Help portal online' },
                 description: {
-                    de: 'Handbuch, Anleitungen, Glossar und FAQ findest du unter docs.myverein.lpj.app. Auf Deutsch, mit Suche und ohne Tracking.',
-                    en: 'Manual, guides, glossary and FAQ are at docs.myverein.lpj.app. In German, with search and without tracking.',
+                    de: 'Handbuch, Anleitungen, Glossar und FAQ findest du unter docs.myverein.space. Auf Deutsch, mit Suche und ohne Tracking.',
+                    en: 'Manual, guides, glossary and FAQ are at docs.myverein.space. In German, with search and without tracking.',
                 },
             },
             {
