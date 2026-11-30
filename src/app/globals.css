@@ -327,36 +327,40 @@ body {
 /* Handwritten asides: system handwriting faces only, never for anything that has to be read as UI. */
 .mk-hand { font-family: "Bradley Hand", "Segoe Print", "Marker Felt", "Comic Sans MS", cursive; }
 
-/* Photo slot: quiet diagonal stripes until a real photo exists. */
-.mk-photo {
-  background-color: var(--muted);
-  background-image: repeating-linear-gradient(
-    45deg,
-    transparent 0 9px,
-    color-mix(in srgb, var(--foreground) 6%, transparent) 9px 14px
-  );
+/* Hero stage. The server renders the tidy end state (the tools sit inside the card); once JS runs `.mk-b1-messy` throws them
+ * around the card, and "Aufräumen" flutters them back in. The club network behind them grows when the stage scrolls into view. */
+.mk-b1-obj {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.6);
 }
-
-/* Hero stage. The server renders the tidy end state (zone collapsed, everything in the card); once JS runs `.is-messy`
- * opens the zone and the five places lie scattered above the card. Toggling "Aufräumen" sinks them into the card. */
-.mk-zone { display: grid; grid-template-rows: 0fr; opacity: 0; }
-.mk-zone > div { min-height: 0; overflow: hidden; }
-.is-messy .mk-zone { grid-template-rows: 1fr; opacity: 1; }
-.mk-chip { opacity: 0; transform: translateY(3rem) scale(0.8); }
-.is-messy .mk-chip { opacity: 1; transform: rotate(var(--chip-r, 0deg)) translateY(var(--chip-y, 0px)); }
-.mk-chip-1 { --chip-r: -4deg; --chip-y: 10px; }
-.mk-chip-2 { --chip-r: 3deg; --chip-y: -4px; }
-.mk-chip-3 { --chip-r: -2deg; --chip-y: 12px; }
-.mk-chip-4 { --chip-r: 5deg; --chip-y: 2px; }
-.mk-chip-5 { --chip-r: -3deg; --chip-y: 8px; }
-.mk-arrows { opacity: 0.9; }
+.mk-b1-o1 { --b1-x: 17%; --b1-y: 11%; --b1-rot: -6deg; }
+.mk-b1-o2 { --b1-x: 83%; --b1-y: 13%; --b1-rot: 5deg; }
+.mk-b1-o3 { --b1-x: 14%; --b1-y: 52%; --b1-rot: 4deg; }
+.mk-b1-o4 { --b1-x: 86%; --b1-y: 54%; --b1-rot: -4deg; }
+.mk-b1-o5 { --b1-x: 50%; --b1-y: 90%; --b1-rot: 2deg; }
+.mk-b1-messy .mk-b1-obj {
+  left: var(--b1-x);
+  top: var(--b1-y);
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(var(--b1-rot));
+}
+.mk-b1-messy .mk-b1-card { transform: scale(0.96); }
 
 /* Day list (a week in the club): only colour changes between the days. */
 .mk-day-row[aria-current="true"] { background-color: var(--primary-soft); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .mk-zone { transition: grid-template-rows 600ms var(--ease-out), opacity 400ms var(--ease-out); }
-  .mk-chip { transition: opacity 400ms var(--ease-out) var(--mk-delay, 0s), transform 600ms var(--ease-out) var(--mk-delay, 0s); }
+  .mk-b1-obj {
+    transition: left 700ms var(--ease-out) var(--mk-delay, 0s),
+      top 700ms var(--ease-out) var(--mk-delay, 0s),
+      transform 700ms var(--ease-out) var(--mk-delay, 0s),
+      opacity 400ms var(--ease-out) var(--mk-delay, 0s);
+  }
+  .mk-b1-card { transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); }
   .mk-day-row { transition: background-color 200ms var(--ease-out); }
 }
 /* mk:home end */

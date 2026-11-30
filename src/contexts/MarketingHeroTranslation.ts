@@ -7,8 +7,6 @@ type Translation = {
 
 const MarketingHeroTranslation: Translation = {
     de: {
-        'mk.photo.alt': 'Platzhalter für Foto: {{caption}}',
-        'mk.photo.label': 'Foto: {{caption}}',
 
         'mk.hero.title-1': 'Dein Verein.',
         'mk.hero.title-2': 'Ein Ort.',
@@ -62,8 +60,6 @@ const MarketingHeroTranslation: Translation = {
         'mk.breaks.anwesenheit.body': 'Auch für Mitglieder ohne Konto und Gäste.',
     },
     en: {
-        'mk.photo.alt': 'Photo placeholder: {{caption}}',
-        'mk.photo.label': 'Photo: {{caption}}',
 
         'mk.hero.title-1': 'Your club.',
         'mk.hero.title-2': 'One place.',
