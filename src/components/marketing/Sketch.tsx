@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import type { ElementType, ReactNode } from 'react';
 
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -90,14 +91,18 @@ export function PaperCard({
     return <Tag className={`relative rounded-3xl bg-card p-6 text-card-foreground shadow-card ${className}`}>{children}</Tag>;
 }
 
-/** Photo slot until real photos exist: striped surface with a visible caption; announced as "Platzhalter für Foto: ...". */
-export function PhotoPlaceholder({ caption, className = '' }: { caption: string; className?: string }) {
-    const { t } = useLanguage();
+/** Files under `public/marketing/photos/` (all CC0 or public domain, credits in CREDITS.md there), resized to 1100x700 at build time. */
+export type PhotoName = 'sporthalle' | 'sporthalle-aussen' | 'chor' | 'feuerwehr' | 'schach' | 'kleingarten' | 'orchester' | 'schiessanlage' | 'vereinsheim';
+
+/**
+ * Real photo served from our own origin (no third-party request). `unoptimized`: the files are already resized WebP, and the image
+ * optimizer's internal fetch would be rejected by the host check in `proxy.ts`.
+ * The frame crops it with `object-cover` to whatever height the layout gives.
+ */
+export function MarketingPhoto({ name, alt, className = '', priority = false }: { name: PhotoName; alt: string; className?: string; priority?: boolean }) {
     return (
-        <div role="img" aria-label={t('mk.photo.alt', { caption })} className={`mk-photo relative overflow-hidden rounded-[1.25rem] ${className}`}>
-            <p className="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] rounded-xl bg-card/90 px-3 py-2 text-[0.8125rem] leading-snug text-card-foreground">
-                {t('mk.photo.label', { caption })}
-            </p>
+        <div className={`relative overflow-hidden rounded-[1.25rem] bg-muted ${className}`}>
+            <Image src={`/marketing/photos/${name}.webp`} alt={alt} width={1100} height={700} unoptimized priority={priority} className="size-full object-cover" />
         </div>
     );
 }

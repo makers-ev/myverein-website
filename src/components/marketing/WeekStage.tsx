@@ -5,7 +5,7 @@ import { useRef, useState, type KeyboardEvent } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 import { getItem, weekDayIds } from './marketingData';
-import { Band, Draw, Marker, PhotoPlaceholder, SectionHead } from './Sketch';
+import { Band, Draw, Marker, MarketingPhoto, SectionHead } from './Sketch';
 
 type Day = { id: (typeof weekDayIds)[number]; item: string; extras: string[] };
 
@@ -141,7 +141,7 @@ export default function WeekStage() {
                     </div>
                 </div>
 
-                <PhotoPlaceholder caption={t('mk.week.photo')} className="order-2 h-52 sm:h-[16rem] lg:order-1 lg:h-[18.75rem]" />
+                <MarketingPhoto name="sporthalle-aussen" alt={t('mk.week.photo')} className="order-2 h-52 sm:h-[16rem] lg:order-1 lg:h-[18.75rem]" />
 
                 <div className="order-3 flex items-start gap-3 pl-1">
                     <Draw paths={['M6 4C8 22 22 30 44 30', 'M36 22l9 8-9 7']} viewBox="0 0 52 40" className="mt-1 hidden h-9 w-11 shrink-0 -scale-y-100 sm:block" pathClassName="stroke-accent stroke-[2.5]" />

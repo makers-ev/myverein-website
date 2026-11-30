@@ -3,7 +3,7 @@
 import { useLanguage } from '@/contexts/LanguageContext';
 
 import { getItem, outreachItemIds } from './marketingData';
-import { Band, CheckMark, Marker, PhotoPlaceholder, SectionHead } from './Sketch';
+import { Band, CheckMark, Marker, MarketingPhoto, SectionHead } from './Sketch';
 
 const LOGOS = [1, 2, 3];
 
@@ -17,7 +17,7 @@ function ClubPagePreview() {
                 <span className="text-[0.8125rem] text-muted-foreground">{t('mk.out.preview.title')}</span>
             </div>
             <div className="flex flex-col gap-4 p-5">
-                <PhotoPlaceholder caption={t('mk.out.preview.photo')} className="h-44 sm:h-[12.5rem]" />
+                <MarketingPhoto name="vereinsheim" alt={t('mk.out.preview.photo')} className="h-44 sm:h-[12.5rem]" />
                 <div className="flex flex-wrap items-center justify-between gap-4">
                     <div>
                         <p className="text-[1.375rem] font-bold leading-tight tracking-[-0.02em] text-card-foreground">{t('mk.out.preview.name')}</p>
