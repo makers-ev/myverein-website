@@ -11,7 +11,7 @@ import type { ContactCategory } from '../api/contact/route';
 const CATEGORIES: ContactCategory[] = ['beta', 'bug', 'feature', 'general'];
 
 // TODO: point this at your real support address before shipping (also used by the mailto fallback below).
-const CONTACT_EMAIL = 'contact@example.com';
+const CONTACT_EMAIL = 'contact@myverein.space';
 
 function mailtoFallback(name: string, email: string, category: ContactCategory, message: string): string {
   const subject = encodeURIComponent(`${appName} contact form (${category})`);
