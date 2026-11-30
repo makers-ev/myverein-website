@@ -5,7 +5,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { getItem, trustPointIds } from './marketingData';
 import { Band, CheckMark, SectionHead } from './Sketch';
 
-/** Chapter "Vertrauen statt Kleingedrucktes": four protections the club can check for itself. */
+/** Chapter "Vertrauen statt Kleingedrucktes": protections the club can check for itself. */
 export default function TrustSection() {
     const { t } = useLanguage();
     const consents = getItem('consents');

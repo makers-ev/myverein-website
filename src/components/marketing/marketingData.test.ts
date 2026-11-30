@@ -100,7 +100,7 @@ describe('marketingData', () => {
         keys.push('mk.out.title.pre', 'mk.out.title.mark', 'mk.out.intro', 'mk.out.note');
         for (const id of outreachItemIds) keys.push(`mk.out.${id}.title`, `mk.out.${id}.body`);
         for (const part of ['alt', 'tag', 'title', 'photo', 'name', 'meta', 'cta', 'supporters', 'logo']) keys.push(`mk.out.preview.${part}`);
-        keys.push('mk.finder.title', 'mk.finder.intro', 'mk.finder.map.alt', 'mk.photo.alt', 'mk.photo.label');
+        keys.push('mk.finder.title', 'mk.finder.intro', 'mk.finder.map.alt');
         for (const row of breakRows) keys.push(`mk.breaks.${row.tool}.from`, `mk.breaks.${row.tool}.to`, `mk.breaks.${row.tool}.body`);
         keys.push('mk.breaks.title', 'mk.breaks.intro', 'mk.breaks.note', 'mk.breaks.before', 'mk.breaks.to', 'mk.breaks.soon');
         keys.push('mk.hero.title-1', 'mk.hero.title-2', 'mk.hero.subtitle', 'mk.hero.cta-find', 'mk.hero.caption.messy', 'mk.hero.caption.tidy', 'mk.hero.tidy', 'mk.hero.stage.alt', 'mk.hero.words.sr', 'mk.hero.card.title', 'mk.hero.card.note');
@@ -125,8 +125,8 @@ describe('marketingData', () => {
         for (const row of breakRows) expect(getItem(row.item).status).toBe(row.status);
     });
 
-    it('lists four trust points that all exist as items', () => {
-        expect(trustPointIds).toHaveLength(4);
+    it('lists two trust points that all exist as items', () => {
+        expect(trustPointIds).toHaveLength(2);
         for (const id of trustPointIds) expect(getItem(id).status).toBe('live');
     });
 

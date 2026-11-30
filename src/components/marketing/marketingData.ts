@@ -64,8 +64,6 @@ export const marketingItems: MarketingItem[] = defineItems([
     { id: 'club-stats', status: 'live', group: 'club', featureRef: ['11.17'], icon: 'chart' },
     { id: 'csv-import-export', status: 'live', group: 'club', featureRef: ['11.34', '11.35', '11.43', '11.44'], icon: 'sheet' },
     { id: 'rights-deny-default', status: 'live', group: 'rights', featureRef: ['11.12', '11.13', '11.14'], icon: 'lock' },
-    { id: 'profile-photo-minors', status: 'live', group: 'rights', featureRef: ['11.28', '11.29'], icon: 'portrait' },
-    { id: 'signed-links', status: 'live', group: 'rights', featureRef: ['11.32'], icon: 'link' },
     { id: 'sensitive-audit', status: 'live', group: 'rights', featureRef: ['11.33'], icon: 'log' },
     { id: 'found-club', status: 'live', group: 'club', featureRef: ['10.1'], icon: 'flag' },
     { id: 'club-switcher', status: 'live', group: 'club', featureRef: ['2.5', '11.19'], icon: 'switch' },
@@ -165,7 +163,7 @@ export const breakRows: { tool: ToolId; item: string; status: Status }[] = heroT
 }));
 export const heroCardLineCount = 4;
 /** Trust chapter points in reading order; each needs `mk.trust.check.<id>`. */
-export const trustPointIds = ['rights-deny-default', 'signed-links', 'profile-photo-minors', 'sensitive-audit'] as const;
+export const trustPointIds = ['rights-deny-default', 'sensitive-audit'] as const;
 export const rolePointCount = 4;
 export const clubIds = ['sport', 'chor', 'feuerwehr', 'schach', 'tanz', 'schuetzen', 'kleingarten', 'musik'] as const;
 export const clubListKeys = ['cat', 'dep', 'rol'] as const;
