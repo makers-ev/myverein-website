@@ -11,7 +11,7 @@ import { ForgotPasswordPrompt } from '@/features/auth/components/ForgotPasswordP
 import { resolveCallbackUrl, verifyEmailCallback } from '@/lib/resolveCallbackUrl';
 import { postLoginTarget } from '@/lib/familie';
 
-import { PasswordInput } from './PasswordInput';
+import { PasswordInput } from '@/components/PasswordInput';
 
 type Mode = 'sign-in' | 'sign-up';
 
