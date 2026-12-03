@@ -1,5 +1,7 @@
 import { Metadata } from "next";
 
+import { appName } from "../../project.config.json";
+
 interface SiteMetadataParams {
     title: string;
     description: string;
@@ -31,6 +33,7 @@ export function createSiteMetadata({
         description,
         keywords,
         openGraph: {
+            siteName: appName,
             url,
             type: "website",
             title,
