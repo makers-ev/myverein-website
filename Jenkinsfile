@@ -69,7 +69,7 @@ pipeline {
       when { branch 'main' }
       // when { anyOf { branch 'staging'; branch 'main' } }
       steps {
-        withCredentials([usernamePassword(credentialsId: 'github-app-lpj-jenkins-ci',
+        withCredentials([usernamePassword(credentialsId: 'github-app-lpj-manifests',
                                           usernameVariable: 'GH_APP', passwordVariable: 'GH_TOKEN')]) {
           sh '''
             set -eu
