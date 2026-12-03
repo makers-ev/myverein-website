@@ -32,11 +32,12 @@ import UxTranslation from './UxTranslation';
 import TreffenTranslation from './TreffenTranslation';
 import VereinTranslation from './VereinTranslation';
 import VerfuegbarkeitTranslation from './VerfuegbarkeitTranslation';
+import WhyTranslation from './WhyTranslation';
 
 // Modules that are DE/EN-only by design (documented in each file's header; other languages fall back to English
 // per key via t()). Their keys are exempt from the "every language has every key" check.
 const DE_EN_ONLY_KEYS = new Set(
-  [AboutTranslation, AssemblyTranslation, ChangelogTranslation, CommunicationTranslation, CustomFieldsTranslation, DocumentsTranslation, EventAttendanceTranslation, EventHelpersTranslation, EventRegistrationTranslation, EventRidesTranslation, EventsCommonTranslation, FeaturesTranslation, FormBuilderTranslation, FormsTranslation, KalenderTranslation, MarketingHeroTranslation, MarketingStoryTranslation, MarketingTranslation, MarketingTrustTranslation, OutreachTranslation, PublicClubTranslation, ExternalAccessTranslation, IntroTranslation, PrivacyTranslation, ProfileModulesTranslation, RoadmapTranslation, StandorteTranslation, TreffenTranslation, UxTranslation, VereinTranslation, VerfuegbarkeitTranslation].flatMap(
+  [AboutTranslation, AssemblyTranslation, ChangelogTranslation, CommunicationTranslation, CustomFieldsTranslation, DocumentsTranslation, EventAttendanceTranslation, EventHelpersTranslation, EventRegistrationTranslation, EventRidesTranslation, EventsCommonTranslation, FeaturesTranslation, FormBuilderTranslation, FormsTranslation, KalenderTranslation, MarketingHeroTranslation, MarketingStoryTranslation, MarketingTranslation, MarketingTrustTranslation, OutreachTranslation, PublicClubTranslation, ExternalAccessTranslation, IntroTranslation, PrivacyTranslation, ProfileModulesTranslation, RoadmapTranslation, StandorteTranslation, TreffenTranslation, UxTranslation, VereinTranslation, VerfuegbarkeitTranslation, WhyTranslation].flatMap(
     (m) => Object.keys(m.en ?? {}),
   ),
 );
