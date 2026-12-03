@@ -144,7 +144,7 @@ export default function WhyPageContent() {
 
             <Band id="vergleich" labelledBy="why-compare-title">
                 <SectionHead id="why-compare-title" title={t('why.compare.title')} intro={t('why.compare.intro')} />
-                <div className="mt-10 overflow-x-auto rounded-2xl bg-card shadow-card">
+                <div className="mt-10 relative overflow-x-auto rounded-2xl bg-card shadow-card">
                     <table className="w-full min-w-[44rem] border-collapse text-left">
                         <caption className="sr-only">{t('why.compare.title')}</caption>
                         <thead>
