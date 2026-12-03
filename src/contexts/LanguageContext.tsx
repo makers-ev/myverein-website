@@ -8,6 +8,7 @@ import { COOKIE_NAME } from './languageCookie';
 import { type Language, supportedLanguageIds, isSupportedLanguage } from './supportedLanguages';
 import PageLayoutTranslation from './PageLayoutTranslation';
 import ComponentTranslation from './ComponentTranslation';
+import IntroTranslation from './IntroTranslation';
 import HomeTranslation from './HomeTranslation';
 import AuthTranslation from './AuthTranslation';
 import LegalTranslation from './LegalTranslation';
@@ -42,6 +43,7 @@ import MarketingHeroTranslation from './MarketingHeroTranslation';
 import MarketingStoryTranslation from './MarketingStoryTranslation';
 import MarketingTrustTranslation from './MarketingTrustTranslation';
 import OutreachTranslation from './OutreachTranslation';
+import WhyTranslation from './WhyTranslation';
 
 interface LanguageContextType {
     language: Language;
@@ -94,6 +96,8 @@ export const translations: Record<Language, Record<string, string>> = supportedL
             ...(id === 'de' || id === 'en' ? UxTranslation[id] : {}),
             ...(id === 'de' || id === 'en' ? PublicClubTranslation[id] : {}),
             ...(id === 'de' || id === 'en' ? ExternalAccessTranslation[id] : {}),
+            ...(id === 'de' || id === 'en' ? IntroTranslation[id] : {}),
+            ...(id === 'de' || id === 'en' ? WhyTranslation[id] : {}),
         };
         return acc;
     },

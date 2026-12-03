@@ -10,6 +10,7 @@ const PageLayoutTranslation: Translation = {
         // Navbar
         'nav.settings': 'Einstellungen',
         'nav.features': 'Funktionen',
+        'nav.why': 'Warum MyVerein',
         'nav.clubsearch': 'Vereinssuche',
         'nav.roadmap': 'Roadmap',
         'nav.changelog': 'Änderungsprotokoll',
@@ -20,6 +21,7 @@ const PageLayoutTranslation: Translation = {
         'footer.tagline': 'Mitgliederverwaltung, Kalender, Verfügbarkeit, Lager und Standort-Infocenter für Vereine: an einem Ort.',
         'footer.product.title': 'Produkt',
         'footer.product.features': 'Funktionen',
+        'footer.product.why': 'Warum MyVerein',
         'footer.product.pricing': 'Preise',
         'footer.product.roadmap': 'Roadmap',
         'footer.product.changelog': 'Änderungsprotokoll',
@@ -35,6 +37,7 @@ const PageLayoutTranslation: Translation = {
         'footer.cookie_settings': 'Cookie-Einstellungen',
         'footer.status': 'Systemstatus',
         'footer.rights': 'Alle Rechte vorbehalten.',
+        'footer.since': 'Since 2026',
 
         // 404 page
         'notFound.title': 'Seite nicht gefunden',
@@ -48,6 +51,7 @@ const PageLayoutTranslation: Translation = {
         // Navbar
         'nav.settings': 'Settings',
         'nav.features': 'Features',
+        'nav.why': 'Why MyVerein',
         'nav.clubsearch': 'Find a club',
         'nav.roadmap': 'Roadmap',
         'nav.changelog': 'Changelog',
@@ -58,6 +62,7 @@ const PageLayoutTranslation: Translation = {
         'footer.tagline': 'Member management, calendar, availability, inventory and location info center for clubs: in one place.',
         'footer.product.title': 'Product',
         'footer.product.features': 'Features',
+        'footer.product.why': 'Why MyVerein',
         'footer.product.pricing': 'Pricing',
         'footer.product.roadmap': 'Roadmap',
         'footer.product.changelog': 'Changelog',
@@ -73,6 +78,7 @@ const PageLayoutTranslation: Translation = {
         'footer.cookie_settings': 'Cookie Settings',
         'footer.status': 'System status',
         'footer.rights': 'All rights reserved.',
+        'footer.since': 'Since 2026',
 
         // 404 page
         'notFound.title': 'Page not found',
@@ -85,6 +91,7 @@ const PageLayoutTranslation: Translation = {
     fr: {
         'nav.settings': 'Paramètres',
         'nav.features': 'Fonctionnalités',
+        'nav.why': 'Pourquoi MyVerein',
         'nav.clubsearch': 'Trouver un club',
         'nav.roadmap': 'Feuille de route',
         'nav.changelog': 'Journal des modifications',
@@ -94,6 +101,7 @@ const PageLayoutTranslation: Translation = {
         'footer.tagline': 'Gestion des membres, calendrier, disponibilités, matériel et centre d’information des sites pour les associations : tout au même endroit.',
         'footer.product.title': 'Produit',
         'footer.product.features': 'Fonctionnalités',
+        'footer.product.why': 'Pourquoi MyVerein',
         'footer.product.pricing': 'Tarifs',
         'footer.product.roadmap': 'Feuille de route',
         'footer.product.changelog': 'Journal des modifications',
@@ -109,6 +117,7 @@ const PageLayoutTranslation: Translation = {
         'footer.cookie_settings': 'Paramètres des cookies',
         'footer.status': 'État du système',
         'footer.rights': 'Tous droits réservés.',
+        'footer.since': 'Since 2026',
 
         'notFound.title': 'Page non trouvée',
         'notFound.subtitle': "La page que vous recherchez n'existe pas ou a été déplacée.",
@@ -119,6 +128,7 @@ const PageLayoutTranslation: Translation = {
     es: {
         'nav.settings': 'Ajustes',
         'nav.features': 'Funciones',
+        'nav.why': 'Por qué MyVerein',
         'nav.clubsearch': 'Buscar club',
         'nav.roadmap': 'Hoja de ruta',
         'nav.changelog': 'Registro de cambios',
@@ -128,6 +138,7 @@ const PageLayoutTranslation: Translation = {
         'footer.tagline': 'Gestión de socios, calendario, disponibilidad, material y centro de información de sedes para asociaciones: todo en un solo lugar.',
         'footer.product.title': 'Producto',
         'footer.product.features': 'Funciones',
+        'footer.product.why': 'Por qué MyVerein',
         'footer.product.pricing': 'Precios',
         'footer.product.roadmap': 'Hoja de ruta',
         'footer.product.changelog': 'Registro de cambios',
@@ -143,6 +154,7 @@ const PageLayoutTranslation: Translation = {
         'footer.cookie_settings': 'Configuración de cookies',
         'footer.status': 'Estado del sistema',
         'footer.rights': 'Todos los derechos reservados.',
+        'footer.since': 'Since 2026',
 
         'notFound.title': 'Página no encontrada',
         'notFound.subtitle': 'La página que buscas no existe o ha sido movida.',
@@ -153,6 +165,7 @@ const PageLayoutTranslation: Translation = {
     pt: {
         'nav.settings': 'Definições',
         'nav.features': 'Funcionalidades',
+        'nav.why': 'Por que MyVerein',
         'nav.clubsearch': 'Encontrar clube',
         'nav.roadmap': 'Roteiro',
         'nav.changelog': 'Registo de alterações',
@@ -162,6 +175,7 @@ const PageLayoutTranslation: Translation = {
         'footer.tagline': 'Gestão de sócios, calendário, disponibilidade, material e centro de informação de locais para associações: tudo num só lugar.',
         'footer.product.title': 'Produto',
         'footer.product.features': 'Funcionalidades',
+        'footer.product.why': 'Por que MyVerein',
         'footer.product.pricing': 'Preços',
         'footer.product.roadmap': 'Roteiro',
         'footer.product.changelog': 'Registo de alterações',
@@ -177,6 +191,7 @@ const PageLayoutTranslation: Translation = {
         'footer.cookie_settings': 'Definições de cookies',
         'footer.status': 'Estado do sistema',
         'footer.rights': 'Todos os direitos reservados.',
+        'footer.since': 'Since 2026',
 
         'notFound.title': 'Página não encontrada',
         'notFound.subtitle': 'A página que procura não existe ou foi movida.',
@@ -187,6 +202,7 @@ const PageLayoutTranslation: Translation = {
     it: {
         'nav.settings': 'Impostazioni',
         'nav.features': 'Funzionalità',
+        'nav.why': 'Perché MyVerein',
         'nav.clubsearch': 'Trova un club',
         'nav.roadmap': 'Roadmap',
         'nav.changelog': 'Changelog',
@@ -196,6 +212,7 @@ const PageLayoutTranslation: Translation = {
         'footer.tagline': 'Gestione socie/i, calendario, disponibilità, materiale e centro informazioni sulle sedi per associazioni: tutto in un unico posto.',
         'footer.product.title': 'Prodotto',
         'footer.product.features': 'Funzionalità',
+        'footer.product.why': 'Perché MyVerein',
         'footer.product.pricing': 'Prezzi',
         'footer.product.roadmap': 'Roadmap',
         'footer.product.changelog': 'Changelog',
@@ -211,6 +228,7 @@ const PageLayoutTranslation: Translation = {
         'footer.cookie_settings': 'Impostazioni cookie',
         'footer.status': 'Stato del sistema',
         'footer.rights': 'Tutti i diritti riservati.',
+        'footer.since': 'Since 2026',
 
         'notFound.title': 'Pagina non trovata',
         'notFound.subtitle': 'La pagina cercata non esiste o è stata spostata.',
@@ -221,6 +239,7 @@ const PageLayoutTranslation: Translation = {
     nl: {
         'nav.settings': 'Instellingen',
         'nav.features': 'Functies',
+        'nav.why': 'Waarom MyVerein',
         'nav.clubsearch': 'Club zoeken',
         'nav.roadmap': 'Roadmap',
         'nav.changelog': 'Wijzigingslogboek',
@@ -230,6 +249,7 @@ const PageLayoutTranslation: Translation = {
         'footer.tagline': 'Ledenbeheer, agenda, beschikbaarheid, materiaalbeheer en een locatie-infocentrum voor verenigingen: alles op één plek.',
         'footer.product.title': 'Product',
         'footer.product.features': 'Functies',
+        'footer.product.why': 'Waarom MyVerein',
         'footer.product.pricing': 'Prijzen',
         'footer.product.roadmap': 'Roadmap',
         'footer.product.changelog': 'Wijzigingslogboek',
@@ -245,6 +265,7 @@ const PageLayoutTranslation: Translation = {
         'footer.cookie_settings': 'Cookie-instellingen',
         'footer.status': 'Systeemstatus',
         'footer.rights': 'Alle rechten voorbehouden.',
+        'footer.since': 'Since 2026',
 
         'notFound.title': 'Pagina niet gevonden',
         'notFound.subtitle': 'De pagina die je zoekt bestaat niet meer of is verplaatst.',
@@ -255,6 +276,7 @@ const PageLayoutTranslation: Translation = {
     pl: {
         'nav.settings': 'Ustawienia',
         'nav.features': 'Funkcje',
+        'nav.why': 'Dlaczego MyVerein',
         'nav.clubsearch': 'Znajdź klub',
         'nav.roadmap': 'Plan rozwoju',
         'nav.changelog': 'Dziennik zmian',
@@ -264,6 +286,7 @@ const PageLayoutTranslation: Translation = {
         'footer.tagline': 'Zarządzanie członkami, kalendarz, dostępność, zasoby oraz centrum informacji o lokalizacjach dla klubów: wszystko w jednym miejscu.',
         'footer.product.title': 'Produkt',
         'footer.product.features': 'Funkcje',
+        'footer.product.why': 'Dlaczego MyVerein',
         'footer.product.pricing': 'Cennik',
         'footer.product.roadmap': 'Plan rozwoju',
         'footer.product.changelog': 'Dziennik zmian',
@@ -279,6 +302,7 @@ const PageLayoutTranslation: Translation = {
         'footer.cookie_settings': 'Ustawienia plików cookie',
         'footer.status': 'Status systemu',
         'footer.rights': 'Wszelkie prawa zastrzeżone.',
+        'footer.since': 'Since 2026',
 
         'notFound.title': 'Nie znaleziono strony',
         'notFound.subtitle': 'Szukana strona nie istnieje lub została przeniesiona.',
@@ -289,6 +313,7 @@ const PageLayoutTranslation: Translation = {
     ru: {
         'nav.settings': 'Настройки',
         'nav.features': 'Возможности',
+        'nav.why': 'Почему MyVerein',
         'nav.clubsearch': 'Найти клуб',
         'nav.roadmap': 'Дорожная карта',
         'nav.changelog': 'Журнал изменений',
@@ -298,6 +323,7 @@ const PageLayoutTranslation: Translation = {
         'footer.tagline': 'Управление членами, календарь, доступность, инвентарь и информационный центр по локациям для клубов: всё в одном месте.',
         'footer.product.title': 'Продукт',
         'footer.product.features': 'Возможности',
+        'footer.product.why': 'Почему MyVerein',
         'footer.product.pricing': 'Цены',
         'footer.product.roadmap': 'Дорожная карта',
         'footer.product.changelog': 'Журнал изменений',
@@ -313,6 +339,7 @@ const PageLayoutTranslation: Translation = {
         'footer.cookie_settings': 'Настройки файлов cookie',
         'footer.status': 'Статус системы',
         'footer.rights': 'Все права защищены.',
+        'footer.since': 'Since 2026',
 
         'notFound.title': 'Страница не найдена',
         'notFound.subtitle': 'Искомая страница не существует или была перемещена.',
@@ -323,6 +350,7 @@ const PageLayoutTranslation: Translation = {
     ja: {
         'nav.settings': '設定',
         'nav.features': '機能',
+        'nav.why': 'MyVereinが選ばれる理由',
         'nav.clubsearch': 'クラブを探す',
         'nav.roadmap': 'ロードマップ',
         'nav.changelog': '更新履歴',
@@ -332,6 +360,7 @@ const PageLayoutTranslation: Translation = {
         'footer.tagline': '会員管理、カレンダー、空き状況、備品管理、拠点インフォセンターを団体向けに一つにまとめました。',
         'footer.product.title': 'プロダクト',
         'footer.product.features': '機能',
+        'footer.product.why': 'MyVereinが選ばれる理由',
         'footer.product.pricing': '料金',
         'footer.product.roadmap': 'ロードマップ',
         'footer.product.changelog': '更新履歴',
@@ -347,6 +376,7 @@ const PageLayoutTranslation: Translation = {
         'footer.cookie_settings': 'Cookie設定',
         'footer.status': 'システムステータス',
         'footer.rights': '全著作権所有。',
+        'footer.since': 'Since 2026',
 
         'notFound.title': 'ページが見つかりません',
         'notFound.subtitle': 'お探しのページは存在しないか、移動された可能性があります。',
@@ -357,6 +387,7 @@ const PageLayoutTranslation: Translation = {
     'zh-Hans': {
         'nav.settings': '设置',
         'nav.features': '功能',
+        'nav.why': 'MyVereinが選ばれる理由',
         'nav.clubsearch': '查找俱乐部',
         'nav.roadmap': '路线图',
         'nav.changelog': '更新日志',
@@ -366,6 +397,7 @@ const PageLayoutTranslation: Translation = {
         'footer.tagline': '为社团提供会员管理、日历、可用时间、物资管理与场地信息中心，集中在一处。',
         'footer.product.title': '产品',
         'footer.product.features': '功能',
+        'footer.product.why': 'MyVereinが選ばれる理由',
         'footer.product.pricing': '价格',
         'footer.product.roadmap': '路线图',
         'footer.product.changelog': '更新日志',
@@ -381,6 +413,7 @@ const PageLayoutTranslation: Translation = {
         'footer.cookie_settings': 'Cookie 设置',
         'footer.status': '系统状态',
         'footer.rights': '保留所有权利。',
+        'footer.since': 'Since 2026',
 
         'notFound.title': '页面未找到',
         'notFound.subtitle': '你要找的页面不存在或已被移动。',

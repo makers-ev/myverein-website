@@ -43,8 +43,12 @@ const DOCUMENTS_LINK: AuthNavAppLink = { name: 'nav.dokumente', href: '/dokument
  * `(protected)/layout.tsx`'s server-side session recheck. This only decides
  * what to *show* in the nav, same "optimistic only" principle src/proxy.ts's
  * own comment describes for middleware-level checks.
+ *
+ * `layout="popover"` (desktop navbar): the account menu opens as a dropdown under the avatar.
+ * `layout="inline"` (mobile menu): the same entries are listed in the flow of the menu. A dropdown there overflowed the screen
+ * to the left (the avatar sits at the left edge of the menu) and was cut off.
  */
-export function AuthNav({ appLinks = [] }: { appLinks?: AuthNavAppLink[] }) {
+export function AuthNav({ appLinks = [], layout = 'popover' }: { appLinks?: AuthNavAppLink[]; layout?: 'popover' | 'inline' }) {
     const { data: session, isPending } = authClient.useSession();
     const router = useRouter();
     const { t } = useLanguage();
@@ -101,6 +105,48 @@ export function AuthNav({ appLinks = [] }: { appLinks?: AuthNavAppLink[] }) {
     const displayName = session.user.name ?? session.user.email;
     const links = visibleAppLinks(appLinks, scope, FAMILY_LINK, scopeFailed, DOCUMENTS_LINK);
 
+    async function signOut() {
+        setIsOpen(false);
+        clearAllStoredInviteTokens();
+        clearReminder();
+        await authClient.signOut();
+        router.push('/');
+        router.refresh();
+    }
+
+    if (layout === 'inline') {
+        const rowClass = 'flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-base text-foreground transition-colors hover:bg-muted';
+        return (
+            <div className="flex flex-col gap-1">
+                <div className="flex items-center gap-2 px-3 py-1">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-medium text-foreground">
+                        {displayName.slice(0, 1).toUpperCase()}
+                    </span>
+                    <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">{displayName}</span>
+                    <InboxLink />
+                    <NotificationBell />
+                </div>
+                {links.map((link) => {
+                    const Icon = APP_LINK_ICONS[link.name];
+                    return (
+                        <Link key={link.href} href={link.href} className={rowClass}>
+                            {Icon && <Icon size={18} strokeWidth={1.5} className="text-muted-foreground" />}
+                            {t(link.name)}
+                        </Link>
+                    );
+                })}
+                <Link href="/settings" className={rowClass}>
+                    <SettingsIcon size={18} strokeWidth={1.5} className="text-muted-foreground" />
+                    {t('auth.nav.settings')}
+                </Link>
+                <button onClick={signOut} className={rowClass}>
+                    <LogOut size={18} strokeWidth={1.5} className="text-muted-foreground" />
+                    {t('auth.nav.signout')}
+                </button>
+            </div>
+        );
+    }
+
     return (
         <div className="flex items-center gap-1">
             <InboxLink />
@@ -120,7 +166,7 @@ export function AuthNav({ appLinks = [] }: { appLinks?: AuthNavAppLink[] }) {
                 </button>
 
                 {isOpen && (
-                    <div className="animate-menu absolute right-0 mt-2 w-52 origin-top-right rounded-xl bg-card p-1.5 shadow-lg">
+                    <div className="animate-menu absolute right-0 mt-2 w-52 max-w-[calc(100vw-2rem)] origin-top-right rounded-xl bg-card p-1.5 shadow-lg">
                         {links.length > 0 && (
                             <>
                                 {links.map((link) => {
@@ -149,14 +195,7 @@ export function AuthNav({ appLinks = [] }: { appLinks?: AuthNavAppLink[] }) {
                             {t('auth.nav.settings')}
                         </Link>
                         <button
-                            onClick={async () => {
-                                setIsOpen(false);
-                                clearAllStoredInviteTokens();
-                                clearReminder();
-                                await authClient.signOut();
-                                router.push('/');
-                                router.refresh();
-                            }}
+                            onClick={signOut}
                             className="flex min-h-9 w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm text-foreground transition-colors hover:bg-muted"
                         >
                             <LogOut size={16} strokeWidth={1.5} className="text-muted-foreground" />

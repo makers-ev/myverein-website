@@ -185,7 +185,7 @@ export function Navbar({
 
             {/* --- MOBILE NAVIGATION MENU --- */}
             {isMobileMenuOpen && (
-                <div className="animate-menu border-t border-hairline bg-background px-4 py-4 shadow-lg lg:hidden">
+                <div className="animate-menu max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-hairline bg-background px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-lg lg:hidden">
                     <div className="flex flex-col space-y-3">
                         {mainLinks.map((link) => (
                             <Link

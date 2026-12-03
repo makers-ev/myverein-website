@@ -260,15 +260,13 @@ body {
   box-shadow: var(--shadow-md);
 }
 
-/* Highlighter stroke: used once, behind the hero's key phrase. */
+/* Highlighter stroke behind the key words of a chapter title: a pale gold band along the lower third. The text stays readable without it. */
 .mk-marker {
   padding: 0 0.12em;
   margin: 0 -0.12em;
   background-image: linear-gradient(
-    transparent 62%,
-    color-mix(in srgb, var(--accent) 34%, transparent) 62%,
-    color-mix(in srgb, var(--accent) 34%, transparent) 94%,
-    transparent 94%
+    transparent 64%,
+    color-mix(in srgb, var(--accent) 22%, var(--accent-soft)) 64%
   );
   background-repeat: no-repeat;
   background-size: 100% 100%;
@@ -325,8 +323,12 @@ body {
   }
 }
 
-/* mk:b1 */
-/* Hero stage: tool objects are hidden inside the card (tidy = SSR/no-JS state) and spread out when `.mk-b1-messy` is set. */
+/* mk:home */
+/* Handwritten asides: system handwriting faces only, never for anything that has to be read as UI. */
+.mk-hand { font-family: "Bradley Hand", "Segoe Print", "Marker Felt", "Comic Sans MS", cursive; }
+
+/* Hero stage. The server renders the tidy end state (the tools sit inside the card); once JS runs `.mk-b1-messy` throws them
+ * around the card, and "Aufräumen" flutters them back in. The club network behind them grows when the stage scrolls into view. */
 .mk-b1-obj {
   position: absolute;
   left: 50%;
@@ -335,10 +337,10 @@ body {
   pointer-events: none;
   transform: translate(-50%, -50%) scale(0.6);
 }
-.mk-b1-o1 { --b1-x: 15%; --b1-y: 12%; --b1-rot: -6deg; }
-.mk-b1-o2 { --b1-x: 85%; --b1-y: 14%; --b1-rot: 5deg; }
-.mk-b1-o3 { --b1-x: 12%; --b1-y: 54%; --b1-rot: 4deg; }
-.mk-b1-o4 { --b1-x: 88%; --b1-y: 56%; --b1-rot: -4deg; }
+.mk-b1-o1 { --b1-x: 17%; --b1-y: 11%; --b1-rot: -6deg; }
+.mk-b1-o2 { --b1-x: 83%; --b1-y: 13%; --b1-rot: 5deg; }
+.mk-b1-o3 { --b1-x: 14%; --b1-y: 52%; --b1-rot: 4deg; }
+.mk-b1-o4 { --b1-x: 86%; --b1-y: 54%; --b1-rot: -4deg; }
 .mk-b1-o5 { --b1-x: 50%; --b1-y: 90%; --b1-rot: 2deg; }
 .mk-b1-messy .mk-b1-obj {
   left: var(--b1-x);
@@ -346,10 +348,10 @@ body {
   opacity: 1;
   transform: translate(-50%, -50%) rotate(var(--b1-rot));
 }
-.mk-b1-messy .mk-b1-card { opacity: 0.8; transform: scale(0.96); }
+.mk-b1-messy .mk-b1-card { transform: scale(0.96); }
 
-/* Fly-in rows (MediaBreaks): SSR and reduced motion show them in place. */
-.mk-b1-fly { transform: none; }
+/* Day list (a week in the club): only colour changes between the days. */
+.mk-day-row[aria-current="true"] { background-color: var(--primary-soft); }
 
 @media (prefers-reduced-motion: no-preference) {
   .mk-b1-obj {
@@ -359,32 +361,6 @@ body {
       opacity 400ms var(--ease-out) var(--mk-delay, 0s);
   }
   .mk-b1-card { transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); }
-
-  .mk-b1-word { display: inline-block; animation: mk-b1-word 360ms var(--ease-out) both; }
-  @keyframes mk-b1-word {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: none; }
-  }
-
-  .mk-b1-fly {
-    transition: transform 500ms var(--ease-out) var(--mk-delay, 0s), opacity 400ms var(--ease-out) var(--mk-delay, 0s);
-  }
-  .mk-ready:not(.is-in) .mk-b1-fly { opacity: 0; transform: translateY(12px); }
+  .mk-day-row { transition: background-color 200ms var(--ease-out); }
 }
-/* mk:b1 end */
-
-/* mk:b2 */
-/* Week stage: inactive days only soften frame and illustration; text keeps full contrast (only once JS runs). */
-.mk-week-js .mk-day:not(.is-active):not(:focus-within) > * { border-color: color-mix(in srgb, var(--foreground) 24%, transparent); }
-.mk-week-js .mk-day:not(.is-active):not(:focus-within) svg { opacity: 0.55; }
-@media (prefers-reduced-motion: no-preference) {
-  .mk-week-js .mk-day > *, .mk-week-js .mk-day svg { transition: border-color 250ms var(--ease-out), opacity 250ms var(--ease-out); }
-}
-/* mk:b2 end */
-
-/* mk:b3 */
-@media (prefers-reduced-motion: no-preference) {
-  .mk-shackle { transition: transform 250ms var(--ease-out); }
-  .mk-trust:hover .mk-shackle { transform: translateY(-3px); }
-}
-/* mk:b3 end */
+/* mk:home end */

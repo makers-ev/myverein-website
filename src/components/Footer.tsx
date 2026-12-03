@@ -19,6 +19,7 @@ export function Footer() {
     const footerLinks = {
         product: [
             { name: t('footer.product.features'), href: '/features' },
+            { name: t('footer.product.why'), href: '/warum-myverein' },
             { name: t('footer.product.roadmap'), href: '/roadmap' },
             { name: t('footer.product.changelog'), href: '/changelog' },
             { name: t('nav.clubsearch'), href: '/vereinssuche' },
@@ -104,6 +105,7 @@ export function Footer() {
                     <p className="text-center text-xs text-muted-foreground">
                         &copy; {currentYear} MyVerein, {t('footer.rights')}
                     </p>
+                    <p className="mt-1 text-center text-xs text-muted-foreground">{t('footer.since')}</p>
                 </div>
             </div>
         </footer>

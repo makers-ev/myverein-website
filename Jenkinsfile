@@ -24,12 +24,12 @@ pipeline {
             env.TARGET  = 'prod'
             env.TAG     = sha
             env.OVERLAY = 'myverein/overlays/prod'
-            env.API_URL = 'https://api.myverein.lpj.app'
+            env.API_URL = 'https://api.myverein.space'
           } else {
             env.TARGET  = 'dev'
             env.TAG     = "dev-${sha}"
             env.OVERLAY = 'myverein/overlays/test'
-            env.API_URL = 'https://testapi.myverein.lpj.app'
+            env.API_URL = 'https://testapi.myverein.space'
           }
           echo "branch=${env.BRANCH_NAME} target=${env.TARGET} tag=${env.TAG}"
         }
@@ -42,7 +42,7 @@ pipeline {
         sh 'podman build -t website-base -f Dockerfile.base .'
         sh '''
           podman build \
-            --build-arg NEXT_PUBLIC_API_URL="$API_URL" \
+            --build-arg NEXT_PUBLIC_BACKEND_URL="$API_URL" \
             -t "$IMAGE:$TAG" -f Dockerfile.website .
         '''
       }
@@ -69,7 +69,7 @@ pipeline {
       when { branch 'main' }
       // when { anyOf { branch 'staging'; branch 'main' } }
       steps {
-        withCredentials([usernamePassword(credentialsId: 'github-app-lpj-jenkins-ci',
+        withCredentials([usernamePassword(credentialsId: 'github-app-lpj-manifests',
                                           usernameVariable: 'GH_APP', passwordVariable: 'GH_TOKEN')]) {
           sh '''
             set -eu

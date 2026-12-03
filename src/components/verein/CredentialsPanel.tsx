@@ -33,7 +33,7 @@ type Outcome = { key: string; overview: Overview; error?: undefined } | { key: s
 
 /**
  * "Qualifikationen" for the board, trainers and department heads (Mitglieder area): who holds which qualification and until
- * when, replacing the Excel list. Filters (qualification, status, window of "läuft bald ab"), the server's order (expired
+ * when, replacing the spreadsheet list. Filters (qualification, status, window of "läuft bald ab"), the server's order (expired
  * first), paging, expiry badges in words, a link to the member's details. The server decides who may see what (403/404 are
  * handled by the caller / here); sensitive qualifications (Kinderschutz) are marked and their reads are audited by the server.
  * Nothing about it is stored in the browser and values are never logged. No reminders: the status is only shown.

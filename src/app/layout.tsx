@@ -46,6 +46,7 @@ export default async function RootLayout({
   // instead of here.
   const mainLinks = [
     { name: "nav.features", href: "/features" },
+    { name: "nav.why", href: "/warum-myverein" },
     { name: "nav.clubsearch", href: "/vereinssuche" },
     { name: "nav.roadmap", href: "/roadmap" },
     { name: "nav.changelog", href: "/changelog" },
@@ -106,7 +107,7 @@ export default async function RootLayout({
                 mainLinks={mainLinks}
                 logo={<Logo />}
                 guestNav={<AuthNav appLinks={appLinks} />}
-                mobileGuestNav={<AuthNav appLinks={appLinks} />}
+                mobileGuestNav={<AuthNav appLinks={appLinks} layout="inline" />}
               />
               <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">{children}</main>
               <Footer />

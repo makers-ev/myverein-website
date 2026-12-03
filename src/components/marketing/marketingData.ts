@@ -64,8 +64,6 @@ export const marketingItems: MarketingItem[] = defineItems([
     { id: 'club-stats', status: 'live', group: 'club', featureRef: ['11.17'], icon: 'chart' },
     { id: 'csv-import-export', status: 'live', group: 'club', featureRef: ['11.34', '11.35', '11.43', '11.44'], icon: 'sheet' },
     { id: 'rights-deny-default', status: 'live', group: 'rights', featureRef: ['11.12', '11.13', '11.14'], icon: 'lock' },
-    { id: 'profile-photo-minors', status: 'live', group: 'rights', featureRef: ['11.28', '11.29'], icon: 'portrait' },
-    { id: 'signed-links', status: 'live', group: 'rights', featureRef: ['11.32'], icon: 'link' },
     { id: 'sensitive-audit', status: 'live', group: 'rights', featureRef: ['11.33'], icon: 'log' },
     { id: 'found-club', status: 'live', group: 'club', featureRef: ['10.1'], icon: 'flag' },
     { id: 'club-switcher', status: 'live', group: 'club', featureRef: ['2.5', '11.19'], icon: 'switch' },
@@ -148,12 +146,29 @@ export function roleWave(role: Role): number | undefined {
 export const weekDayIds = ['mo', 'di', 'mi', 'do', 'fr', 'sa', 'so'] as const;
 export const heroWordCount = 7;
 export const heroToolIds = ['excel', 'whatsapp', 'doodle', 'zettel', 'anwesenheit'] as const;
+export type ToolId = (typeof heroToolIds)[number];
+
+/** Which MyVerein feature takes over from which classic place (chapter "Fünf Orte"). The status comes from the item, so flipping it turns the row into a "still planned" one. */
+const BREAK_ITEMS: Record<ToolId, string> = {
+    excel: 'csv-import-export',
+    doodle: 'scheduling-poll',
+    whatsapp: 'broadcast',
+    zettel: 'bulletin-board',
+    anwesenheit: 'training-attendance',
+};
+export const breakRows: { tool: ToolId; item: string; status: Status }[] = heroToolIds.map((tool) => ({
+    tool,
+    item: BREAK_ITEMS[tool],
+    status: getItem(BREAK_ITEMS[tool]).status,
+}));
 export const heroCardLineCount = 4;
+/** Trust chapter points in reading order; each needs `mk.trust.check.<id>`. */
+export const trustPointIds = ['rights-deny-default', 'sensitive-audit'] as const;
 export const rolePointCount = 4;
 export const clubIds = ['sport', 'chor', 'feuerwehr', 'schach', 'tanz', 'schuetzen', 'kleingarten', 'musik'] as const;
 export const clubListKeys = ['cat', 'dep', 'rol'] as const;
 /** Groups that may hold planned items; everything has shipped today, so the list is empty and RoadmapSketches only shows the billing boundary. */
 export const roadmapGroups = [] as const;
-/** Items of the "Außenwirkung" chapter, in display order. */
-export const outreachItemIds = ['public-page', 'lead-inbox', 'sponsor-profiles', 'association-export', 'external-access'] as const;
+/** Items of the "Dein Verein nach außen" chapter, in display order (external access is covered on the features page). */
+export const outreachItemIds = ['public-page', 'lead-inbox', 'sponsor-profiles', 'association-export'] as const;
 export const quizToolIds = ['excel', 'whatsapp', 'doodle', 'attendance', 'notes'] as const;

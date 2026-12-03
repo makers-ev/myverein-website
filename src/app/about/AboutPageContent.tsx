@@ -7,8 +7,8 @@ import { PageHeader } from '@/components/PageHeader';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const DEVELOPERS = [
-    { name: 'Eyüp Kadeh', github: 'Eyuep42' },
     { name: 'Luca-Pascal Junge', github: 'lpj-app' },
+    { name: 'Eyüp Kadeh', github: 'Eyuep42' },
 ];
 
 function SectionHeading({ icon: Icon, children }: { icon: typeof Info; children: string }) {

@@ -80,7 +80,6 @@ const PublicClubTranslation: Translation = {
 
         // club search page /vereinssuche
         'cs.home.all': 'Alle Vereine durchsuchen',
-        'cs.eyebrow': 'Vereinssuche',
         'cs.title': 'Finde deinen Verein',
         'cs.intro': 'Suche nach dem Namen oder dem Ort. Hier erscheinen Vereine, die auf MyVerein gefunden werden möchten. Schau dir die Vereinsseite an oder starte direkt den Beitritt.',
         'cs.form.label': 'Verein suchen',
@@ -276,7 +275,6 @@ const PublicClubTranslation: Translation = {
 
         // club search page /vereinssuche
         'cs.home.all': 'Browse all clubs',
-        'cs.eyebrow': 'Club search',
         'cs.title': 'Find your club',
         'cs.intro': 'Search by name or place. Clubs that want to be found on MyVerein appear here. Look at the club page or start joining right away.',
         'cs.form.label': 'Search for a club',

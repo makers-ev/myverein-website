@@ -42,8 +42,7 @@ export default async function ProtectedLayout({ children }: { children: React.Re
 
     return (
         <div className="min-h-[calc(100vh-4rem)] bg-background">
-            <AppShell>{children}</AppShell>
-            <IntroModal />
+            <AppShell overlay={<IntroModal />}>{children}</AppShell>
             <DpaRequiredNotice />
             <ClubSuspendedNotice />
         </div>

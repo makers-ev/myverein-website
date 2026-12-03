@@ -1,5 +1,7 @@
 export interface JsonLdParams {
     url: string;
+    /** Site/page name. Pass it on the home page: Google reads the site name from the WebSite node there. */
+    name?: string;
     headline: string;
     description: string;
     image: string;
@@ -17,6 +19,7 @@ export interface JsonLdParams {
 
 export function createJsonLd({
     url,
+    name,
     headline,
     description,
     image,
@@ -37,6 +40,8 @@ export function createJsonLd({
     return {
         "@context": "https://schema.org",
         "@type": type,
+        name,
+        url,
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": url,

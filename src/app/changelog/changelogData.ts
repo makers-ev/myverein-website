@@ -210,8 +210,8 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
                 type: 'feature',
                 title: { de: 'CSV-Import und -Export', en: 'CSV import and export' },
                 description: {
-                    de: 'Alte Excel-Listen importieren, mit Prüfbericht vor dem Übernehmen, und Mitglieder wieder exportieren.',
-                    en: 'Import old Excel lists with a check report before applying, and export members again.',
+                    de: 'Alte Tabellenlisten importieren, mit Prüfbericht vor dem Übernehmen, und Mitglieder wieder exportieren.',
+                    en: 'Import old spreadsheet lists with a check report before applying, and export members again.',
                 },
             },
             {
@@ -601,8 +601,8 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
                 type: 'feature',
                 title: { de: 'Stundenbericht mit Export', en: 'Hours report with export' },
                 description: {
-                    de: 'Stunden nach Person, Rolle, Abteilung und Termin, als CSV oder Excel. Das ist eine Berechnungsgrundlage, keine Abrechnung und keine Auszahlung; Beträge sieht nur, wer das darf.',
-                    en: 'Hours by person, role, department and event, as CSV or Excel. This is a basis for calculation, not billing and not a payout; only those allowed to see amounts see them.',
+                    de: 'Stunden nach Person, Rolle, Abteilung und Termin, als CSV oder Tabellendatei (XLSX). Das ist eine Berechnungsgrundlage, keine Abrechnung und keine Auszahlung; Beträge sieht nur, wer das darf.',
+                    en: 'Hours by person, role, department and event, as CSV or spreadsheet file (XLSX). This is a basis for calculation, not billing and not a payout; only those allowed to see amounts see them.',
                 },
             },
             {
@@ -703,8 +703,8 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
                 type: 'feature',
                 title: { de: 'Interessenten und Probetraining', en: 'Enquiries and trial sessions' },
                 description: {
-                    de: 'Auf der Vereinsseite können sich Interessierte melden, zum Beispiel für ein Probetraining. Der Vorstand führt die Anfragen in einer Liste mit Status und Notizen, pflegt eine Warteliste je Abteilung und macht aus einer Anfrage einen Aufnahmeantrag. Das Formular erscheint nur mit veröffentlichtem Datenschutzhinweis.',
-                    en: 'Interested people can get in touch on the club page, for example for a trial session. The board keeps the enquiries in a list with status and notes, maintains a waiting list per department and turns an enquiry into a membership application. The form only appears with a published privacy notice.',
+                    de: 'Auf der Vereinsseite können sich Interessierte melden, zum Beispiel für ein Probetraining. Der Vorstand führt die Anfragen in einer Liste mit Status und Notizen, pflegt eine Warteliste je Abteilung und übernimmt eine Anfrage als Mitglied ohne Konto. Das Formular erscheint nur mit veröffentlichtem Datenschutzhinweis.',
+                    en: 'Interested people can get in touch on the club page, for example for a trial session. The board keeps the enquiries in a list with status and notes, maintains a waiting list per department and takes an enquiry over as a member without an account. The form only appears with a published privacy notice.',
                 },
             },
             {
@@ -735,8 +735,8 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
                 type: 'improvement',
                 title: { de: 'Hilfe-Portal online', en: 'Help portal online' },
                 description: {
-                    de: 'Handbuch, Anleitungen, Glossar und FAQ findest du unter docs.myverein.lpj.app. Auf Deutsch, mit Suche und ohne Tracking.',
-                    en: 'Manual, guides, glossary and FAQ are at docs.myverein.lpj.app. In German, with search and without tracking.',
+                    de: 'Handbuch, Anleitungen, Glossar und FAQ findest du unter docs.myverein.space. Auf Deutsch, mit Suche und ohne Tracking.',
+                    en: 'Manual, guides, glossary and FAQ are at docs.myverein.space. In German, with search and without tracking.',
                 },
             },
             {
@@ -745,6 +745,92 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
                 description: {
                     de: 'Ist ein Verein vorübergehend gesperrt, erklärt dir das ein ruhiger Hinweis. In dieser Zeit gehen keine Mitteilungen raus.',
                     en: 'If a club is temporarily suspended, a calm notice explains it. No messages are sent in the meantime.',
+                },
+            },
+        ],
+    },
+    {
+        id: '2026-11-23-kleine-verbesserungen',
+        date: '2026-11-23',
+        title: { de: 'Passwort anzeigen, Systemstatus und helles Design', en: 'Show password, system status and light design' },
+        changes: [
+            {
+                type: 'improvement',
+                title: { de: 'Passwort anzeigen', en: 'Show password' },
+                description: {
+                    de: 'Beim Anmelden und Registrieren kannst du das Passwort mit einem Auge-Symbol ein- und ausblenden. Bei der Registrierung gibt es zusätzlich ein Feld zur Bestätigung.',
+                    en: 'When signing in and signing up you can show or hide the password with an eye icon. Signing up also has a field to confirm it.',
+                },
+            },
+            {
+                type: 'feature',
+                title: { de: 'Link zum Systemstatus', en: 'System status link' },
+                description: {
+                    de: 'Im Fuß der Website führt „Systemstatus“ zu einer Seite, auf der du siehst, ob MyVerein gerade erreichbar ist.',
+                    en: 'In the footer of the website, "System status" leads to a page showing whether MyVerein is currently available.',
+                },
+            },
+            {
+                type: 'improvement',
+                title: { de: 'Standardmäßig helles Design', en: 'Light design by default' },
+                description: {
+                    de: 'App und Website starten immer hell, unabhängig von der Einstellung deines Geräts. Den dunklen Modus schaltest du selbst um; deine Wahl bleibt gespeichert.',
+                    en: 'App and website always start light, regardless of your device setting. You switch to dark mode yourself; your choice is remembered.',
+                },
+            },
+        ],
+    },
+    {
+        id: '2026-11-28-zeiterfassung-wer-hat-zeit',
+        date: '2026-11-28',
+        title: { de: 'Zeiterfassung ohne Sackgasse und „Wer hat Zeit?“', en: 'Time tracking without dead ends and "Who is available?"' },
+        changes: [
+            {
+                type: 'feature',
+                title: { de: 'Ende nachtragen und Eintrag verwerfen', en: 'Add the end time or discard an entry' },
+                description: {
+                    de: 'Wer das Ausstempeln vergessen hat, trägt die Endzeit nachträglich ein oder verwirft den Eintrag. Ein Hinweis erscheint, wenn die Zeit schon lange läuft. Das geht auf der Website und in der App; korrigierte Einträge sind in der Liste markiert.',
+                    en: 'If you forgot to clock out, you add the end time afterwards or discard the entry. A notice appears when the timer has been running for a long time. This works on the website and in the app; corrected entries are marked in the list.',
+                },
+            },
+            {
+                type: 'feature',
+                title: { de: 'Hilfe durch den Vorstand', en: 'Help from the board' },
+                description: {
+                    de: 'Bleibt ein Eintrag hängen, kann der Vorstand ihn mit einer Endzeit beenden oder ablehnen (die Abteilungsleitung für die eigene Abteilung); die Person wird benachrichtigt. Das geht bisher nur auf der Website. Überfällige Einträge stehen in der Team-Ansicht zuerst.',
+                    en: 'If an entry gets stuck, the board can end it with an end time or reject it (department leads for their own department); the person is notified. So far this is only possible on the website. Overdue entries come first in the team view.',
+                },
+            },
+            {
+                type: 'feature',
+                title: { de: 'Automatisches Beenden nach 24 Stunden', en: 'Automatic ending after 24 hours' },
+                description: {
+                    de: 'Läuft ein Eintrag länger als 24 Stunden, wird er automatisch beendet und als „automatisch beendet“ gekennzeichnet; bestätigt wird er weiterhin von Hand. Sehr alte Einträge (über ein Jahr) werden verworfen. Die Person bekommt jeweils eine Mitteilung.',
+                    en: 'If an entry runs for more than 24 hours, it is ended automatically and marked "automatically ended"; it is still confirmed by hand. Very old entries (over a year) are discarded. The person gets a notification each time.',
+                },
+            },
+            {
+                type: 'feature',
+                title: { de: 'Erinnerung nach 10 Stunden', en: 'Reminder after 10 hours' },
+                description: {
+                    de: '„Noch eingestempelt?“ kommt einmal pro Eintrag als Mitteilung. Du schaltest sie über die Erinnerungen in den Benachrichtigungs-Einstellungen ab; im Posteingang bleibt sie sichtbar.',
+                    en: '"Still clocked in?" arrives once per entry as a notification. You turn it off via the reminders in your notification settings; it stays visible in your inbox.',
+                },
+            },
+            {
+                type: 'improvement',
+                title: { de: 'Markierungen im Stundenbericht', en: 'Marks in the hours report' },
+                description: {
+                    de: 'Der Stundenbericht zählt, wie viele Einträge korrigiert oder automatisch beendet wurden, auch im CSV- und XLSX-Export. Mitgezählt werden nur bestätigte Einträge.',
+                    en: 'The hours report counts how many entries were corrected or ended automatically, also in the CSV and XLSX export. Only confirmed entries are counted.',
+                },
+            },
+            {
+                type: 'feature',
+                title: { de: '„Wer hat Zeit?“ bei der Terminplanung', en: '"Who is available?" when planning events' },
+                description: {
+                    de: 'Beim Anlegen und Bearbeiten eines Termins siehst du, wie viele aus dem Kreis verfügbar, nicht verfügbar oder unbekannt sind (keine Angaben hinterlegt). Namen sehen nur, die den Kalender verwalten. Es ist ein Hinweis und hindert dich nie am Speichern. Auf Website und in der App.',
+                    en: 'When you create or edit an event, you see how many people in the group are available, unavailable or unknown (no information entered). Only those who manage the calendar see names. It is a hint and never stops you from saving. On the website and in the app.',
                 },
             },
         ],

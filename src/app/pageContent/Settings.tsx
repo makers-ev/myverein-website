@@ -8,6 +8,7 @@ import { HelpCircle } from "lucide-react"
 import { authClient } from "@/lib/auth-client"
 import { useLanguage } from "@/contexts/LanguageContext"
 import { PaletteSettings } from "@/components/PaletteSettings"
+import { PasswordInput } from "@/components/PasswordInput"
 import NotificationPreferences from "@/components/NotificationPreferences"
 import { accountDeletionErrorKey } from "@/lib/privacyAdmin"
 
@@ -91,12 +92,18 @@ export default function SettingsPageContent() {
 	const [showPasswordForm, setShowPasswordForm] = useState(false)
 	const [currentPassword, setCurrentPassword] = useState("")
 	const [newPassword, setNewPassword] = useState("")
+	const [confirmNewPassword, setConfirmNewPassword] = useState("")
+	const passwordsMismatch = confirmNewPassword !== "" && newPassword !== confirmNewPassword
 	const [passwordError, setPasswordError] = useState<string | null>(null)
 	const [passwordSubmitting, setPasswordSubmitting] = useState(false)
 
 	async function handleChangePassword(e: FormEvent) {
 		e.preventDefault()
 		setPasswordError(null)
+		if (newPassword !== confirmNewPassword) {
+			setPasswordError(t("auth.password.mismatch"))
+			return
+		}
 		setPasswordSubmitting(true)
 
 		const { error } = await authClient.changePassword({
@@ -114,6 +121,7 @@ export default function SettingsPageContent() {
 
 		setCurrentPassword("")
 		setNewPassword("")
+		setConfirmNewPassword("")
 		setShowPasswordForm(false)
 		setSaved("Password changed")
 	}
@@ -289,30 +297,37 @@ export default function SettingsPageContent() {
 								</button>
 							) : (
 								<form onSubmit={handleChangePassword} className="mt-3 space-y-2">
-									<input
-										type="password"
+									<PasswordInput
 										placeholder="Current password"
 										required
 										autoComplete="current-password"
 										value={currentPassword}
 										onChange={(e) => setCurrentPassword(e.target.value)}
-										className="block w-full rounded-lg border border-control bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
 									/>
-									<input
-										type="password"
+									<PasswordInput
 										placeholder="New password"
 										required
 										minLength={8}
 										autoComplete="new-password"
 										value={newPassword}
 										onChange={(e) => setNewPassword(e.target.value)}
-										className="block w-full rounded-lg border border-control bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
 									/>
+									<PasswordInput
+										placeholder={t("auth.field.confirmPassword")}
+										aria-label={t("auth.field.confirmPassword")}
+										required
+										minLength={8}
+										autoComplete="new-password"
+										aria-invalid={passwordsMismatch}
+										value={confirmNewPassword}
+										onChange={(e) => setConfirmNewPassword(e.target.value)}
+									/>
+									{passwordsMismatch && <p className="text-sm text-destructive">{t("auth.password.mismatch")}</p>}
 									{passwordError && <p className="text-sm text-destructive">{passwordError}</p>}
 									<div className="flex gap-2">
 										<button
 											type="submit"
-											disabled={passwordSubmitting}
+											disabled={passwordSubmitting || passwordsMismatch}
 											className="px-3 py-2 rounded-lg bg-primary text-primary-foreground text-sm hover:brightness-110 transition disabled:opacity-60"
 										>
 											{passwordSubmitting ? "Saving..." : "Save password"}
@@ -324,6 +339,7 @@ export default function SettingsPageContent() {
 												setPasswordError(null)
 												setCurrentPassword("")
 												setNewPassword("")
+												setConfirmNewPassword("")
 											}}
 											className="px-3 py-2 rounded-lg border border-control text-sm hover:bg-muted transition"
 										>
@@ -355,14 +371,12 @@ export default function SettingsPageContent() {
 							{twoFactorStep === "enable" && (
 								<form onSubmit={startTwoFactorEnable} className="mt-3 space-y-2">
 									<p className="text-xs text-muted-foreground">Confirm your password to start setup.</p>
-									<input
-										type="password"
+									<PasswordInput
 										placeholder="Password"
 										required
 										autoComplete="current-password"
 										value={twoFactorPassword}
 										onChange={(e) => setTwoFactorPassword(e.target.value)}
-										className="block w-full rounded-lg border border-control bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
 									/>
 									{twoFactorError && <p className="text-sm text-destructive">{twoFactorError}</p>}
 									<div className="flex gap-2">
@@ -427,14 +441,12 @@ export default function SettingsPageContent() {
 							{twoFactorStep === "disable" && (
 								<form onSubmit={disableTwoFactor} className="mt-3 space-y-2">
 									<p className="text-xs text-muted-foreground">Confirm your password to disable two-factor authentication.</p>
-									<input
-										type="password"
+									<PasswordInput
 										placeholder="Password"
 										required
 										autoComplete="current-password"
 										value={twoFactorPassword}
 										onChange={(e) => setTwoFactorPassword(e.target.value)}
-										className="block w-full rounded-lg border border-control bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
 									/>
 									{twoFactorError && <p className="text-sm text-destructive">{twoFactorError}</p>}
 									<div className="flex gap-2">
@@ -493,14 +505,12 @@ export default function SettingsPageContent() {
 				) : (
 					<form onSubmit={handleDeleteAccount} className="mt-3 space-y-2 max-w-sm">
 						<p className="text-xs text-muted-foreground">Confirm your password to permanently delete your account.</p>
-						<input
-							type="password"
+						<PasswordInput
 							placeholder="Password"
 							required
 							autoComplete="current-password"
 							value={deletePassword}
 							onChange={(e) => setDeletePassword(e.target.value)}
-							className="block w-full rounded-lg border border-control bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
 						/>
 						{deleteError && <p className="text-sm text-destructive">{deleteError}</p>}
 						<div className="flex gap-2">
