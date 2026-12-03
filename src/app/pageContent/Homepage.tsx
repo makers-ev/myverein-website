@@ -10,7 +10,9 @@ import OutreachSection from '@/components/marketing/OutreachSection';
 import RoadmapSketches from '@/components/marketing/RoadmapSketches';
 import RolePicker from '@/components/marketing/RolePicker';
 import ToolQuiz from '@/components/marketing/ToolQuiz';
+import DeviceShowcase from '@/components/marketing/DeviceShowcase';
 import TrustSection from '@/components/marketing/TrustSection';
+import WhyTeaser from '@/components/marketing/WhyTeaser';
 import WeekStage from '@/components/marketing/WeekStage';
 
 /**
@@ -24,6 +26,7 @@ export default function HomepagePageContent() {
     return (
         <div>
             <HeroScene />
+            <DeviceShowcase />
             <MediaBreaks />
             <WeekStage />
             <RolePicker />
@@ -32,6 +35,7 @@ export default function HomepagePageContent() {
             <OutreachSection />
             <ClubFinderSection />
             <TrustSection />
+            <WhyTeaser />
             <RoadmapSketches />
             <ToolQuiz />
             <Finale />
