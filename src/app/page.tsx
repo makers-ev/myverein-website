@@ -3,7 +3,7 @@ import { headers } from 'next/headers';
 import { createSiteMetadata } from "@/seo/createSiteMetadata";
 import { createJsonLd } from "@/seo/createJsonLd";
 import JsonLd from "@/components/seoJsonLd";
-import { title, description, url, logoUrl, keywords, author, authorUrl } from '../../project.config.json';
+import { title, description, url, logoUrl, keywords, author, authorUrl, appName, defaultLanguage } from '../../project.config.json';
 
 import HomepagePageContent from "./pageContent/Homepage";
 
@@ -25,6 +25,7 @@ export const metadata = createSiteMetadata({
 
 const jsonLd = createJsonLd({
     url: metadataValues.url,
+    name: appName,
     headline: metadataValues.title,
     description: metadataValues.description,
     image: metadataValues.logoUrl,
@@ -32,7 +33,7 @@ const jsonLd = createJsonLd({
     authorUrl,
     publisherName: metadataValues.author,
     publisherLogo: metadataValues.logoUrl,
-    inLanguage: "en-US",
+    inLanguage: defaultLanguage,
     isFamilyFriendly: true,
 });
 
