@@ -31,6 +31,7 @@ const UxTranslation: Translation = {
         'help.nav': 'Hilfe',
         'help.sidebar': 'Hilfe & Anleitungen',
         'help.page.label': 'Hilfe zu dieser Seite (öffnet in neuem Tab)',
+        'help.panel.label': 'Hilfe zu diesem Bereich (öffnet in neuem Tab)',
         'help.nav.label': 'Hilfe und Anleitungen (öffnet in neuem Tab)',
         'help.setup.link': 'Anleitung: Verein aufsetzen',
 
@@ -128,6 +129,7 @@ const UxTranslation: Translation = {
         'help.nav': 'Help',
         'help.sidebar': 'Help & guides',
         'help.page.label': 'Help for this page (opens in a new tab)',
+        'help.panel.label': 'Help for this section (opens in a new tab)',
         'help.nav.label': 'Help and guides (opens in a new tab)',
         'help.setup.link': 'Guide: Setting up your club',
         'nav.heute': 'Today',

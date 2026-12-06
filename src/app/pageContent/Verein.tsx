@@ -1,6 +1,7 @@
 'use client';
 
 import HelpLink from '@/components/HelpLink';
+import type { DocsTopic } from '@/lib/docs';
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 
@@ -94,6 +95,9 @@ interface ClubInfo {
 }
 
 type Tab = ClubTab;
+
+/** Guide of the page header per tab (panels with several parts carry their own links); everything else is the member chapter. */
+const TAB_HELP: Partial<Record<Tab, DocsTopic>> = { abteilungen: 'departments', austritte: 'exit', einrichtung: 'setup', datenschutz: 'privacy', formulare: 'forms', zusatzfelder: 'customFields' };
 
 function SectionCard({ title, children }: { title: string; children: React.ReactNode }) {
     return (
@@ -332,7 +336,7 @@ export default function VereinPageContent() {
                 <h1 className="text-[1.75rem] font-bold leading-9 text-foreground">
                     {activeClub?.clubName ?? t('verein.page.title')}
                 </h1>
-                <HelpLink topic={currentTab === 'datenschutz' ? 'privacy' : 'members'} />
+                <HelpLink topic={TAB_HELP[currentTab] ?? 'members'} />
             </div>
 
             {clubsError ? (

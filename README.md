@@ -164,15 +164,16 @@ Help for the docs portal (`docs.myverein.space`, Nextra, German pages under `/de
 | Navbar (desktop and mobile menu) and footer | docs home | `help.nav`, `aria-label` `help.nav.label` |
 | Signed-in sidebar (bottom, above collapse) | docs home | `help.sidebar` ("Hilfe & Anleitungen") |
 | `/heute` | `handbuch/konto-und-app/startseite-heute`; setup checklist -> `verein-aufsetzen` | `help.page.label`, `help.setup.link` |
-| `/verein` | `handbuch/mitglieder` (tab Datenschutz: `handbuch/datenschutz-und-recht`) | `help.page.label` |
+| `/verein` | page header by tab (`TAB_HELP` in `Verein.tsx`): `handbuch/mitglieder` (default), tab Abteilungen `…/abteilung-anlegen-und-zuordnen`, Austritte `handbuch/mitglieder/austritt`, Formulare `handbuch/mitglieder/formulare`, Zusatzfelder `handbuch/mitglieder/zusatzangaben`, Datenschutz `handbuch/datenschutz-und-recht`, Einrichtung `verein-aufsetzen` | `help.page.label` |
+| `/verein` panels (Wave 17, `HelpLink scope="panel"`, `SectionCard helpTopic`) | Branding/Briefkopf (`anleitungen/kommunikation-und-dokumente/logo-farben-briefkopf`), E-Mail-Vorlage (`handbuch/mitteilungen/erinnerungen-und-vorlagen`), Öffentliche Vereinsseite (`handbuch/aussenwirkung/oeffentliche-vereinsseite`), Formulare, Zusatzfelder, Kategorien (`…/kategorie-und-status-wechseln`), Datenschutz per view (Einwilligungen, Datenschutzhinweis, Aufbewahrung) | `help.panel.label` |
 | `/kalender` | `handbuch/termine-und-anwesenheit` | `help.page.label` |
 | `/mitteilungen` | `handbuch/mitteilungen` | `help.page.label` |
-| `/dokumente` | `handbuch/dokumente-und-pdf` | `help.page.label` |
+| `/dokumente` | `handbuch/dokumente-und-pdf/archiv` | `help.page.label` |
 | `/abstimmungen` | `handbuch/abstimmungen-und-versammlung` | `help.page.label` |
 | `/standorte` | `handbuch/material-und-orte` | `help.page.label` |
 | `/familie` | `handbuch/familie-und-eltern` | `help.page.label` |
 
-`docs.test.ts` checks every mapped path exists as a directory or `.mdx` page in `../myverein-docs/content/de` (skipped when that checkout is absent).
+`docs.test.ts` checks every mapped path exists as a directory or `.mdx` page in `../myverein-docs/content/de` (skipped when that checkout is absent). Step guides of the setup progress and the club switcher use the same map (`SETUP_STEP_META` in `lib/clubSetup.ts`, topic `switchClub`). Pages the plan asks for that the docs repo does not have yet (member numbers, mail sender and template, folder permissions) are noted in `PENDING_DOCS` (not checked) and the matching links point to the closest existing page until they exist.
 
 ### Shared helpers (Wave 7)
 

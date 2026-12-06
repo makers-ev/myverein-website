@@ -1,5 +1,6 @@
 'use client';
 
+import HelpLink from '@/components/HelpLink';
 import { useCallback, useEffect, useState } from 'react';
 import { Archive, Pencil, Plus } from 'lucide-react';
 
@@ -382,7 +383,10 @@ export default function CategoriesPanel({ clubId, onChanged }: { clubId: string;
         <div>
             <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
                 <div>
+                    <div className="flex items-center gap-1">
                     <h2 className="text-base font-medium text-foreground">{t('verein.categories.title')}</h2>
+                    <HelpLink topic="categories" scope="panel" />
+                </div>
                     <p className="mt-1 max-w-xl text-xs text-muted-foreground">{t('verein.categories.hint')}</p>
                 </div>
                 <button type="button" onClick={() => setCreating(true)} className={`${primaryButtonClass} inline-flex items-center gap-1.5`}>
