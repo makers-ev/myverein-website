@@ -76,7 +76,7 @@ export function Navbar({
         <nav className="sticky top-0 z-50 w-full border-b border-hairline bg-background">
             <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
                 {/* --- LEFT: LOGO & NAV --- */}
-                <div className="flex items-center gap-10">
+                <div className="flex min-w-0 items-center gap-6 xl:gap-10">
                     <Link
                         href="/"
                         className="flex items-center gap-2 transition-opacity hover:opacity-80"
@@ -84,14 +84,14 @@ export function Navbar({
                         {logo}
                     </Link>
 
-                    <div className="hidden lg:flex lg:gap-6">
+                    <div className="hidden lg:flex lg:gap-5 xl:gap-6">
                         {mainLinks.map((link) => {
                             const isActive = pathname === link.href;
                             return (
                                 <Link
                                     key={link.href}
                                     href={link.href}
-                                    className={`text-sm font-medium transition-colors ${
+                                    className={`whitespace-nowrap text-sm font-medium transition-colors ${
                                         isActive
                                             ? 'text-primary-text'
                                             : 'text-muted-foreground hover:text-foreground'
@@ -106,7 +106,7 @@ export function Navbar({
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={t('help.nav.label')}
-                            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                            className="whitespace-nowrap text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
                         >
                             {t('help.nav')}
                         </a>

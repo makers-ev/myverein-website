@@ -60,7 +60,7 @@ Protected routes live under `src/app/(protected)/` -- `(protected)/layout.tsx`
 re-checks the session server-side on every request (the source of truth);
 the Navbar's sign-in/account menu (`src/components/AuthNav.tsx`) is only an
 optimistic client-side hint of what to show, same principle as `src/proxy.ts`.
-`AuthNav` has two layouts: `popover` (desktop: a dropdown under the avatar) and `inline` (the mobile menu in `layout.tsx` `mobileGuestNav`: avatar, name, bell and the account entries are listed in the flow, because a dropdown there ran off the left screen edge). The mobile menu panel in `Navbar.tsx` is capped at the viewport height (`100dvh` minus the bar) and scrolls inside itself, with the safe-area inset at the bottom.
+The public navbar (`layout.tsx` `mainLinks`) has five entries: Funktionen, Warum MyVerein, Vereinssuche, Kontakt and Hilfe (docs link); Roadmap and Änderungsprotokoll live in the footer only. Navbar links are `whitespace-nowrap`, the desktop navigation starts at `lg`, and the account name next to the avatar is truncated and only shown from 1180 px so nothing wraps at 1024 to 1440 px. `AuthNav` has two layouts: `popover` (desktop: a dropdown under the avatar) and `inline` (the mobile menu in `layout.tsx` `mobileGuestNav`: avatar, name, bell and the account entries are listed in the flow, because a dropdown there ran off the left screen edge). The mobile menu panel in `Navbar.tsx` is capped at the viewport height (`100dvh` minus the bar) and scrolls inside itself, with the safe-area inset at the bottom.
 
 `src/components/NotificationBell.tsx` lives inside `AuthNav.tsx` (signed-in
 only) and polls the backend's `GET /notifications/unread-count` on an
