@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
 
-import IntroModal, { INTRO_SEEN_KEY } from './IntroModal';
+import IntroModal, { INTRO_SEEN_KEY, SETUP_INTRO_SEEN_PREFIX } from './IntroModal';
 import type { ClubSetup, SetupStep } from '@/lib/clubSetup';
 
 vi.mock('@/contexts/LanguageContext', () => ({ useLanguage: () => ({ t: (k: string, p?: Record<string, unknown>) => (p ? `${k} ${JSON.stringify(p)}` : k), language: 'de' }) }));
@@ -267,6 +267,25 @@ describe('IntroModal', () => {
             expect(hook.update).toHaveBeenCalledTimes(1);
             expect(hook.update).toHaveBeenCalledWith({ introSeen: true });
             expect(localStorage.getItem(INTRO_SEEN_KEY)).toBe('1');
+        });
+
+        it('remembers per club that the setup intro showed: the same club does not open it again, another club does', () => {
+            localStorage.setItem(INTRO_SEEN_KEY, '1');
+            club = ADMIN;
+            hook = ready({ ...SETUP, introPending: true });
+            open();
+            expect(localStorage.getItem(`${SETUP_INTRO_SEEN_PREFIX}c`)).toBe('1');
+            cleanup();
+            // The PATCH did not get through, the server still says pending: only the answer is repeated, nothing opens.
+            hook = ready({ ...SETUP, introPending: true });
+            open();
+            expect(screen.queryByRole('dialog')).toBeNull();
+            expect(hook.update).toHaveBeenCalledWith({ introSeen: true });
+            cleanup();
+            club = { ...ADMIN, activeClub: { clubId: 'other' } };
+            hook = ready({ ...SETUP, introPending: true });
+            open();
+            expect(screen.getByRole('heading', { name: 'intro-modal.step4.title' })).not.toBeNull();
         });
 
         it('does not open by itself without the pending flag', () => {

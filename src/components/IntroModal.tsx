@@ -14,6 +14,8 @@ import { useClubSetup } from '@/lib/useClubSetup';
 import { Modal } from './Modal';
 
 export const INTRO_SEEN_KEY = 'intro-seen';
+/** Per club: the intro already opened on the setup step on this device (`intro-seen` stays global and is not touched). */
+export const SETUP_INTRO_SEEN_PREFIX = 'setup-intro-seen:';
 /** Steps every member sees; the administrators get a fourth one, "Einrichtung" (club setup progress, Wave 17). */
 const BASE_STEPS = 3;
 const SETUP_STEP = 3;
@@ -177,9 +179,12 @@ export default function IntroModal() {
   useEffect(() => {
     if (!introPending || !clubId || handled.current.has(clubId)) return;
     handled.current.add(clubId);
+    // This device already showed it for this club (the PATCH may have failed): only tell the server again.
+    const seenHere = localStorage.getItem(`${SETUP_INTRO_SEEN_PREFIX}${clubId}`);
+    localStorage.setItem(`${SETUP_INTRO_SEEN_PREFIX}${clubId}`, '1');
     void update({ introSeen: true });
     // `intro-seen` unset = the first-visit walk-through opens (or is open) anyway and includes this step.
-    if (!isVisible && localStorage.getItem(INTRO_SEEN_KEY)) {
+    if (!seenHere && !isVisible && localStorage.getItem(INTRO_SEEN_KEY)) {
       /* eslint-disable react-hooks/set-state-in-effect */
       setStep(SETUP_STEP);
       setFresh(true);
