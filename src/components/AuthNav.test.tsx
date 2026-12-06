@@ -41,6 +41,16 @@ describe('AuthNav', () => {
         await waitFor(() => expect(screen.getByText('nav.kalender').closest('a')?.getAttribute('href')).toBe('/kalender'));
     });
 
+    it('offers "join or found a club" to accounts with a club and remembers the join intent', async () => {
+        const familie = await import('@/lib/familie');
+        vi.mocked(familie.loadAccountScope).mockResolvedValueOnce({ hasClub: true, hasWards: false });
+        render(<AuthNav layout="inline" />);
+        const link = await screen.findByText('auth.nav.moreClubs');
+        expect(link.closest('a')?.getAttribute('href')).toBe('/verein');
+        fireEvent.click(link);
+        expect(sessionStorage.getItem('myverein.joinIntent')).toBe('1');
+    });
+
     it('inline: sign out calls the auth client', async () => {
         render(<AuthNav layout="inline" />);
         fireEvent.click(screen.getByText('auth.nav.signout'));

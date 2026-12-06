@@ -17,6 +17,10 @@ const ComponentTranslation: Translation = {
         'cookie.analytics.label': 'Analytics (Google Analytics)',
         'cookie.analytics.description': 'Hilft uns zu verstehen, wie Besucher mit der Website interagieren.',
 
+        'settings.section-clubs': 'Vereine',
+        'settings.clubs-hint': 'Du kannst dich weiteren Vereinen anschließen oder einen neuen Verein gründen. Dein bisheriger Verein bleibt unverändert.',
+        'settings.clubs-join': 'Weiterem Verein beitreten',
+        'settings.clubs-create': 'Neuen Verein gründen',
         'settings.section-help': 'Hilfe',
         'settings.replay-intro': 'Einführung erneut anzeigen',
         'settings.section-appearance': 'Darstellung',
@@ -53,6 +57,10 @@ const ComponentTranslation: Translation = {
         'cookie.analytics.label': 'Analytics (Google Analytics)',
         'cookie.analytics.description': 'Helps us understand how visitors interact with the website.',
 
+        'settings.section-clubs': 'Clubs',
+        'settings.clubs-hint': 'You can join further clubs or found a new club. Your current club stays as it is.',
+        'settings.clubs-join': 'Join another club',
+        'settings.clubs-create': 'Found a new club',
         'settings.section-help': 'Help',
         'settings.replay-intro': 'Show introduction again',
         'settings.section-appearance': 'Appearance',

@@ -86,6 +86,7 @@ const AuthTranslation: Translation = {
 
         'auth.nav.signin': 'Anmelden',
         'auth.nav.settings': 'Einstellungen',
+        'auth.nav.moreClubs': 'Verein beitreten oder gründen',
         'auth.nav.signout': 'Abmelden',
     },
     en: {
@@ -167,6 +168,7 @@ const AuthTranslation: Translation = {
 
         'auth.nav.signin': 'Sign in',
         'auth.nav.settings': 'Settings',
+        'auth.nav.moreClubs': 'Join or found a club',
         'auth.nav.signout': 'Sign out',
     },
     fr: {
