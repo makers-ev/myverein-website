@@ -161,7 +161,7 @@ export function AuthNav({ appLinks = [], layout = 'popover' }: { appLinks?: Auth
                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-sm font-medium text-foreground">
                         {displayName.slice(0, 1).toUpperCase()}
                     </span>
-                    <span className="hidden sm:inline">{displayName}</span>
+                    <span className="hidden max-w-[10rem] truncate whitespace-nowrap min-[1180px]:inline">{displayName}</span>
                     <ChevronDown size={14} className={`transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                 </button>
 
