@@ -250,6 +250,7 @@ const AuthTranslation: Translation = {
 
         'auth.nav.signin': 'Se connecter',
         'auth.nav.settings': 'Paramètres',
+        'auth.nav.moreClubs': 'Rejoindre ou fonder un club',
         'auth.nav.signout': 'Se déconnecter',
     },
     es: {
@@ -331,6 +332,7 @@ const AuthTranslation: Translation = {
 
         'auth.nav.signin': 'Iniciar sesión',
         'auth.nav.settings': 'Ajustes',
+        'auth.nav.moreClubs': 'Unirse o fundar un club',
         'auth.nav.signout': 'Cerrar sesión',
     },
     pt: {
@@ -412,6 +414,7 @@ const AuthTranslation: Translation = {
 
         'auth.nav.signin': 'Iniciar sessão',
         'auth.nav.settings': 'Definições',
+        'auth.nav.moreClubs': 'Entrar ou fundar um clube',
         'auth.nav.signout': 'Terminar sessão',
     },
     it: {
@@ -493,6 +496,7 @@ const AuthTranslation: Translation = {
 
         'auth.nav.signin': 'Accedi',
         'auth.nav.settings': 'Impostazioni',
+        'auth.nav.moreClubs': 'Unisciti o fonda un club',
         'auth.nav.signout': 'Esci',
     },
     nl: {
@@ -574,6 +578,7 @@ const AuthTranslation: Translation = {
 
         'auth.nav.signin': 'Inloggen',
         'auth.nav.settings': 'Instellingen',
+        'auth.nav.moreClubs': 'Lid worden of club oprichten',
         'auth.nav.signout': 'Uitloggen',
     },
     pl: {
@@ -655,6 +660,7 @@ const AuthTranslation: Translation = {
 
         'auth.nav.signin': 'Zaloguj się',
         'auth.nav.settings': 'Ustawienia',
+        'auth.nav.moreClubs': 'Dołącz lub załóż klub',
         'auth.nav.signout': 'Wyloguj się',
     },
     ru: {
@@ -736,6 +742,7 @@ const AuthTranslation: Translation = {
 
         'auth.nav.signin': 'Войти',
         'auth.nav.settings': 'Настройки',
+        'auth.nav.moreClubs': 'Вступить в клуб или создать его',
         'auth.nav.signout': 'Выйти',
     },
     ja: {
@@ -817,6 +824,7 @@ const AuthTranslation: Translation = {
 
         'auth.nav.signin': 'ログイン',
         'auth.nav.settings': '設定',
+        'auth.nav.moreClubs': 'クラブに参加または設立',
         'auth.nav.signout': 'ログアウト',
     },
     'zh-Hans': {
@@ -898,6 +906,7 @@ const AuthTranslation: Translation = {
 
         'auth.nav.signin': '登录',
         'auth.nav.settings': '设置',
+        'auth.nav.moreClubs': '加入或创建俱乐部',
         'auth.nav.signout': '退出登录',
     },
 };

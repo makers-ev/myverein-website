@@ -17,6 +17,36 @@ export const DOCS_TOPICS = {
     family: 'handbuch/familie-und-eltern',
     setup: 'verein-aufsetzen',
     switchClub: 'anleitungen/mitglieder-und-verein/verein-wechseln',
+    // Wave 17: one page per setup step and panel (docs paths of the plan's catalog). Pages that do not exist yet in the docs repo
+    // (member numbers, mail sender and template, folder permissions) point to the closest existing page; the dedicated paths are
+    // listed in PENDING_DOCS and move here once the docs repo has them.
+    branding: 'handbuch/dokumente-und-pdf/branding-und-speicher',
+    letterhead: 'anleitungen/kommunikation-und-dokumente/logo-farben-briefkopf',
+    departments: 'anleitungen/mitglieder-und-verein/abteilung-anlegen-und-zuordnen',
+    roles: 'anleitungen/mitglieder-und-verein/rollen-vergeben-und-entziehen',
+    importMembers: 'anleitungen/mitglieder-und-verein/mitgliederliste-aus-excel-importieren',
+    inviteMembers: 'anleitungen/mitglieder-und-verein/mitglieder-einladen',
+    categories: 'anleitungen/mitglieder-und-verein/kategorie-und-status-wechseln',
+    forms: 'handbuch/mitglieder/formulare',
+    customFields: 'handbuch/mitglieder/zusatzangaben',
+    exit: 'handbuch/mitglieder/austritt',
+    privacyNotice: 'handbuch/datenschutz-und-recht/datenschutzhinweis-und-av-vertrag',
+    consents: 'handbuch/datenschutz-und-recht/einwilligungen-einfuehren',
+    retention: 'handbuch/dokumente-und-pdf/aufbewahrung',
+    mailTemplate: 'handbuch/mitteilungen/erinnerungen-und-vorlagen',
+    event: 'anleitungen/termine-und-anwesenheit/termin-anlegen',
+    archive: 'handbuch/dokumente-und-pdf/archiv',
+    publicPage: 'handbuch/aussenwirkung/oeffentliche-vereinsseite',
+    firstAnnouncement: 'verein-aufsetzen/schritt-8-erste-mitteilung',
+    moreClubs: 'handbuch/konto-und-app/mehrere-vereine',
+    foundClub: 'handbuch/mitglieder/verein-gruenden',
+} as const;
+
+/** Dedicated docs pages the plan asks for that are not written yet (docs repo work package D1); not checked by docs.test.ts. */
+export const PENDING_DOCS = {
+    memberNumbers: 'anleitungen/mitglieder-und-verein/mitgliedsnummern-und-praefix',
+    mailSender: 'handbuch/mitteilungen/email-absender-und-vorlage',
+    folderPermissions: 'anleitungen/kommunikation-und-dokumente/ordnerrechte-im-archiv',
 } as const;
 
 export type DocsTopic = keyof typeof DOCS_TOPICS;

@@ -19,6 +19,7 @@ import PrivacyTranslation from './PrivacyTranslation';
 import PublicClubTranslation from './PublicClubTranslation';
 import ExternalAccessTranslation from './ExternalAccessTranslation';
 import IntroTranslation from './IntroTranslation';
+import SetupTranslation from './SetupTranslation';
 import ProfileModulesTranslation from './ProfileModulesTranslation';
 import { translations } from './LanguageContext';
 import MarketingHeroTranslation from './MarketingHeroTranslation';
@@ -37,7 +38,7 @@ import WhyTranslation from './WhyTranslation';
 // Modules that are DE/EN-only by design (documented in each file's header; other languages fall back to English
 // per key via t()). Their keys are exempt from the "every language has every key" check.
 const DE_EN_ONLY_KEYS = new Set(
-  [AboutTranslation, AssemblyTranslation, ChangelogTranslation, CommunicationTranslation, CustomFieldsTranslation, DocumentsTranslation, EventAttendanceTranslation, EventHelpersTranslation, EventRegistrationTranslation, EventRidesTranslation, EventsCommonTranslation, FeaturesTranslation, FormBuilderTranslation, FormsTranslation, KalenderTranslation, MarketingHeroTranslation, MarketingStoryTranslation, MarketingTranslation, MarketingTrustTranslation, OutreachTranslation, PublicClubTranslation, ExternalAccessTranslation, IntroTranslation, PrivacyTranslation, ProfileModulesTranslation, RoadmapTranslation, StandorteTranslation, TreffenTranslation, UxTranslation, VereinTranslation, VerfuegbarkeitTranslation, WhyTranslation].flatMap(
+  [AboutTranslation, AssemblyTranslation, ChangelogTranslation, CommunicationTranslation, CustomFieldsTranslation, DocumentsTranslation, EventAttendanceTranslation, EventHelpersTranslation, EventRegistrationTranslation, EventRidesTranslation, EventsCommonTranslation, FeaturesTranslation, FormBuilderTranslation, FormsTranslation, KalenderTranslation, MarketingHeroTranslation, MarketingStoryTranslation, MarketingTranslation, MarketingTrustTranslation, OutreachTranslation, PublicClubTranslation, ExternalAccessTranslation, IntroTranslation, SetupTranslation, PrivacyTranslation, ProfileModulesTranslation, RoadmapTranslation, StandorteTranslation, TreffenTranslation, UxTranslation, VereinTranslation, VerfuegbarkeitTranslation, WhyTranslation].flatMap(
     (m) => Object.keys(m.en ?? {}),
   ),
 );

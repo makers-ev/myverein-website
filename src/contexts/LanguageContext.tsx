@@ -9,6 +9,7 @@ import { type Language, supportedLanguageIds, isSupportedLanguage } from './supp
 import PageLayoutTranslation from './PageLayoutTranslation';
 import ComponentTranslation from './ComponentTranslation';
 import IntroTranslation from './IntroTranslation';
+import SetupTranslation from './SetupTranslation';
 import HomeTranslation from './HomeTranslation';
 import AuthTranslation from './AuthTranslation';
 import LegalTranslation from './LegalTranslation';
@@ -97,6 +98,7 @@ export const translations: Record<Language, Record<string, string>> = supportedL
             ...(id === 'de' || id === 'en' ? PublicClubTranslation[id] : {}),
             ...(id === 'de' || id === 'en' ? ExternalAccessTranslation[id] : {}),
             ...(id === 'de' || id === 'en' ? IntroTranslation[id] : {}),
+            ...(id === 'de' || id === 'en' ? SetupTranslation[id] : {}),
             ...(id === 'de' || id === 'en' ? WhyTranslation[id] : {}),
         };
         return acc;

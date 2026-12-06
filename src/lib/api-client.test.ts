@@ -81,7 +81,7 @@ describe('cache policy of personal-data routes', () => {
     });
 
     it('never uses the HTTP cache for exports, erasure, requests, retention, privacy notices and the DPA', () => {
-        for (const path of ['/club-members/me/data-export?clubId=c', '/club-members/me/data-requests', '/club-members/abc/data-export', '/club-members/abc/erasure/plan', '/club-members/abc/legal-hold', '/club-members/abc/privacy-notice', '/data-subject-requests?clubId=c', '/retention-policies?clubId=c', '/retention-policies/preview', '/club-privacy-notices/current', '/clubs/demo/privacy-notice', '/dpa/current?clubId=c', '/admin/dpa-versions', '/admin/retention-runs?scope=all']) {
+        for (const path of ['/club-members/me/data-export?clubId=c', '/club-members/me/data-requests', '/club-members/abc/data-export', '/club-members/abc/erasure/plan', '/club-members/abc/legal-hold', '/club-members/abc/privacy-notice', '/data-subject-requests?clubId=c', '/retention-policies?clubId=c', '/retention-policies/preview', '/club-privacy-notices/current', '/clubs/demo/privacy-notice', '/clubs/demo/setup', '/dpa/current?clubId=c', '/admin/dpa-versions', '/admin/retention-runs?scope=all']) {
             expect(cachePolicyFor(path), path).toBe('no-store');
         }
         expect(cachePolicyFor('/dpaX')).toBeUndefined();
