@@ -1,5 +1,7 @@
 'use client';
 
+import { useId, useState } from 'react';
+
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useClubSetup } from '@/lib/useClubSetup';
 import { UI_BTN_SECONDARY } from '@/lib/uiClasses';
@@ -13,6 +15,8 @@ import LoadingText from '@/components/LoadingText';
 export default function ClubSetupTab() {
     const { t } = useLanguage();
     const { status, setup, busy, actionError, update, retry } = useClubSetup();
+    const titleId = useId();
+    const [message, setMessage] = useState('');
 
     let body;
     if (status === 'error') {
@@ -33,9 +37,23 @@ export default function ClubSetupTab() {
             <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-hairline px-4 py-3">
                     <p className="min-w-0 flex-1 text-sm text-muted-foreground">{setup.dismissed ? t('setup.dismiss.hint') : t('setup.today.visible')}</p>
-                    <button type="button" disabled={busy} onClick={() => void update({ dismissed: !setup.dismissed })} className={UI_BTN_SECONDARY}>
-                        {t(setup.dismissed ? 'setup.show' : 'setup.dismiss')}
+                    {/* One toggle for both directions (pressed = hidden on Heute): it keeps the focus when the state flips. */}
+                    <button
+                        type="button"
+                        aria-pressed={setup.dismissed}
+                        aria-disabled={busy}
+                        onClick={() => {
+                            if (busy) return;
+                            const next = !setup.dismissed;
+                            void update({ dismissed: next }).then((ok) => ok && setMessage(t(next ? 'setup.dismiss.done' : 'setup.show.done')));
+                        }}
+                        className={`${UI_BTN_SECONDARY} aria-disabled:opacity-50`}
+                    >
+                        {t('setup.dismiss')}
                     </button>
+                    <p role="status" aria-live="polite" className="sr-only">
+                        {message}
+                    </p>
                 </div>
                 <div className="rounded-xl shadow-card bg-card p-5">
                     <ClubSetupList setup={setup} busy={busy} error={actionError} onUpdate={update} />
@@ -45,8 +63,8 @@ export default function ClubSetupTab() {
     }
 
     return (
-        <section aria-label={t('setup.title')}>
-            <h2 className="text-base font-medium text-foreground">{t('setup.title')}</h2>
+        <section aria-labelledby={titleId}>
+            <h2 id={titleId} className="text-base font-medium text-foreground">{t('setup.title')}</h2>
             <p className="mb-4 mt-1 text-sm text-muted-foreground">{t('setup.tab.lead')}</p>
             {body}
         </section>

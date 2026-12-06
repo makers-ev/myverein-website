@@ -43,7 +43,7 @@ function Card({ title, badge, href, linkLabel, children }: { title: string; badg
 export default function HeutePageContent() {
     const { t, language } = useLanguage();
     const router = useRouter();
-    const { clubs, failed, hasWards, activeClub, reload } = useActiveClub();
+    const { clubs, failed, hasWards, activeClub, permissions, reload } = useActiveClub();
     const [data, setData] = useState<TodayData | null>(null);
     const [error, setError] = useState<unknown>(null);
     const clubId = activeClub?.clubId ?? null;
@@ -95,8 +95,10 @@ export default function HeutePageContent() {
         const todos = boardTodos(data);
         const setup = data.setup;
         const setupTotal = setup ? setup.done.length + setup.open.length : 0;
+        // The old five steps only when the new endpoint is missing or failed (or the rights are known and it was not asked); never while loading.
+        const legacyAllowed = setupProgress.status === 'unavailable' || setupProgress.status === 'error' || (setupProgress.status === 'idle' && permissions !== null);
         const legacyChecklist =
-            setupProgress.status !== 'loading' && setup && setup.open.length > 0 ? (
+            legacyAllowed && setup && setup.open.length > 0 ? (
                 <section className="rounded-xl shadow-card bg-card p-5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                         <h2 className="text-base font-medium text-foreground">{t('today.setup.title')}</h2>
@@ -130,7 +132,7 @@ export default function HeutePageContent() {
         body = (
             <div className="space-y-4">
                 {setupProgress.status === 'ready' && setupProgress.setup
-                    ? !setupProgress.setup.dismissed && !isSetupComplete(setupProgress.setup) && <SetupChecklistCard setup={setupProgress.setup} busy={setupProgress.busy} onUpdate={setupProgress.update} />
+                    ? !setupProgress.setup.dismissed && !isSetupComplete(setupProgress.setup) && <SetupChecklistCard setup={setupProgress.setup} busy={setupProgress.busy} error={setupProgress.actionError} onUpdate={setupProgress.update} />
                     : legacyChecklist}
 
                 {!hasOpenItems(data) && <EmptyState title={t('today.empty.title')} hint={t('today.empty.hint')} action={<Link href="/kalender" className={linkCls}>{t('today.empty.action')}</Link>} />}

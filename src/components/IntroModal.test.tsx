@@ -14,7 +14,7 @@ let club: Club;
 vi.mock('@/components/shell/ActiveClubProvider', () => ({ useActiveClub: () => club }));
 
 // The setup progress hook is tested on its own (useClubSetup.test.tsx); here its state is scripted.
-type SetupHook = { status: 'idle' | 'loading' | 'ready' | 'unavailable' | 'error'; setup: ClubSetup | null; busy: boolean; actionError: boolean; update: ReturnType<typeof vi.fn>; retry: ReturnType<typeof vi.fn> };
+type SetupHook = { status: 'idle' | 'loading' | 'ready' | 'unavailable' | 'error'; setup: ClubSetup | null; busy: boolean; actionError: null; update: ReturnType<typeof vi.fn>; retry: ReturnType<typeof vi.fn> };
 let hook: SetupHook;
 vi.mock('@/lib/useClubSetup', () => ({ useClubSetup: () => hook }));
 
@@ -28,12 +28,12 @@ const hrefsOf = () => within(screen.getByRole('dialog')).getAllByRole('link').ma
 const ADMIN: Club = { ...MEMBER, activeClub: { clubId: 'c' }, permissions: ['club_info:write', 'members:write'], roles: [{ roleType: 'vorsitz' }] };
 const stepOf = (over: Partial<SetupStep> & Pick<SetupStep, 'key'>): SetupStep => ({ phase: 'grundlagen', required: true, state: 'open', acknowledged: false, ackable: false, canEdit: true, ...over });
 const setupOf = (steps: SetupStep[], over: Partial<ClubSetup> = {}): ClubSetup => ({ steps, progress: { done: steps.filter((s) => s.required && s.state === 'custom').length, total: steps.filter((s) => s.required).length }, dismissed: false, introPending: false, ...over });
-const ready = (setup: ClubSetup): SetupHook => ({ status: 'ready', setup, busy: false, actionError: false, update: vi.fn().mockResolvedValue(true), retry: vi.fn() });
+const ready = (setup: ClubSetup): SetupHook => ({ status: 'ready', setup, busy: false, actionError: null, update: vi.fn().mockResolvedValue(true), retry: vi.fn() });
 
 beforeEach(() => {
     localStorage.clear();
     club = MEMBER;
-    hook = { status: 'idle', setup: null, busy: false, actionError: false, update: vi.fn().mockResolvedValue(true), retry: vi.fn() };
+    hook = { status: 'idle', setup: null, busy: false, actionError: null, update: vi.fn().mockResolvedValue(true), retry: vi.fn() };
 });
 afterEach(cleanup);
 
@@ -219,7 +219,7 @@ describe('IntroModal', () => {
             hook = ready(SETUP);
             open();
             toSetup();
-            fireEvent.click(screen.getByRole('link', { name: /setup\.action\.sr .*"title":"setup\.step\.exit_form\.title"/ }));
+            fireEvent.click(screen.getAllByRole('link', { name: /setup\.action\.sr .*"title":"setup\.step\.exit_form\.title"/ })[0]!);
             expect(localStorage.getItem(INTRO_SEEN_KEY)).toBe('1');
             expect(screen.queryByRole('dialog')).toBeNull();
         });
@@ -297,11 +297,14 @@ describe('IntroModal', () => {
             expect(hook.update).not.toHaveBeenCalled();
         });
 
-        it('leaves a first-visit walk-through where it is when the flag arrives', () => {
+        it('leaves a first-visit walk-through where it is and answers introSeen only once the setup step was shown', () => {
             club = ADMIN;
             hook = ready({ ...SETUP, introPending: true });
             open();
             expect(screen.getByRole('heading', { name: 'intro-modal.step1.title' })).not.toBeNull();
+            expect(hook.update).not.toHaveBeenCalled();
+            toSetup();
+            expect(hook.update).toHaveBeenCalledTimes(1);
             expect(hook.update).toHaveBeenCalledWith({ introSeen: true });
         });
 

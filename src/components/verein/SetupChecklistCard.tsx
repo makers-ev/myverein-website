@@ -6,8 +6,8 @@ import { ChevronDown, Circle, CircleCheck, CircleDot } from 'lucide-react';
 
 import { useLanguage } from '@/contexts/LanguageContext';
 import { docsTopicUrl } from '@/lib/docs';
-import { type ClubSetup, type SetupPatch, type SetupStep, SETUP_STEP_META, shouldCollapse } from '@/lib/clubSetup';
-import { SetupProgress } from '@/components/verein/ClubSetupList';
+import { type ClubSetup, type SetupActionError, type SetupPatch, type SetupStep, SETUP_STEP_META, shouldCollapse } from '@/lib/clubSetup';
+import { SetupActionNotice, SetupProgress } from '@/components/verein/ClubSetupList';
 
 const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-text';
 const LINK = `inline-flex min-h-11 items-center whitespace-nowrap rounded-lg border border-control bg-card px-4 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted active:scale-[0.98] ${FOCUS}`;
@@ -45,7 +45,7 @@ function Row({ step }: { step: SetupStep }) {
  * four mandatory steps are done (design system D6), can be folded back out by hand, and can be hidden per club (`PATCH {dismissed}`);
  * the tab "Einrichtung" brings it back.
  */
-export default function SetupChecklistCard({ setup, busy, onUpdate }: { setup: ClubSetup; busy: boolean; onUpdate: (patch: SetupPatch) => Promise<boolean> }) {
+export default function SetupChecklistCard({ setup, busy, error = null, onUpdate }: { setup: ClubSetup; busy: boolean; error?: SetupActionError | null; onUpdate: (patch: SetupPatch) => Promise<boolean> }) {
     const { t } = useLanguage();
     const bodyId = useId();
     // `null` = automatic (folded from four done steps on); a click on the toggle takes over.
@@ -66,6 +66,11 @@ export default function SetupChecklistCard({ setup, busy, onUpdate }: { setup: C
             <div className="mt-2">
                 <SetupProgress setup={setup} />
             </div>
+            {error && (
+                <div className="mt-3">
+                    <SetupActionNotice error={error} />
+                </div>
+            )}
             {!collapsed && (
                 <ul id={bodyId} className="mt-3">
                     {required.map((s) => (
@@ -81,7 +86,7 @@ export default function SetupChecklistCard({ setup, busy, onUpdate }: { setup: C
                 <Link href="/verein?tab=einrichtung" className={TEXT_BTN}>
                     {t('setup.today.collapsed')}
                 </Link>
-                <button type="button" disabled={busy} onClick={() => void onUpdate({ dismissed: true })} className={TEXT_BTN}>
+                <button type="button" aria-disabled={busy} onClick={() => !busy && void onUpdate({ dismissed: true })} className={`${TEXT_BTN} aria-disabled:opacity-50`}>
                     {t('setup.hide')}
                 </button>
             </div>

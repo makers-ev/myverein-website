@@ -10,13 +10,14 @@ vi.mock('@/contexts/LanguageContext', () => ({ useLanguage: () => ({ t: (k: stri
 vi.mock('next/link', () => ({ default: ({ href, children, ...rest }: { href: string; children: ReactNode }) => <a href={href} {...rest}>{children}</a> }));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ replace: vi.fn() }) }));
 vi.mock('@/components/HelpLink', () => ({ default: () => null }));
+let permissions: string[] | null = ['club_info:write'];
 vi.mock('@/components/shell/ActiveClubProvider', () => ({
-    useActiveClub: () => ({ clubs: [{ clubId: 'c1', clubName: 'Verein' }], failed: false, hasWards: false, activeClub: { clubId: 'c1', clubName: 'Verein' }, reload: vi.fn() }),
+    useActiveClub: () => ({ permissions, clubs: [{ clubId: 'c1', clubName: 'Verein' }], failed: false, hasWards: false, activeClub: { clubId: 'c1', clubName: 'Verein' }, reload: vi.fn() }),
 }));
 const apiFetch = vi.fn();
 vi.mock('@/lib/api-client', () => ({ apiFetch: (path: string) => apiFetch(path) }));
 
-type Hook = { status: 'idle' | 'loading' | 'ready' | 'unavailable' | 'error'; setup: ClubSetup | null; busy: boolean; actionError: boolean; update: ReturnType<typeof vi.fn>; retry: ReturnType<typeof vi.fn> };
+type Hook = { status: 'idle' | 'loading' | 'ready' | 'unavailable' | 'error'; setup: ClubSetup | null; busy: boolean; actionError: null; update: ReturnType<typeof vi.fn>; retry: ReturnType<typeof vi.fn> };
 let hook: Hook;
 vi.mock('@/lib/useClubSetup', () => ({ useClubSetup: () => hook }));
 
@@ -28,10 +29,11 @@ const setupOf = (over: Partial<ClubSetup> = {}): ClubSetup => ({
     introPending: false,
     ...over,
 });
-const hookOf = (status: Hook['status'], setup: ClubSetup | null = null): Hook => ({ status, setup, busy: false, actionError: false, update: vi.fn().mockResolvedValue(true), retry: vi.fn() });
+const hookOf = (status: Hook['status'], setup: ClubSetup | null = null): Hook => ({ status, setup, busy: false, actionError: null, update: vi.fn().mockResolvedValue(true), retry: vi.fn() });
 
 beforeEach(() => {
     apiFetch.mockReset();
+    permissions = ['club_info:write'];
 });
 afterEach(cleanup);
 
@@ -74,5 +76,14 @@ describe('Heute setup checklist', () => {
         await screen.findByText('today.empty.title');
         await waitFor(() => expect(screen.queryByText('today.setup.departments')).toBeNull());
         expect(screen.queryByText('today.setup.title')).toBeNull();
+    });
+
+    it('shows no old list while the rights are still unknown (idle without permissions)', async () => {
+        permissions = null;
+        apiFetch.mockResolvedValue(today({ done: ['logo'], open: ['departments'] }));
+        hook = hookOf('idle');
+        render(<HeutePageContent />);
+        await screen.findByText('today.empty.title');
+        expect(screen.queryByText('today.setup.departments')).toBeNull();
     });
 });

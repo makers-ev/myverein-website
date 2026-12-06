@@ -1,11 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { Circle, CircleCheck, CircleDot } from 'lucide-react';
+import { useState } from 'react';
+import { Check, Circle, CircleCheck, CircleDot } from 'lucide-react';
 
 import { useLanguage } from '@/contexts/LanguageContext';
 import { docsTopicUrl } from '@/lib/docs';
-import { type ClubSetup, type SetupPatch, type SetupStep, SETUP_STEP_META, groupByPhase, isSetupComplete } from '@/lib/clubSetup';
+import { type ClubSetup, type SetupActionError, type SetupPatch, type SetupStep, SETUP_STEP_META, groupByPhase, isSetupComplete } from '@/lib/clubSetup';
 import { UI_BTN_SECONDARY } from '@/lib/uiClasses';
 
 const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-text';
@@ -27,7 +28,18 @@ export function SetupProgress({ setup }: { setup: ClubSetup }) {
     );
 }
 
-function StepRow({ step, busy, onUpdate, onNavigate }: { step: SetupStep; busy: boolean; onUpdate: (patch: SetupPatch) => Promise<boolean>; onNavigate?: () => void }) {
+/** Why a change failed, in words (403 no right, DPA_REQUIRED, state moved on, otherwise try again). */
+export function SetupActionNotice({ error }: { error: SetupActionError | null }) {
+    const { t } = useLanguage();
+    if (!error) return null;
+    return (
+        <p role="alert" className="rounded-lg border border-destructive/40 px-3 py-2 text-sm text-destructive">
+            {t(`setup.err.${error}`)}
+        </p>
+    );
+}
+
+function StepRow({ step, busy, onUpdate, onNavigate, announce }: { step: SetupStep; busy: boolean; onUpdate: (patch: SetupPatch) => Promise<boolean>; onNavigate?: () => void; announce: (message: string) => void }) {
     const { t } = useLanguage();
     const meta = SETUP_STEP_META[step.key];
     const title = t(`setup.step.${step.key}.title`);
@@ -52,14 +64,27 @@ function StepRow({ step, busy, onUpdate, onNavigate }: { step: SetupStep; busy: 
                             <Link href={meta.href} onClick={onNavigate} aria-label={t('setup.action.sr', { action, title })} className={`${UI_BTN_SECONDARY} ${FOCUS}`}>
                                 {action}
                             </Link>
-                            {step.ackable && !step.acknowledged && (
-                                <button type="button" disabled={busy} onClick={() => void onUpdate({ acknowledge: [step.key] })} aria-label={t('setup.ack.sr', { title })} className={TEXT_BTN}>
-                                    {t('setup.ack')}
-                                </button>
+                            {meta.extra && (
+                                <Link href={meta.extra.href} onClick={onNavigate} aria-label={t('setup.action.sr', { action: t(meta.extra.labelKey), title })} className={`${UI_BTN_SECONDARY} ${FOCUS}`}>
+                                    {t(meta.extra.labelKey)}
+                                </Link>
                             )}
-                            {step.ackable && step.acknowledged && (
-                                <button type="button" disabled={busy} onClick={() => void onUpdate({ unacknowledge: [step.key] })} aria-label={t('setup.unack.sr', { title })} className={TEXT_BTN}>
-                                    {t('setup.unack')}
+                            {step.ackable && (
+                                // One button for both directions: it keeps the focus when the state flips.
+                                <button
+                                    type="button"
+                                    aria-pressed={step.acknowledged}
+                                    aria-disabled={busy}
+                                    aria-label={t('setup.ack.sr', { title })}
+                                    onClick={() => {
+                                        if (busy) return;
+                                        const next = !step.acknowledged;
+                                        void onUpdate(next ? { acknowledge: [step.key] } : { unacknowledge: [step.key] }).then((ok) => ok && announce(t(next ? 'setup.ack.done' : 'setup.unack.done', { title })));
+                                    }}
+                                    className={`${TEXT_BTN} aria-disabled:opacity-50`}
+                                >
+                                    {step.acknowledged && <Check aria-hidden="true" strokeWidth={2} className="h-4 w-4" />}
+                                    {t('setup.ack')}
                                 </button>
                             )}
                         </>
@@ -80,16 +105,16 @@ function StepRow({ step, busy, onUpdate, onNavigate }: { step: SetupStep; busy: 
  * (offen / Standard aktiv – hier anpassen / angepasst), link to where it is done, guide, "Bitte Vorsitz fragen" without the right and
  * "Habe ich geprüft" for steps that cannot be measured. `onNavigate` lets a dialog close when a link is followed.
  */
-export default function ClubSetupList({ setup, busy, error = false, onUpdate, onNavigate }: { setup: ClubSetup; busy: boolean; error?: boolean; onUpdate: (patch: SetupPatch) => Promise<boolean>; onNavigate?: () => void }) {
+export default function ClubSetupList({ setup, busy, error = null, onUpdate, onNavigate }: { setup: ClubSetup; busy: boolean; error?: SetupActionError | null; onUpdate: (patch: SetupPatch) => Promise<boolean>; onNavigate?: () => void }) {
     const { t } = useLanguage();
+    const [message, setMessage] = useState('');
     return (
         <div className="space-y-5">
             <SetupProgress setup={setup} />
-            {error && (
-                <p role="alert" className="rounded-lg border border-destructive/40 px-3 py-2 text-sm text-destructive">
-                    {t('setup.actionError')}
-                </p>
-            )}
+            <SetupActionNotice error={error} />
+            <p role="status" aria-live="polite" className="sr-only">
+                {message}
+            </p>
             {groupByPhase(setup.steps).map((g) => (
                 <section key={g.phase} aria-labelledby={`setup-phase-${g.phase}`}>
                     <h3 id={`setup-phase-${g.phase}`} className="text-sm font-semibold text-foreground">
@@ -97,7 +122,7 @@ export default function ClubSetupList({ setup, busy, error = false, onUpdate, on
                     </h3>
                     <ul className="mt-1">
                         {g.steps.map((s) => (
-                            <StepRow key={s.key} step={s} busy={busy} onUpdate={onUpdate} onNavigate={onNavigate} />
+                            <StepRow key={s.key} step={s} busy={busy} onUpdate={onUpdate} onNavigate={onNavigate} announce={setMessage} />
                         ))}
                     </ul>
                 </section>

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { ApiError } from '@/lib/api-client';
 import { DOCS_TOPICS } from '@/lib/docs';
-import { SETUP_KEYS, SETUP_PHASES, SETUP_STEP_META, canSeeSetup, groupByPhase, isSetupComplete, isSetupUnavailable, normalizeClubSetup, shouldCollapse, type ClubSetup } from './clubSetup';
+import { classifySetupError, SETUP_KEYS, SETUP_PHASES, SETUP_STEP_META, canSeeSetup, groupByPhase, isSetupComplete, isSetupUnavailable, normalizeClubSetup, shouldCollapse, type ClubSetup } from './clubSetup';
 
 const step = (key: string, over: Record<string, unknown> = {}) => ({ key, phase: 'grundlagen', required: true, state: 'open', acknowledged: false, ackable: false, canEdit: true, ...over });
 
@@ -55,9 +55,12 @@ describe('helpers', () => {
         expect(SETUP_PHASES).toHaveLength(6);
     });
 
-    it('folds up from four finished mandatory steps and knows when everything is done', () => {
-        expect(shouldCollapse(setup(3, 13))).toBe(false);
-        expect(shouldCollapse(setup(4, 13))).toBe(true);
+    it('folds up from 80 % of the mandatory steps and knows when everything is done', () => {
+        expect(shouldCollapse(setup(4, 13))).toBe(false);
+        expect(shouldCollapse(setup(10, 13))).toBe(false);
+        expect(shouldCollapse(setup(11, 13))).toBe(true);
+        expect(shouldCollapse(setup(4, 5))).toBe(true);
+        expect(shouldCollapse(setup(0, 0))).toBe(false);
         expect(isSetupComplete(setup(13, 13))).toBe(true);
         expect(isSetupComplete(setup(12, 13))).toBe(false);
         expect(isSetupComplete(setup(0, 0))).toBe(false);
@@ -74,5 +77,15 @@ describe('helpers', () => {
         expect(canSeeSetup(['club_info:write'])).toBe(true);
         expect(canSeeSetup(['club_info:read'])).toBe(false);
         expect(canSeeSetup(null)).toBe(false);
+    });
+});
+
+describe('classifySetupError', () => {
+    it('tells missing right, processor agreement, moved state and everything else apart', () => {
+        expect(classifySetupError(new ApiError(403, 'FORBIDDEN', 'x'))).toBe('forbidden');
+        expect(classifySetupError(new ApiError(403, 'DPA_REQUIRED', 'x'))).toBe('dpa');
+        expect(classifySetupError(new ApiError(422, 'VALIDATION', 'not_ackable'))).toBe('stale');
+        expect(classifySetupError(new ApiError(500, 'X', 'x'))).toBe('retry');
+        expect(classifySetupError(new Error('offline'))).toBe('retry');
     });
 });

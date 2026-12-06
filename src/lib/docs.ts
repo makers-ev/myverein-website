@@ -42,11 +42,11 @@ export const DOCS_TOPICS = {
     foundClub: 'handbuch/mitglieder/verein-gruenden',
 } as const;
 
-/** Dedicated docs pages the plan asks for that are not written yet (docs repo work package D1); not checked by docs.test.ts. */
+/** Dedicated docs pages delivered on the docs branch `feature/club-setup-docs` (not on the docs main branch yet); not checked by docs.test.ts. Move into `DOCS_TOPICS` (and point the links at them) once merged. */
 export const PENDING_DOCS = {
-    memberNumbers: 'anleitungen/mitglieder-und-verein/mitgliedsnummern-und-praefix',
+    memberNumbers: 'handbuch/mitglieder/mitgliedsnummern-und-praefix',
     mailSender: 'handbuch/mitteilungen/email-absender-und-vorlage',
-    folderPermissions: 'anleitungen/kommunikation-und-dokumente/ordnerrechte-im-archiv',
+    folderPermissions: 'handbuch/dokumente-und-pdf/ordnerrechte-im-archiv',
 } as const;
 
 export type DocsTopic = keyof typeof DOCS_TOPICS;

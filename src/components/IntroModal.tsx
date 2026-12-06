@@ -153,8 +153,8 @@ export default function IntroModal() {
   const [fresh, setFresh] = useState(false);
   const { status, setup, update } = useClubSetup();
   const clubId = activeClub?.clubId ?? null;
-  // Clubs whose "intro pending" flag was already answered in this tab (it is set back on the server once, `intro-seen` stays global).
-  const handled = useRef<Set<string>>(new Set());
+  // Clubs whose "intro pending" flag was answered in this tab (set back on the server once; `intro-seen` stays global).
+  const acked = useRef<Set<string>>(new Set());
 
   useEffect(() => {
     if (!localStorage.getItem(INTRO_SEEN_KEY)) {
@@ -173,18 +173,19 @@ export default function IntroModal() {
     return () => window.removeEventListener('open-intro', handleOpenIntro);
   }, []);
 
-  // A newly founded club opens the intro once on the setup step (decision D7), whatever `intro-seen` says; the walk-through that is
-  // already open for a first-time visitor is left where it is.
+  // A newly founded club opens the intro once on the setup step (decision D7), whatever `intro-seen` says. A first-time visitor's
+  // walk-through is left where it is (it includes the step); the server is told "seen" only once the step was shown (effect below).
   const introPending = setup?.introPending === true;
+  const opened = useRef<Set<string>>(new Set());
   useEffect(() => {
-    if (!introPending || !clubId || handled.current.has(clubId)) return;
-    handled.current.add(clubId);
+    if (!introPending || !clubId || opened.current.has(clubId)) return;
+    opened.current.add(clubId);
     // This device already showed it for this club (the PATCH may have failed): only tell the server again.
-    const seenHere = localStorage.getItem(`${SETUP_INTRO_SEEN_PREFIX}${clubId}`);
-    localStorage.setItem(`${SETUP_INTRO_SEEN_PREFIX}${clubId}`, '1');
-    void update({ introSeen: true });
-    // `intro-seen` unset = the first-visit walk-through opens (or is open) anyway and includes this step.
-    if (!seenHere && !isVisible && localStorage.getItem(INTRO_SEEN_KEY)) {
+    if (localStorage.getItem(`${SETUP_INTRO_SEEN_PREFIX}${clubId}`)) {
+      void update({ introSeen: true });
+      return;
+    }
+    if (!isVisible && localStorage.getItem(INTRO_SEEN_KEY)) {
       /* eslint-disable react-hooks/set-state-in-effect */
       setStep(SETUP_STEP);
       setFresh(true);
@@ -209,6 +210,14 @@ export default function IntroModal() {
   const current = Math.min(step, stepCount - 1);
   const titles = [t('intro-modal.step1.title'), t('intro-modal.step2.title'), t('intro-modal.step3.title'), ...(hasSetupStep ? [t('intro-modal.step4.title')] : [])];
   const last = current === stepCount - 1;
+
+  // The setup step is on screen: now the club's "intro pending" flag may be answered (and remembered on this device).
+  useEffect(() => {
+    if (!introPending || !clubId || !isVisible || !hasSetupStep || current !== SETUP_STEP || acked.current.has(clubId)) return;
+    acked.current.add(clubId);
+    localStorage.setItem(`${SETUP_INTRO_SEEN_PREFIX}${clubId}`, '1');
+    void update({ introSeen: true });
+  }, [introPending, clubId, isVisible, hasSetupStep, current, update]);
 
   return (
     <Modal

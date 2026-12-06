@@ -41,21 +41,24 @@ export interface SetupPatch {
     dismissed?: boolean;
     acknowledge?: SetupKey[];
     unacknowledge?: SetupKey[];
-    introSeen?: boolean;
+    /** Only ever set to `true` (there is no way back). */
+    introSeen?: true;
 }
 
 /** Right to see and change the setup progress (backend: `club_info:write`, not for guests). */
 export const SETUP_PERMISSION = 'club_info:write';
 export const canSeeSetup = (permissions: readonly string[] | null | undefined): boolean => can(permissions, SETUP_PERMISSION);
 
-/** The "Heute" checklist folds up once this many mandatory steps are done (design system D6). */
-export const SETUP_COLLAPSE_AT = 4;
+/** The "Heute" checklist folds up once this share of the mandatory steps is done (design system D6 asked for 4 of 5 = 80 %). */
+export const SETUP_COLLAPSE_SHARE = 0.8;
 
 interface StepMeta {
     /** Where the step is done on the website. */
     href: string;
     /** Guide for the step. */
     docs: DocsTopic;
+    /** A second place where part of the step is done (exit form: the notice period lives in the club settings). */
+    extra?: { href: string; labelKey: string };
 }
 
 export const SETUP_STEP_META: Record<SetupKey, StepMeta> = {
@@ -66,7 +69,7 @@ export const SETUP_STEP_META: Record<SetupKey, StepMeta> = {
     members: { href: '/verein?tab=mitglieder', docs: 'importMembers' },
     categories: { href: '/verein?tab=einstellungen', docs: 'categories' },
     profile_fields: { href: '/verein?tab=zusatzfelder', docs: 'customFields' },
-    exit_form: { href: '/verein?tab=formulare', docs: 'exit' },
+    exit_form: { href: '/verein?tab=formulare', docs: 'exit', extra: { href: '/verein?tab=einstellungen', labelKey: 'setup.extra.notice' } },
     privacy_notice: { href: '/verein?tab=datenschutz', docs: 'privacyNotice' },
     consents: { href: '/verein?tab=datenschutz', docs: 'consents' },
     retention: { href: '/verein?tab=datenschutz', docs: 'retention' },
@@ -116,14 +119,28 @@ export function groupByPhase(steps: readonly SetupStep[]): { phase: SetupPhase; 
     });
 }
 
-/** Whether the "Heute" checklist shows only its header line (enough mandatory steps done). */
-export const shouldCollapse = (setup: ClubSetup): boolean => setup.progress.done >= SETUP_COLLAPSE_AT;
+/** Whether the "Heute" checklist shows only its header line (at least 80 % of the mandatory steps done). */
+export const shouldCollapse = (setup: ClubSetup): boolean => setup.progress.total > 0 && setup.progress.done / setup.progress.total >= SETUP_COLLAPSE_SHARE;
 /** Every mandatory step is done. */
 export const isSetupComplete = (setup: ClubSetup): boolean => setup.progress.total > 0 && setup.progress.done >= setup.progress.total;
 
 /** The caller may not see the setup at all (no right / endpoint missing on an older backend): the feature simply does not appear. */
 export function isSetupUnavailable(err: unknown): boolean {
     return err instanceof ApiError && (err.status === 403 || err.status === 404);
+}
+
+/**
+ * What went wrong with a change, for the person: `forbidden` (403, no right), `dpa` (403 `DPA_REQUIRED`, processor agreement first),
+ * `stale` (422, the state changed meanwhile: reload it) or `retry` (network, 5xx, anything else).
+ */
+export type SetupActionError = 'forbidden' | 'dpa' | 'stale' | 'retry';
+
+export function classifySetupError(err: unknown): SetupActionError {
+    if (err instanceof ApiError) {
+        if (err.status === 403) return err.code === 'DPA_REQUIRED' || (err.details as { code?: unknown } | undefined)?.code === 'DPA_REQUIRED' ? 'dpa' : 'forbidden';
+        if (err.status === 422) return 'stale';
+    }
+    return 'retry';
 }
 
 export async function loadClubSetup(clubId: string, signal?: AbortSignal): Promise<ClubSetup> {

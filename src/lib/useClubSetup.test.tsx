@@ -85,11 +85,63 @@ describe('useClubSetup', () => {
         expect(apiFetch).toHaveBeenLastCalledWith('/clubs/c1/setup', { method: 'PATCH', body: { dismissed: true } });
         expect(result.current.setup!.dismissed).toBe(true);
         apiFetch.mockRejectedValueOnce(new ApiError(422, 'X', 'not_ackable'));
+        apiFetch.mockResolvedValue(body({ dismissed: true }));
         await act(async () => {
             ok = await result.current.update({ acknowledge: ['logo'] });
         });
         expect(ok).toBe(false);
-        expect(result.current.actionError).toBe(true);
+        expect(result.current.actionError).toBe('stale');
         expect(result.current.setup!.dismissed).toBe(true);
+    });
+
+    it('maps failures to a reason: 403 (and reloads), DPA_REQUIRED, network', async () => {
+        apiFetch.mockResolvedValue(body());
+        const { result } = renderHook(() => useClubSetup());
+        await waitFor(() => expect(result.current.status).toBe('ready'));
+        apiFetch.mockRejectedValueOnce(new ApiError(403, 'DPA_REQUIRED', 'x'));
+        await act(async () => {
+            await result.current.update({ dismissed: true });
+        });
+        expect(result.current.actionError).toBe('dpa');
+        apiFetch.mockRejectedValueOnce(new Error('offline'));
+        await act(async () => {
+            await result.current.update({ dismissed: true });
+        });
+        expect(result.current.actionError).toBe('retry');
+        const before = apiFetch.mock.calls.length;
+        apiFetch.mockRejectedValueOnce(new ApiError(403, 'FORBIDDEN', 'x'));
+        apiFetch.mockResolvedValue(body());
+        await act(async () => {
+            await result.current.update({ dismissed: true });
+        });
+        expect(result.current.actionError).toBe('forbidden');
+        // The 403 reloads the setup (the right may be gone).
+        await waitFor(() => expect(apiFetch.mock.calls.length).toBeGreaterThan(before + 1));
+    });
+
+    it('drops a PATCH answer that arrives after a club switch and resets busy and the error', async () => {
+        apiFetch.mockResolvedValueOnce(body());
+        const { result, rerender } = renderHook(() => useClubSetup());
+        await waitFor(() => expect(result.current.status).toBe('ready'));
+        const slow: { resolve: (v: unknown) => void } = { resolve: () => undefined };
+        apiFetch.mockImplementationOnce(() => new Promise((r) => (slow.resolve = r)));
+        let pending: Promise<boolean> = Promise.resolve(true);
+        act(() => {
+            pending = result.current.update({ dismissed: true });
+        });
+        await waitFor(() => expect(result.current.busy).toBe(true));
+        apiFetch.mockResolvedValueOnce(body({ introPending: true }));
+        club = { activeClub: { clubId: 'c2' }, permissions: ['club_info:write'] };
+        rerender();
+        expect(result.current.busy).toBe(false);
+        await waitFor(() => expect(result.current.setup?.introPending).toBe(true));
+        await act(async () => {
+            slow.resolve(body({ dismissed: true }));
+            expect(await pending).toBe(false);
+        });
+        // c2 keeps its own state, the late answer of c1 changed nothing.
+        expect(result.current.setup?.dismissed).toBe(false);
+        expect(result.current.setup?.introPending).toBe(true);
+        expect(result.current.actionError).toBeNull();
     });
 });

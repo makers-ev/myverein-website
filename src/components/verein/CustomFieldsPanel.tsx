@@ -84,9 +84,9 @@ export default function CustomFieldsPanel({ clubId, permissions }: { clubId: str
             <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
                 <div>
                     <div className="flex items-center gap-1">
-                    <h2 className="text-base font-medium text-foreground">{t('forms.cf.title')}</h2>
-                    <HelpLink topic="customFields" scope="panel" />
-                </div>
+                        <h2 className="text-base font-medium text-foreground">{t('forms.cf.title')}</h2>
+                        <HelpLink topic="customFields" scope="panel" />
+                    </div>
                     <p className="mt-1 max-w-2xl text-xs text-muted-foreground">{t('forms.cf.hint')}</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
