@@ -51,6 +51,14 @@ describe('AuthNav', () => {
         expect(sessionStorage.getItem('myverein.joinIntent')).toBe('1');
     });
 
+    it('hides "join or found a club" for an external login', async () => {
+        const familie = await import('@/lib/familie');
+        vi.mocked(familie.loadAccountScope).mockResolvedValueOnce({ hasClub: true, hasWards: false, externalOnly: true });
+        render(<AuthNav layout="inline" appLinks={LINKS} />);
+        await screen.findByText('nav.kalender');
+        expect(screen.queryByText('auth.nav.moreClubs')).toBeNull();
+    });
+
     it('inline: sign out calls the auth client', async () => {
         render(<AuthNav layout="inline" />);
         fireEvent.click(screen.getByText('auth.nav.signout'));

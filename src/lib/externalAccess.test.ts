@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { ApiError } from './api-client';
 import {
     acceptFailure,
+    isExternalOnly,
     assignmentBody,
     assignmentProblem,
     buildRows,
@@ -109,5 +110,20 @@ describe('token stash', () => {
         resolveExternalToken(`?token=${TOKEN}`, [s], 1000);
         expect(resolveExternalToken('?token=kurz', [s])).toBe(INVALID_EXTERNAL_LINK);
         expect(resolveExternalToken('', [s], 1000 + 25 * 3600 * 1000)).toBeNull();
+    });
+});
+
+describe('isExternalOnly (Wave 17)', () => {
+    it('is true only when every club holds external roles only', () => {
+        expect(isExternalOnly([{ roleTypes: ['sponsor'] }])).toBe(true);
+        expect(isExternalOnly([{ roleTypes: ['sponsor', 'dienstleister'] }, { roleTypes: ['dienstleister'] }])).toBe(true);
+        expect(isExternalOnly([{ roleTypes: ['sponsor'] }, { roleTypes: ['mitglied'] }])).toBe(false);
+        expect(isExternalOnly([{ roleTypes: ['sponsor', 'vorsitz'] }])).toBe(false);
+    });
+    it('never treats missing role types, no clubs or an empty list as external', () => {
+        expect(isExternalOnly([{}])).toBe(false);
+        expect(isExternalOnly([{ roleTypes: [] }])).toBe(false);
+        expect(isExternalOnly([])).toBe(false);
+        expect(isExternalOnly(null)).toBe(false);
     });
 });

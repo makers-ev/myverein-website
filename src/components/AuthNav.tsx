@@ -136,7 +136,7 @@ export function AuthNav({ appLinks = [], layout = 'popover' }: { appLinks?: Auth
                         </Link>
                     );
                 })}
-                {scope?.hasClub && (
+                {scope?.hasClub && !scope.externalOnly && (
                     <Link href="/verein" onClick={() => markJoinIntent()} className={rowClass}>
                         <Building2 size={18} strokeWidth={1.5} className="text-muted-foreground" />
                         {t('auth.nav.moreClubs')}
@@ -193,7 +193,7 @@ export function AuthNav({ appLinks = [], layout = 'popover' }: { appLinks?: Auth
                                 <div className="my-1 border-t border-hairline" />
                             </>
                         )}
-                        {scope?.hasClub && (
+                        {scope?.hasClub && !scope.externalOnly && (
                             <Link
                                 href="/verein"
                                 onClick={() => {

@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation"
 import { HelpCircle, Plus, UserPlus } from "lucide-react"
 
 import { markCreateIntent, markJoinIntent } from "@/lib/joinIntent"
+import { isExternalOnly } from "@/lib/externalAccess"
+import { useActiveClub } from "@/components/shell/ActiveClubProvider"
 
 import { authClient } from "@/lib/auth-client"
 import { useLanguage } from "@/contexts/LanguageContext"
@@ -41,6 +43,9 @@ export default function SettingsPageContent() {
 	const router = useRouter()
 	const { t } = useLanguage()
 	const { data: session, refetch: refetchSession } = authClient.useSession()
+	const { clubs } = useActiveClub()
+	// External logins (sponsor, service provider) neither join nor found clubs.
+	const showClubs = !isExternalOnly(clubs)
 
 	const [name, setName] = useState("")
 	const [email, setEmail] = useState("")
@@ -474,28 +479,30 @@ export default function SettingsPageContent() {
 				</div>
 			</div>
 
-			<div className="bg-card shadow-card rounded-xl p-6 mt-6">
-				<h2 className="text-lg font-semibold">{t('settings.section-clubs')}</h2>
-				<p className="mt-1 text-sm text-muted-foreground">{t('settings.clubs-hint')}</p>
-				<div className="mt-3 flex flex-wrap gap-2">
-					<Link
-						href="/verein"
-						onClick={() => markJoinIntent()}
-						className="inline-flex min-h-11 items-center gap-2 px-3 py-2 rounded-lg bg-muted hover:bg-border transition"
-					>
-						<UserPlus className="h-4 w-4" />
-						{t('settings.clubs-join')}
-					</Link>
-					<Link
-						href="/verein"
-						onClick={() => markCreateIntent()}
-						className="inline-flex min-h-11 items-center gap-2 px-3 py-2 rounded-lg bg-muted hover:bg-border transition"
-					>
-						<Plus className="h-4 w-4" />
-						{t('settings.clubs-create')}
-					</Link>
+			{showClubs && (
+				<div className="bg-card shadow-card rounded-xl p-6 mt-6">
+					<h2 className="text-lg font-semibold">{t('settings.section-clubs')}</h2>
+					<p className="mt-1 text-sm text-muted-foreground">{t('settings.clubs-hint')}</p>
+					<div className="mt-3 flex flex-wrap gap-2">
+						<Link
+							href="/verein"
+							onClick={() => markJoinIntent()}
+							className="inline-flex min-h-11 items-center gap-2 px-3 py-2 rounded-lg bg-muted hover:bg-border transition"
+						>
+							<UserPlus className="h-4 w-4" />
+							{t('settings.clubs-join')}
+						</Link>
+						<Link
+							href="/verein"
+							onClick={() => markCreateIntent()}
+							className="inline-flex min-h-11 items-center gap-2 px-3 py-2 rounded-lg bg-muted hover:bg-border transition"
+						>
+							<Plus className="h-4 w-4" />
+							{t('settings.clubs-create')}
+						</Link>
+					</div>
 				</div>
-			</div>
+			)}
 
 			<div className="bg-card shadow-card rounded-xl p-6 mt-6">
 				<h2 className="text-lg font-semibold">{t('settings.section-help')}</h2>

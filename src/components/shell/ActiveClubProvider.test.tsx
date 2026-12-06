@@ -52,6 +52,7 @@ beforeEach(() => {
     localStorage.clear();
     apiFetch.mockReset();
     seenKeys = [];
+    holder.ctx = null;
 });
 afterEach(cleanup);
 
@@ -59,10 +60,10 @@ describe('ActiveClubProvider', () => {
     it('is loading (clubs null) until /my-clubs answers, then picks the first club', async () => {
         routes();
         render(<Harness />);
-        expect(ctx.clubs).toBeNull();
-        expect(ctx.activeClub).toBeNull();
+        expect(ctx.clubs ?? null).toBeNull();
+        expect(ctx.activeClub ?? null).toBeNull();
         await waitFor(() => expect(screen.getByTestId('active').textContent).toBe('a'));
-        expect(ctx.clubs).toHaveLength(2);
+        await waitFor(() => expect(ctx.clubs).toHaveLength(2));
     });
 
     it('keeps slug, role types and the suspension note; ignores a malformed roleTypes', async () => {

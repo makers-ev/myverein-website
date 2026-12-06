@@ -19,15 +19,22 @@ vi.mock('@/components/verein/ClubRegistrationWizard', () => ({
         </div>
     ),
 }));
+let clubsState: { clubId: string }[] = [{ clubId: 'mine' }];
+const switchClub = vi.fn();
+const reload = vi.fn();
+vi.mock('@/components/shell/ActiveClubProvider', () => ({ useActiveClub: () => ({ clubs: clubsState, switchClub, reload }) }));
 const apiFetch = vi.fn();
 vi.mock('@/lib/api-client', () => ({ apiFetch: (path: string) => apiFetch(path) }));
 
-const reg = (status: string, clubName = 'Neu e. V.') => ({ id: 'r1', status, clubName, submittedAt: null, reviewNote: null });
+const reg = (status: string, clubName = 'Neu e. V.', clubId: string | null = null) => ({ id: 'r1', status, clubName, clubId, submittedAt: null, reviewNote: null });
 
 beforeEach(() => {
     sessionStorage.clear();
     apiFetch.mockReset();
     apiFetch.mockResolvedValue({ data: [] });
+    clubsState = [{ clubId: 'mine' }];
+    switchClub.mockReset();
+    reload.mockReset();
 });
 afterEach(cleanup);
 
@@ -96,5 +103,25 @@ describe('MoreClubsSection', () => {
         render(<MoreClubsSection onRefreshClubs={() => undefined} />);
         expect(await screen.findByRole('alert')).not.toBeNull();
         expect(screen.getByText('verein.more.create.title')).not.toBeNull();
+    });
+
+    it('treats an approved application whose club is already in the account as history (founding card, wizard on request)', async () => {
+        apiFetch.mockResolvedValue({ data: [reg('approved', 'Alt e. V.', 'mine')] });
+        markCreateIntent();
+        render(<MoreClubsSection onRefreshClubs={() => undefined} />);
+        expect(await screen.findByTestId('wizard')).not.toBeNull();
+        expect(screen.getByTestId('wizard').textContent).toContain('new');
+        expect(screen.queryByText('verein.create.status.approved.title')).toBeNull();
+    });
+
+    it('a freshly approved club that is not in the list yet: "open the club" switches to it and reloads the clubs', async () => {
+        apiFetch.mockResolvedValue({ data: [reg('approved', 'Neu e. V.', 'fresh')] });
+        const onRefresh = vi.fn();
+        markJoinIntent();
+        render(<MoreClubsSection onRefreshClubs={onRefresh} />);
+        await userEvent.click(await screen.findByRole('button', { name: 'verein.create.status.open' }));
+        expect(switchClub).toHaveBeenCalledWith('fresh');
+        expect(reload).toHaveBeenCalledTimes(1);
+        expect(onRefresh).toHaveBeenCalledTimes(1);
     });
 });

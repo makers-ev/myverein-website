@@ -95,6 +95,30 @@ describe('ClubSwitcher', () => {
         expect(consumeClubIntent()).toEqual({ join: false, create: true });
     });
 
+    it('hides join and found for an external login (all roles external) but keeps the guide', async () => {
+        const ext = { clubId: 'e', clubName: 'Fremd', roleTypes: ['sponsor'] };
+        state = { clubs: [ext], failed: false, activeClub: ext };
+        render(<ClubSwitcher />);
+        await userEvent.click(trigger());
+        expect(screen.queryByRole('menuitem', { name: 'shell.club.join' })).toBeNull();
+        expect(screen.queryByRole('menuitem', { name: 'shell.club.create' })).toBeNull();
+        expect(screen.getByRole('menuitem', { name: /shell\.club\.help/ })).not.toBeNull();
+    });
+
+    it('keeps join and found when only some clubs are external or the role types are unknown', async () => {
+        const ext = { clubId: 'e', clubName: 'Fremd', roleTypes: ['sponsor'] };
+        state = { clubs: [ext, A], failed: false, activeClub: ext };
+        render(<ClubSwitcher />);
+        await userEvent.click(trigger());
+        expect(screen.getByRole('menuitem', { name: 'shell.club.join' })).not.toBeNull();
+        cleanup();
+        const unknown = { clubId: 'u', clubName: 'Alt' };
+        state = { clubs: [unknown], failed: false, activeClub: unknown };
+        render(<ClubSwitcher />);
+        await userEvent.click(trigger());
+        expect(screen.getByRole('menuitem', { name: 'shell.club.create' })).not.toBeNull();
+    });
+
     it('moves focus into the menu on the active club and walks with the arrow keys, Home and End', async () => {
         render(<ClubSwitcher />);
         trigger().focus();

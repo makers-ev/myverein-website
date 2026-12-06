@@ -5,6 +5,7 @@ import { Building2 } from 'lucide-react';
 
 import { apiFetch } from '@/lib/api-client';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useActiveClub } from '@/components/shell/ActiveClubProvider';
 import ClubRegistrationWizard from '@/components/verein/ClubRegistrationWizard';
 import RegistrationStatusCard from '@/components/verein/RegistrationStatusCard';
 import type { ClubRegistration, RegistrationNotice } from '@/components/verein/clubRegistration';
@@ -18,6 +19,7 @@ import LoadingText from '@/components/LoadingText';
  */
 export default function FoundClubCard({ onRefreshClubs, startSignal = 0 }: { onRefreshClubs: () => void; startSignal?: number }) {
     const { t } = useLanguage();
+    const { clubs, switchClub, reload } = useActiveClub();
     const [registrations, setRegistrations] = useState<ClubRegistration[] | null>(null);
     const [loadError, setLoadError] = useState(false);
     const [refreshing, setRefreshing] = useState(false);
@@ -45,15 +47,19 @@ export default function FoundClubCard({ onRefreshClubs, startSignal = 0 }: { onR
         void loadMine();
     }, [loadMine]);
 
+    // An approved application whose club the account already belongs to is history: the founding card shows again.
+    const newest = registrations?.[0] ?? null;
+    const latestEffective = newest && newest.status === 'approved' && newest.clubId && clubs?.some((c) => c.clubId === newest.clubId) ? null : newest;
+
     // A start request opens the wizard once the registrations are known (not while an application is under review).
     useEffect(() => {
         if (startSignal <= handledSignal.current || registrations === null) return;
         handledSignal.current = startSignal;
-        const latest = registrations[0] ?? null;
+        const latest = latestEffective;
         if (latest?.status === 'pending' || latest?.status === 'needs_info') return;
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setWizard({ initial: latest?.status === 'draft' ? latest : null });
-    }, [startSignal, registrations]);
+    }, [startSignal, registrations, latestEffective]);
 
     async function handleRefresh() {
         setRefreshing(true);
@@ -90,7 +96,7 @@ export default function FoundClubCard({ onRefreshClubs, startSignal = 0 }: { onR
         );
     }
 
-    const latest = registrations[0] ?? null;
+    const latest = latestEffective;
     const draft = latest?.status === 'draft' ? latest : null;
     const statusView = latest && latest.status !== 'draft' ? latest : null;
 
@@ -118,7 +124,10 @@ export default function FoundClubCard({ onRefreshClubs, startSignal = 0 }: { onR
                     onNew={() => openWizard(null)}
                     onRefresh={() => void handleRefresh()}
                     onOpenClub={() => {
+                        // Make the new club the active one; the list is re-read so it is known when the choice is applied.
+                        if (statusView.clubId) switchClub(statusView.clubId);
                         setNotice('recheck');
+                        reload();
                         onRefreshClubs();
                     }}
                 />

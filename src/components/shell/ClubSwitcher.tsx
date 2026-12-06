@@ -7,6 +7,7 @@ import { Building2, Check, ChevronDown, CircleHelp, PauseCircle, Plus, UserPlus 
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useActiveClub, type ShellClub } from '@/components/shell/ActiveClubProvider';
 import { docsTopicUrl } from '@/lib/docs';
+import { isExternalOnly } from '@/lib/externalAccess';
 import { markCreateIntent, markJoinIntent } from '@/lib/joinIntent';
 import { roleLabel } from '@/lib/roleLabel';
 
@@ -115,6 +116,8 @@ export default function ClubSwitcher() {
         router.push('/verein');
     }
 
+    // An external login (sponsor, service provider) is a guest: it neither joins nor founds clubs.
+    const mayJoinOrFound = !isExternalOnly(clubs);
     const activeRoles = roles(activeClub);
     return (
         <div className="relative flex min-w-0 items-center text-sm">
@@ -175,15 +178,19 @@ export default function ClubSwitcher() {
                             );
                         })}
                     </div>
-                    <div role="separator" className="my-1.5 border-t border-hairline" />
-                    <button type="button" role="menuitem" tabIndex={-1} onClick={() => goToClubPage(markJoinIntent)} className={ITEM}>
-                        <UserPlus aria-hidden="true" strokeWidth={1.5} className="h-[18px] w-[18px] shrink-0 text-muted-foreground" />
-                        {t('shell.club.join')}
-                    </button>
-                    <button type="button" role="menuitem" tabIndex={-1} onClick={() => goToClubPage(markCreateIntent)} className={ITEM}>
-                        <Plus aria-hidden="true" strokeWidth={1.5} className="h-[18px] w-[18px] shrink-0 text-muted-foreground" />
-                        {t('shell.club.create')}
-                    </button>
+                    {mayJoinOrFound && (
+                        <>
+                            <div role="separator" className="my-1.5 border-t border-hairline" />
+                            <button type="button" role="menuitem" tabIndex={-1} onClick={() => goToClubPage(markJoinIntent)} className={ITEM}>
+                                <UserPlus aria-hidden="true" strokeWidth={1.5} className="h-[18px] w-[18px] shrink-0 text-muted-foreground" />
+                                {t('shell.club.join')}
+                            </button>
+                            <button type="button" role="menuitem" tabIndex={-1} onClick={() => goToClubPage(markCreateIntent)} className={ITEM}>
+                                <Plus aria-hidden="true" strokeWidth={1.5} className="h-[18px] w-[18px] shrink-0 text-muted-foreground" />
+                                {t('shell.club.create')}
+                            </button>
+                        </>
+                    )}
                     <a role="menuitem" tabIndex={-1} href={docsTopicUrl('switchClub')} target="_blank" rel="noopener noreferrer" onClick={() => close(false)} className={ITEM}>
                         <CircleHelp aria-hidden="true" strokeWidth={1.5} className="h-[18px] w-[18px] shrink-0 text-muted-foreground" />
                         {t('shell.club.help')}

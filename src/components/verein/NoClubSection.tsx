@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Building2 } from 'lucide-react';
 
 import { apiFetch } from '@/lib/api-client';
+import { consumeClubIntent } from '@/lib/joinIntent';
 import { useLanguage } from '@/contexts/LanguageContext';
 import ClubRegistrationWizard from '@/components/verein/ClubRegistrationWizard';
 import ClubFinder from '@/components/publicClub/ClubFinder';
@@ -27,6 +28,9 @@ export default function NoClubSection({ onRefreshClubs }: { onRefreshClubs: () =
     const [notice, setNotice] = useState<RegistrationNotice | null>(null);
     // `null` = overview; otherwise the wizard is open, with the registration to continue (or none).
     const [wizard, setWizard] = useState<{ initial: ClubRegistration | null } | null>(null);
+    // A join/create signal from the switcher, account menu or settings is read here so none stays behind; "create" opens the wizard.
+    const [intent] = useState(() => consumeClubIntent());
+    const intentHandled = useRef(false);
     // Club code picked in "Verein finden"; handed to the join card.
     const [picked, setPicked] = useState<string | undefined>(undefined);
 
@@ -50,6 +54,15 @@ export default function NoClubSection({ onRefreshClubs }: { onRefreshClubs: () =
         // eslint-disable-next-line react-hooks/set-state-in-effect
         void loadMine();
     }, []);
+
+    useEffect(() => {
+        if (!intent.create || intentHandled.current || registrations === null) return;
+        intentHandled.current = true;
+        const latest = registrations[0] ?? null;
+        if (latest?.status === 'pending' || latest?.status === 'needs_info') return;
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setWizard({ initial: latest?.status === 'draft' ? latest : null });
+    }, [intent, registrations]);
 
     async function handleRefresh() {
         setRefreshing(true);
