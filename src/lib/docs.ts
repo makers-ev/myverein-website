@@ -16,6 +16,7 @@ export const DOCS_TOPICS = {
     privacy: 'handbuch/datenschutz-und-recht',
     family: 'handbuch/familie-und-eltern',
     setup: 'verein-aufsetzen',
+    switchClub: 'anleitungen/mitglieder-und-verein/verein-wechseln',
 } as const;
 
 export type DocsTopic = keyof typeof DOCS_TOPICS;
