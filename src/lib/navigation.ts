@@ -5,7 +5,7 @@ import { can, isGuardianOnly, visibleTabs, type ClubTab } from '@/lib/clubPermis
  * permissions (deny-by-default). Pure so the gating is unit-tested; the sidebar only renders it.
  */
 
-export type NavIcon = 'today' | 'club' | 'members' | 'departments' | 'profile' | 'announcements' | 'votes' | 'family' | 'calendar' | 'availability' | 'locations' | 'documents' | 'applications' | 'exits' | 'stats' | 'forms' | 'customFields' | 'absences' | 'privacy' | 'settings' | 'sponsors' | 'leads' | 'external';
+export type NavIcon = 'today' | 'club' | 'members' | 'departments' | 'profile' | 'announcements' | 'votes' | 'family' | 'calendar' | 'availability' | 'locations' | 'documents' | 'applications' | 'exits' | 'stats' | 'forms' | 'customFields' | 'absences' | 'privacy' | 'settings' | 'sponsors' | 'leads' | 'external' | 'setup';
 
 export interface NavEntry {
     id: string;
@@ -67,6 +67,7 @@ export function buildNavGroups({ hasClub, hasWards, permissions, roles }: NavInp
     if (isGuardianOnly(perms, roles)) return groups.filter((g) => g.id === 'today' || g.id === 'club');
 
     const admin: NavEntry[] = [];
+    if (tabs.includes('einrichtung')) admin.push(verein('setup', 'nav.admin.setup', 'setup', 'einrichtung'));
     if (can(perms, 'members:write')) admin.push({ ...verein('applications', 'nav.admin.applications', 'applications', 'mitglieder'), secondary: true });
     if (tabs.includes('austritte')) admin.push(verein('exits', 'nav.admin.exits', 'exits', 'austritte'));
     if (tabs.includes('kennzahlen')) admin.push(verein('stats', 'nav.admin.stats', 'stats', 'kennzahlen'));
@@ -101,7 +102,7 @@ const PAGE_LABELS: Record<string, string> = {
     '/notifications': 'nav.notifications',
 };
 
-const CLUB_TABS: readonly ClubTab[] = ['info', 'profil', 'mitglieder', 'abteilungen', 'austritte', 'kennzahlen', 'formulare', 'zusatzfelder', 'einstellungen', 'fehlt', 'datenschutz', 'sponsoren', 'interessenten', 'extern'];
+const CLUB_TABS: readonly ClubTab[] = ['info', 'profil', 'mitglieder', 'abteilungen', 'austritte', 'kennzahlen', 'formulare', 'zusatzfelder', 'einstellungen', 'fehlt', 'datenschutz', 'sponsoren', 'interessenten', 'extern', 'einrichtung'];
 
 /** `?tab=` as the club page reads it: an unknown value falls back to the default tab. */
 export function normalizeTab(tab: string | null): ClubTab {

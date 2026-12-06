@@ -27,6 +27,7 @@ import ClubRemindersPanel from '@/components/verein/ClubRemindersPanel';
 import ClubMailTemplatePanel from '@/components/verein/ClubMailTemplatePanel';
 import CredentialsPanel from '@/components/verein/CredentialsPanel';
 import ClubStatsPanel from '@/components/verein/ClubStatsPanel';
+import ClubSetupTab from '@/components/verein/ClubSetupTab';
 import CustomFieldsPanel from '@/components/verein/CustomFieldsPanel';
 import FormsPanel from '@/components/verein/FormsPanel';
 import ExitQueuePanel from '@/components/verein/ExitQueuePanel';
@@ -420,6 +421,7 @@ export default function VereinPageContent() {
                             ) : (
                                 <LoadingText />
                             ))}
+                        {currentTab === 'einrichtung' && permissions.includes('club_info:write') && <ClubSetupTab />}
                         {currentTab === 'kennzahlen' && <ClubStatsPanel clubId={activeClub.clubId} canSensitive={permissions.includes('members:read_sensitive')} />}
                         {currentTab === 'formulare' && gate.manage && <FormsPanel clubId={activeClub.clubId} permissions={permissions} onDirtyChange={onFormsDirty} onOpenCategorySettings={tabs.includes('einstellungen') ? () => void selectTab('einstellungen') : undefined} />}
                         {currentTab === 'zusatzfelder' && gate.manage && <CustomFieldsPanel clubId={activeClub.clubId} permissions={permissions} />}

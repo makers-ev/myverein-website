@@ -25,6 +25,7 @@ const UxTranslation: Translation = {
         'nav.admin.absences': 'Wer fehlt',
         'nav.admin.privacy': 'Datenschutz',
         'nav.admin.settings': 'Vereinseinstellungen',
+        'nav.admin.setup': 'Einrichtung',
 
         // Help / docs portal
         'help.nav': 'Hilfe',
@@ -147,6 +148,7 @@ const UxTranslation: Translation = {
         'nav.admin.absences': 'Who is missing',
         'nav.admin.privacy': 'Privacy',
         'nav.admin.settings': 'Club settings',
+        'nav.admin.setup': 'Setup',
 
         'shell.skip': 'Skip to content',
         'shell.sidebar.label': 'Main navigation',
