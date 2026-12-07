@@ -56,8 +56,9 @@ const PublicClubTranslation: Translation = {
         // unavailable page (5xx)
         'pc.unavailable.title': 'Die Seite ist gerade nicht erreichbar',
         'pc.unavailable.body': 'Bitte versuche es in ein paar Minuten noch einmal.',
-        'verein.more.title': 'Einem weiteren Verein beitreten',
-        'verein.more.body': 'Du bist schon in einem Verein. Hier kannst du dich bei einem weiteren Verein bewerben. Dein bisheriger Verein bleibt unverändert; über den Vereinswechsler wechselst du zwischen den Vereinen.',
+        'verein.more.title': 'Weiteren Verein beitreten oder neuen gründen',
+        'verein.more.create.title': 'Neuen Verein gründen',
+        'verein.more.body': 'Du bist schon in einem Verein. Hier kannst du dich bei einem weiteren Verein bewerben oder einen neuen Verein gründen. Dein bisheriger Verein bleibt unverändert; über den Vereinswechsler wechselst du zwischen den Vereinen.',
         // finder
         'finder.title': 'Verein finden',
         'finder.intro': 'Suche nach dem Namen oder Ort deines Vereins. Hier erscheinen nur Vereine, die gefunden werden möchten.',
@@ -252,8 +253,9 @@ const PublicClubTranslation: Translation = {
         'pc.form.err.unavailable': 'This club is not accepting requests right now.',
         'pc.unavailable.title': 'This page is currently unavailable',
         'pc.unavailable.body': 'Please try again in a few minutes.',
-        'verein.more.title': 'Join another club',
-        'verein.more.body': 'You are already in a club. Here you can apply to another club. Your current club stays as it is; use the club switcher to move between clubs.',
+        'verein.more.title': 'Join another club or found a new one',
+        'verein.more.create.title': 'Found a new club',
+        'verein.more.body': 'You are already in a club. Here you can apply to another club or found a new one. Your current club stays as it is; use the club switcher to move between clubs.',
         'finder.title': 'Find a club',
         'finder.intro': 'Search by the name or place of your club. Only clubs that want to be found appear here.',
         'finder.q': 'Club name',

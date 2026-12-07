@@ -1,4 +1,5 @@
 import { ApiError, apiFetch } from './api-client';
+import { isExternalOnly } from './externalAccess';
 import { addDaysIso, memberErrorKey, todayIso } from './clubMembers';
 
 /**
@@ -130,14 +131,16 @@ export async function postLoginTarget(fallback: string): Promise<string> {
 export interface AccountScope {
     hasClub: boolean;
     hasWards: boolean;
+    /** Every club of the account is an external login (sponsor, service provider): no joining or founding clubs. */
+    externalOnly?: boolean;
 }
 
 export async function loadAccountScope(): Promise<AccountScope> {
-    const [club, wards] = await Promise.all([
-        apiFetch<{ data: { clubId: string }[] }>('/my-clubs').then((r) => r.data[0] ?? null),
+    const [clubs, wards] = await Promise.all([
+        apiFetch<{ data: { clubId: string; roleTypes?: string[] }[] }>('/my-clubs').then((r) => r.data),
         apiFetch<{ data: WardClub[] }>('/my-wards').then((r) => r.data.some((c) => c.wards.length > 0)),
     ]);
-    return { hasClub: !!club, hasWards: wards };
+    return { hasClub: clubs.length > 0, hasWards: wards, externalOnly: isExternalOnly(clubs) };
 }
 
 /**

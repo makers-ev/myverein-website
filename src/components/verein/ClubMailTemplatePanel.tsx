@@ -118,7 +118,7 @@ export default function ClubMailTemplatePanel({ clubId }: { clubId: string }) {
     const has = (p: 'senderName' | 'signature' | 'replyTo') => problems.includes(p);
 
     return (
-        <SectionCard title={t('verein.mail.title')}>
+        <SectionCard title={t('verein.mail.title')} helpTopic="mailTemplate">
             <form onSubmit={(e) => void save(e)} className="space-y-4">
                 <p className="text-xs text-muted-foreground">{t('verein.mail.hint')}</p>
                 <Field label={t('verein.mail.senderName')}>

@@ -1,6 +1,7 @@
 'use client';
 
 import HelpLink from '@/components/HelpLink';
+import type { DocsTopic } from '@/lib/docs';
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 
@@ -27,6 +28,7 @@ import ClubRemindersPanel from '@/components/verein/ClubRemindersPanel';
 import ClubMailTemplatePanel from '@/components/verein/ClubMailTemplatePanel';
 import CredentialsPanel from '@/components/verein/CredentialsPanel';
 import ClubStatsPanel from '@/components/verein/ClubStatsPanel';
+import ClubSetupTab from '@/components/verein/ClubSetupTab';
 import CustomFieldsPanel from '@/components/verein/CustomFieldsPanel';
 import FormsPanel from '@/components/verein/FormsPanel';
 import ExitQueuePanel from '@/components/verein/ExitQueuePanel';
@@ -93,6 +95,9 @@ interface ClubInfo {
 }
 
 type Tab = ClubTab;
+
+/** Guide of the page header per tab (panels with several parts carry their own links); everything else is the member chapter. */
+const TAB_HELP: Partial<Record<Tab, DocsTopic>> = { abteilungen: 'departments', austritte: 'exit', einrichtung: 'setup', datenschutz: 'privacy', formulare: 'forms', zusatzfelder: 'customFields' };
 
 function SectionCard({ title, children }: { title: string; children: React.ReactNode }) {
     return (
@@ -331,7 +336,7 @@ export default function VereinPageContent() {
                 <h1 className="text-[1.75rem] font-bold leading-9 text-foreground">
                     {activeClub?.clubName ?? t('verein.page.title')}
                 </h1>
-                <HelpLink topic={currentTab === 'datenschutz' ? 'privacy' : 'members'} />
+                <HelpLink topic={TAB_HELP[currentTab] ?? 'members'} />
             </div>
 
             {clubsError ? (
@@ -420,6 +425,7 @@ export default function VereinPageContent() {
                             ) : (
                                 <LoadingText />
                             ))}
+                        {currentTab === 'einrichtung' && permissions.includes('club_info:write') && <ClubSetupTab />}
                         {currentTab === 'kennzahlen' && <ClubStatsPanel clubId={activeClub.clubId} canSensitive={permissions.includes('members:read_sensitive')} />}
                         {currentTab === 'formulare' && gate.manage && <FormsPanel clubId={activeClub.clubId} permissions={permissions} onDirtyChange={onFormsDirty} onOpenCategorySettings={tabs.includes('einstellungen') ? () => void selectTab('einstellungen') : undefined} />}
                         {currentTab === 'zusatzfelder' && gate.manage && <CustomFieldsPanel clubId={activeClub.clubId} permissions={permissions} />}

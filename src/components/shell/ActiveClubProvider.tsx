@@ -9,6 +9,10 @@ import { chooseClub, storeClubId, useStoredClubId } from '@/lib/activeClub';
 export interface ShellClub {
     clubId: string;
     clubName: string | null;
+    /** Public club code (Wave 17); `null`/absent for older backends. */
+    slug?: string | null;
+    /** The person's role types in this club (Wave 17), shown in the club switcher; absent for older backends. */
+    roleTypes?: string[];
     /** Set while the platform has suspended the club (known before any club route answers 403). */
     suspension?: ClubSuspension | null;
 }
@@ -24,6 +28,10 @@ interface ActiveClubValue {
     roles: { roleType: string }[];
     switchClub: (clubId: string) => void;
     reload: () => void;
+}
+
+function normalizeRoleTypes(value: unknown): string[] | undefined {
+    return Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : undefined;
 }
 
 const Ctx = createContext<ActiveClubValue | null>(null);
@@ -53,7 +61,7 @@ export function ActiveClubProvider({ children }: { children: (key: number) => Re
         Promise.all([apiFetch<{ data: ShellClub[] }>('/my-clubs'), apiFetch<{ data: { wards: unknown[] }[] }>('/my-wards').catch(() => ({ data: [] as { wards: unknown[] }[] }))])
             .then(([c, w]) => {
                 if (cancelled) return;
-                setClubs(c.data.map((club) => ({ ...club, suspension: normalizeSuspension((club as { suspension?: unknown }).suspension) })));
+                setClubs(c.data.map((club) => ({ ...club, roleTypes: normalizeRoleTypes((club as { roleTypes?: unknown }).roleTypes), suspension: normalizeSuspension((club as { suspension?: unknown }).suspension) })));
                 setHasWards(w.data.some((x) => x.wards.length > 0));
                 setFailed(false);
             })

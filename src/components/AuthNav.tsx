@@ -3,11 +3,12 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { CalendarDays, FileText, Vote, ChevronDown, Clock, HeartHandshake, LogOut, MapPin, Megaphone, Settings as SettingsIcon, Users } from 'lucide-react';
+import { Building2, CalendarDays, FileText, Vote, ChevronDown, Clock, HeartHandshake, LogOut, MapPin, Megaphone, Settings as SettingsIcon, Users } from 'lucide-react';
 
 import { authClient } from '@/lib/auth-client';
 import { clearReminder } from '@/lib/consents';
 import { clearAllStoredInviteTokens } from '@/lib/memberLifecycle';
+import { markJoinIntent } from '@/lib/joinIntent';
 import { type AccountScope, loadAccountScope, visibleAppLinks } from '@/lib/familie';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { NotificationBell } from '@/components/NotificationBell';
@@ -135,6 +136,12 @@ export function AuthNav({ appLinks = [], layout = 'popover' }: { appLinks?: Auth
                         </Link>
                     );
                 })}
+                {scope?.hasClub && !scope.externalOnly && (
+                    <Link href="/verein" onClick={() => markJoinIntent()} className={rowClass}>
+                        <Building2 size={18} strokeWidth={1.5} className="text-muted-foreground" />
+                        {t('auth.nav.moreClubs')}
+                    </Link>
+                )}
                 <Link href="/settings" className={rowClass}>
                     <SettingsIcon size={18} strokeWidth={1.5} className="text-muted-foreground" />
                     {t('auth.nav.settings')}
@@ -161,12 +168,12 @@ export function AuthNav({ appLinks = [], layout = 'popover' }: { appLinks?: Auth
                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-sm font-medium text-foreground">
                         {displayName.slice(0, 1).toUpperCase()}
                     </span>
-                    <span className="hidden sm:inline">{displayName}</span>
+                    <span className="hidden max-w-[10rem] truncate whitespace-nowrap min-[1180px]:inline">{displayName}</span>
                     <ChevronDown size={14} className={`transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                 </button>
 
                 {isOpen && (
-                    <div className="animate-menu absolute right-0 mt-2 w-52 max-w-[calc(100vw-2rem)] origin-top-right rounded-xl bg-card p-1.5 shadow-lg">
+                    <div className="animate-menu absolute right-0 mt-2 w-60 max-w-[calc(100vw-2rem)] origin-top-right rounded-xl bg-card p-1.5 shadow-lg">
                         {links.length > 0 && (
                             <>
                                 {links.map((link) => {
@@ -185,6 +192,19 @@ export function AuthNav({ appLinks = [], layout = 'popover' }: { appLinks?: Auth
                                 })}
                                 <div className="my-1 border-t border-hairline" />
                             </>
+                        )}
+                        {scope?.hasClub && !scope.externalOnly && (
+                            <Link
+                                href="/verein"
+                                onClick={() => {
+                                    markJoinIntent();
+                                    setIsOpen(false);
+                                }}
+                                className="flex min-h-9 items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-muted"
+                            >
+                                <Building2 size={16} strokeWidth={1.5} className="text-muted-foreground" />
+                                {t('auth.nav.moreClubs')}
+                            </Link>
                         )}
                         <Link
                             href="/settings"

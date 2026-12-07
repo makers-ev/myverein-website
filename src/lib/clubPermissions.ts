@@ -6,7 +6,7 @@ import { PUBLIC_PROFILE_PERMISSION } from './publicClub';
  * a missing or unknown permission grants nothing. Pure, so the gating rules are unit-tested.
  */
 
-export type ClubTab = 'info' | 'profil' | 'mitglieder' | 'abteilungen' | 'austritte' | 'kennzahlen' | 'formulare' | 'zusatzfelder' | 'einstellungen' | 'fehlt' | 'datenschutz' | 'sponsoren' | 'interessenten' | 'extern';
+export type ClubTab = 'info' | 'profil' | 'mitglieder' | 'abteilungen' | 'austritte' | 'kennzahlen' | 'formulare' | 'zusatzfelder' | 'einstellungen' | 'fehlt' | 'datenschutz' | 'sponsoren' | 'interessenten' | 'extern' | 'einrichtung';
 
 export const can = (permissions: readonly string[] | null | undefined, permission: string): boolean => !!permissions && permissions.includes(permission);
 
@@ -18,6 +18,8 @@ export function isGuardianOnly(permissions: readonly string[], roles: ReadonlyAr
 /** Tabs of the club page for a caller, in display order. */
 export function visibleTabs(permissions: readonly string[], roles: ReadonlyArray<{ roleType: string }>): ClubTab[] {
     const tabs: ClubTab[] = isGuardianOnly(permissions, roles) ? ['info', 'profil', 'abteilungen'] : ['info', 'profil', 'mitglieder', 'abteilungen'];
+    // Wave 17: the setup progress of the club (`club_info:write`: board, secretary); each step shows by itself what the caller may edit.
+    if (can(permissions, 'club_info:write')) tabs.push('einrichtung');
     if (can(permissions, 'members:write')) tabs.push('austritte');
     if (can(permissions, 'club_stats:read')) tabs.push('kennzahlen');
     if (can(permissions, 'forms:write')) tabs.push('formulare', 'zusatzfelder');

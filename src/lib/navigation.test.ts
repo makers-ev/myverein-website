@@ -39,6 +39,13 @@ describe('buildNavGroups', () => {
         expect(entries(['sponsors:write']).some((e) => e.id === 'leads')).toBe(false);
         expect(entries(['leads:write']).find((e) => e.id === 'leads')?.href).toBe('/verein?tab=interessenten');
     });
+    it('puts "Einrichtung" first in the Verwaltung group, only with club_info:write', () => {
+        const admin = (perms: string[]) => buildNavGroups({ ...base, permissions: perms }).find((x) => x.id === 'admin');
+        expect(admin(['members:write'])!.entries.map((e) => e.id)).not.toContain('setup');
+        const g = admin(['club_info:write', 'members:write'])!;
+        expect(g.entries[0]).toMatchObject({ id: 'setup', href: '/verein?tab=einrichtung', labelKey: 'nav.admin.setup' });
+        expect(breadcrumbsFor('/verein', 'einrichtung').map((c) => c.labelKey)).toEqual(['nav.heute', 'nav.verein', 'verein.tab.einrichtung']);
+    });
     it('reduces a guardian-only account to the family area', () => {
         const g = buildNavGroups({ hasClub: false, hasWards: true, permissions: null, roles: [] });
         expect(g).toHaveLength(1);
