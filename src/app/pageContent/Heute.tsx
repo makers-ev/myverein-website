@@ -11,6 +11,9 @@ import { boardTodos, hasOpenItems, isOverdue, SETUP_STEPS, todayPath, type Today
 import { useLanguage } from '@/contexts/LanguageContext';
 import { docsTopicUrl } from '@/lib/docs';
 import HelpLink from '@/components/HelpLink';
+import SetupChecklistCard from '@/components/verein/SetupChecklistCard';
+import { isSetupComplete } from '@/lib/clubSetup';
+import { useClubSetup } from '@/lib/useClubSetup';
 import { useActiveClub } from '@/components/shell/ActiveClubProvider';
 import { EmptyState, ErrorState, Skeleton } from '@/components/ui';
 
@@ -40,10 +43,12 @@ function Card({ title, badge, href, linkLabel, children }: { title: string; badg
 export default function HeutePageContent() {
     const { t, language } = useLanguage();
     const router = useRouter();
-    const { clubs, failed, hasWards, activeClub, reload } = useActiveClub();
+    const { clubs, failed, hasWards, activeClub, permissions, reload } = useActiveClub();
     const [data, setData] = useState<TodayData | null>(null);
     const [error, setError] = useState<unknown>(null);
     const clubId = activeClub?.clubId ?? null;
+    // Wave 17: the checklist reads the full setup progress; without it (older backend: 404, or a failure) the five steps of `today.setup` stay.
+    const setupProgress = useClubSetup();
 
     const [attempt, setAttempt] = useState(0);
 
@@ -90,39 +95,45 @@ export default function HeutePageContent() {
         const todos = boardTodos(data);
         const setup = data.setup;
         const setupTotal = setup ? setup.done.length + setup.open.length : 0;
+        // The old five steps only when the new endpoint is missing or failed (or the rights are known and it was not asked); never while loading.
+        const legacyAllowed = setupProgress.status === 'unavailable' || setupProgress.status === 'error' || (setupProgress.status === 'idle' && permissions !== null);
+        const legacyChecklist =
+            legacyAllowed && setup && setup.open.length > 0 ? (
+                <section className="rounded-xl shadow-card bg-card p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h2 className="text-base font-medium text-foreground">{t('today.setup.title')}</h2>
+                        <a href={docsTopicUrl('setup')} target="_blank" rel="noopener noreferrer" className={linkCls}>
+                            {t('help.setup.link')}
+                            <span className="sr-only"> {t('help.nav.label')}</span>
+                        </a>
+                    </div>
+                    <p className="mt-1 text-sm text-muted-foreground">{t('today.setup.progress', { done: setup.done.length, total: setupTotal })}</p>
+                    <ul className="mt-3">
+                        {SETUP_STEPS.filter((s) => setup.open.includes(s.key) || setup.done.includes(s.key)).map((s) => {
+                            const done = setup.done.includes(s.key);
+                            return (
+                                <li key={s.key} className="flex min-h-11 items-center justify-between gap-3 border-t border-hairline py-1 text-sm first:border-t-0">
+                                    <span className={`flex items-center gap-2.5 ${done ? 'text-muted-foreground' : 'text-foreground'}`}>
+                                        {done ? <CircleCheck aria-hidden="true" strokeWidth={1.5} className="h-[18px] w-[18px] shrink-0 text-success" /> : <Circle aria-hidden="true" strokeWidth={1.5} className="h-[18px] w-[18px] shrink-0 text-muted-foreground" />}
+                                        {t(`today.setup.${s.key}`)}
+                                        <span className="sr-only">{t(done ? 'today.setup.doneSr' : 'today.setup.openSr')}</span>
+                                    </span>
+                                    {!done && (
+                                        <Link href={s.href} className={linkCls}>
+                                            {t('today.setup.go')}
+                                        </Link>
+                                    )}
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </section>
+            ) : null;
         body = (
             <div className="space-y-4">
-                {setup && setup.open.length > 0 && (
-                    <section className="rounded-xl shadow-card bg-card p-5">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                            <h2 className="text-base font-medium text-foreground">{t('today.setup.title')}</h2>
-                            <a href={docsTopicUrl('setup')} target="_blank" rel="noopener noreferrer" className={linkCls}>
-                                {t('help.setup.link')}
-                                <span className="sr-only"> {t('help.nav.label')}</span>
-                            </a>
-                        </div>
-                        <p className="mt-1 text-sm text-muted-foreground">{t('today.setup.progress', { done: setup.done.length, total: setupTotal })}</p>
-                        <ul className="mt-3">
-                            {SETUP_STEPS.filter((s) => setup.open.includes(s.key) || setup.done.includes(s.key)).map((s) => {
-                                const done = setup.done.includes(s.key);
-                                return (
-                                    <li key={s.key} className="flex min-h-11 items-center justify-between gap-3 border-t border-hairline py-1 text-sm first:border-t-0">
-                                        <span className={`flex items-center gap-2.5 ${done ? 'text-muted-foreground' : 'text-foreground'}`}>
-                                            {done ? <CircleCheck aria-hidden="true" strokeWidth={1.5} className="h-[18px] w-[18px] shrink-0 text-success" /> : <Circle aria-hidden="true" strokeWidth={1.5} className="h-[18px] w-[18px] shrink-0 text-muted-foreground" />}
-                                            {t(`today.setup.${s.key}`)}
-                                            <span className="sr-only">{t(done ? 'today.setup.doneSr' : 'today.setup.openSr')}</span>
-                                        </span>
-                                        {!done && (
-                                            <Link href={s.href} className={linkCls}>
-                                                {t('today.setup.go')}
-                                            </Link>
-                                        )}
-                                    </li>
-                                );
-                            })}
-                        </ul>
-                    </section>
-                )}
+                {setupProgress.status === 'ready' && setupProgress.setup
+                    ? !setupProgress.setup.dismissed && !isSetupComplete(setupProgress.setup) && <SetupChecklistCard setup={setupProgress.setup} busy={setupProgress.busy} error={setupProgress.actionError} onUpdate={setupProgress.update} />
+                    : legacyChecklist}
 
                 {!hasOpenItems(data) && <EmptyState title={t('today.empty.title')} hint={t('today.empty.hint')} action={<Link href="/kalender" className={linkCls}>{t('today.empty.action')}</Link>} />}
 

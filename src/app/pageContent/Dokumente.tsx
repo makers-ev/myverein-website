@@ -75,7 +75,7 @@ export default function DokumentePageContent() {
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
             <div className="flex items-center gap-1">
                 <h1 className="text-[1.75rem] font-bold leading-9 text-foreground">{t('docs.archive.title')}</h1>
-                <HelpLink topic="documents" />
+                <HelpLink topic="archive" />
             </div>
             <p className="mt-1 text-sm text-muted-foreground">{t('docs.archive.intro')}</p>
             <div className="mt-6">

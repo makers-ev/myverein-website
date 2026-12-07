@@ -320,6 +320,7 @@ export default function PublicProfilePanel({ clubId, clubName, departments, onDi
     return (
         <SectionCard
             title={t('pcEditor.title')}
+            helpTopic="publicPage"
             action={
                 <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${live ? 'bg-success-soft text-success' : 'bg-muted text-muted-foreground'}`}>
                     {t(live ? 'pcEditor.status.published' : 'pcEditor.status.draft')}

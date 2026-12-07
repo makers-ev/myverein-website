@@ -94,7 +94,7 @@ export default function BrandingPanel({ clubId }: { clubId: string }) {
     }
 
     return (
-        <SectionCard title={t('docs.branding.title')}>
+        <SectionCard title={t('docs.branding.title')} helpTopic="letterhead">
             <p className="mb-4 text-sm text-muted-foreground">{t('docs.branding.intro')}</p>
 
             <div className="space-y-4">

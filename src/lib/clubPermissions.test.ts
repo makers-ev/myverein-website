@@ -18,6 +18,14 @@ describe('can', () => {
 });
 
 describe('visible tabs', () => {
+    it('shows the setup tab only with club_info:write (Wave 17)', () => {
+        expect(visibleTabs([], mitglied.roles)).not.toContain('einrichtung');
+        expect(visibleTabs(['members:write'], mitglied.roles)).not.toContain('einrichtung');
+        expect(visibleTabs(['club_info:write'], mitglied.roles)).toEqual(['info', 'profil', 'mitglieder', 'abteilungen', 'einrichtung']);
+        expect(visibleTabs(['club_info:write'], guardian.roles)).toContain('einrichtung');
+        expect(visibleTabs(['club_info:read'], mitglied.roles)).not.toContain('einrichtung');
+    });
+
     it('gives a plain member no board tab and no editor', () => {
         expect(visibleTabs(mitglied.permissions, mitglied.roles)).toEqual(['info', 'profil', 'mitglieder', 'abteilungen']);
     });

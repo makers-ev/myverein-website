@@ -3,9 +3,11 @@
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 
+import HelpLink from '@/components/HelpLink';
 import { Modal } from '@/components/Modal';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { formatDate as formatClubDate, memberErrorKey } from '@/lib/clubMembers';
+import type { DocsTopic } from '@/lib/docs';
 import { UI_BTN_ICON, UI_BTN_PRIMARY, UI_BTN_SECONDARY, UI_INPUT } from '@/lib/uiClasses';
 
 export type T = (key: string, params?: Record<string, string | number>) => string;
@@ -25,11 +27,14 @@ export function formatDate(value: string | Date | null | undefined, language = '
     return formatClubDate(value, language);
 }
 
-export function SectionCard({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
+export function SectionCard({ title, action, helpTopic, children }: { title: string; action?: ReactNode; /** Guide for this panel (docs portal); shown as a "?" next to the title. */ helpTopic?: DocsTopic; children: ReactNode }) {
     return (
         <section className="rounded-xl shadow-card bg-card p-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-base font-medium text-foreground">{title}</h2>
+                <div className="flex min-w-0 items-center gap-1">
+                    <h2 className="text-base font-medium text-foreground">{title}</h2>
+                    {helpTopic && <HelpLink topic={helpTopic} scope="panel" />}
+                </div>
                 {action}
             </div>
             {children}

@@ -10,6 +10,14 @@ export const EXTERNAL_ROLES = ['sponsor', 'dienstleister'] as const;
 export type ExternalRole = (typeof EXTERNAL_ROLES)[number];
 export const isExternalRole = (v: unknown): v is ExternalRole => (EXTERNAL_ROLES as readonly unknown[]).includes(v);
 
+/**
+ * An account that only holds external roles (sponsor, service provider) in every club it belongs to. Such a login is a guest of the
+ * club and may neither join nor found clubs (Wave 17). Missing `roleTypes` (older backend) never counts as external.
+ */
+export function isExternalOnly(clubs: ReadonlyArray<{ roleTypes?: readonly string[] | null }> | null | undefined): boolean {
+    return !!clubs && clubs.length > 0 && clubs.every((c) => Array.isArray(c.roleTypes) && c.roleTypes.length > 0 && c.roleTypes.every(isExternalRole));
+}
+
 export interface Assignment {
     id: string;
     title: string;

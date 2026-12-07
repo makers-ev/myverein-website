@@ -1,5 +1,6 @@
 'use client';
 
+import HelpLink from '@/components/HelpLink';
 import { useCallback, useEffect, useState } from 'react';
 import { CalendarCheck, ClipboardList, DoorOpen, Lock, Plus } from 'lucide-react';
 
@@ -131,7 +132,10 @@ export default function FormsPanel({
     return (
         <div>
             <div className="mb-3">
-                <h2 className="text-base font-medium text-foreground">{t('forms.editor.title')}</h2>
+                <div className="flex items-center gap-1">
+                    <h2 className="text-base font-medium text-foreground">{t('forms.editor.title')}</h2>
+                    <HelpLink topic="forms" scope="panel" />
+                </div>
                 <p className="mt-1 max-w-2xl text-xs text-muted-foreground">{t('forms.editor.hint')}</p>
             </div>
             <div className="mb-3">

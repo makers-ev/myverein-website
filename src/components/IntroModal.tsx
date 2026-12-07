@@ -1,18 +1,24 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
-import { Bell, CalendarDays, CircleHelp, FileText, Home, Megaphone, MapPin, Settings as SettingsIcon, Timer, UserCircle, type LucideIcon } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Bell, CalendarDays, CircleHelp, ClipboardCheck, FileText, Home, Megaphone, MapPin, Settings as SettingsIcon, Timer, UserCircle, type LucideIcon } from 'lucide-react';
 
 import { useLanguage } from '@/contexts/LanguageContext';
 import { docsUrl } from '@/lib/docs';
 import { buildNavGroups, type NavGroup } from '@/lib/navigation';
 import { UI_BTN_PRIMARY, UI_BTN_SECONDARY } from '@/lib/uiClasses';
 import { useActiveClub } from '@/components/shell/ActiveClubProvider';
+import ClubSetupList from '@/components/verein/ClubSetupList';
+import { useClubSetup } from '@/lib/useClubSetup';
 import { Modal } from './Modal';
 
 export const INTRO_SEEN_KEY = 'intro-seen';
-const STEP_COUNT = 3;
+/** Per club: the intro already opened on the setup step on this device (`intro-seen` stays global and is not touched). */
+export const SETUP_INTRO_SEEN_PREFIX = 'setup-intro-seen:';
+/** Steps every member sees; the administrators get a fourth one, "Einrichtung" (club setup progress, Wave 17). */
+const BASE_STEPS = 3;
+const SETUP_STEP = 3;
 
 const LINK_CLASS = 'rounded-lg border border-hairline px-3 text-sm text-foreground transition-colors hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-text';
 
@@ -106,6 +112,32 @@ function AreaStep({ hasProfile, onNavigate }: { hasProfile: boolean; onNavigate:
   );
 }
 
+function SetupStep({ fresh, onNavigate }: { fresh: boolean; onNavigate: () => void }) {
+  const { t } = useLanguage();
+  const { status, setup, busy, actionError, update, retry } = useClubSetup();
+  if (status === 'error') {
+    return (
+      <div role="alert" className="text-sm">
+        <p className="text-destructive">{t('setup.error')}</p>
+        <button type="button" onClick={retry} className={`${UI_BTN_SECONDARY} mt-3`}>{t('setup.retry')}</button>
+      </div>
+    );
+  }
+  if (!setup) return <p role="status" className="text-muted-foreground">{t('setup.loading')}</p>;
+  return (
+    <>
+      <p className="mb-4 text-muted-foreground">{t(fresh ? 'intro-modal.step4.new' : 'intro-modal.step4.lead')}</p>
+      <ClubSetupList setup={setup} busy={busy} error={actionError} onUpdate={update} onNavigate={onNavigate} />
+      <p className="mt-4 border-t border-hairline pt-3 text-sm">
+        <Link href="/verein?tab=einrichtung" onClick={onNavigate} className="inline-flex min-h-11 items-center rounded-lg font-medium text-primary-text underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-text">
+          <ClipboardCheck aria-hidden="true" className="mr-2 h-[18px] w-[18px]" strokeWidth={1.5} />
+          {t('intro-modal.step4.all')}
+        </Link>
+      </p>
+    </>
+  );
+}
+
 /**
  * First-visit walkthrough "what is MyVerein and where do I find what", mounted once via `AppShell`'s `overlay` slot in
  * `(protected)/layout.tsx` (it needs the active club's rights). Same `localStorage` + custom-event-to-reopen pattern as
@@ -114,9 +146,15 @@ function AreaStep({ hasProfile, onNavigate }: { hasProfile: boolean; onNavigate:
  */
 export default function IntroModal() {
   const { t } = useLanguage();
-  const { clubs, hasWards, permissions, roles } = useActiveClub();
+  const { clubs, activeClub, hasWards, permissions, roles } = useActiveClub();
   const [isVisible, setIsVisible] = useState(false);
   const [step, setStep] = useState(0);
+  // The club was just founded: the dialog opened by itself on the setup step.
+  const [fresh, setFresh] = useState(false);
+  const { status, setup, update } = useClubSetup();
+  const clubId = activeClub?.clubId ?? null;
+  // Clubs whose "intro pending" flag was answered in this tab (set back on the server once; `intro-seen` stays global).
+  const acked = useRef<Set<string>>(new Set());
 
   useEffect(() => {
     if (!localStorage.getItem(INTRO_SEEN_KEY)) {
@@ -125,13 +163,36 @@ export default function IntroModal() {
       setIsVisible(true);
     }
 
-    const handleOpenIntro = () => {
-      setStep(0);
+    const handleOpenIntro = (e: Event) => {
+      // `detail: { step: 'setup' }` jumps to the setup step (clamped when the person has none).
+      setStep((e as CustomEvent<{ step?: string } | undefined>).detail?.step === 'setup' ? SETUP_STEP : 0);
+      setFresh(false);
       setIsVisible(true);
     };
     window.addEventListener('open-intro', handleOpenIntro);
     return () => window.removeEventListener('open-intro', handleOpenIntro);
   }, []);
+
+  // A newly founded club opens the intro once on the setup step (decision D7), whatever `intro-seen` says. A first-time visitor's
+  // walk-through is left where it is (it includes the step); the server is told "seen" only once the step was shown (effect below).
+  const introPending = setup?.introPending === true;
+  const opened = useRef<Set<string>>(new Set());
+  useEffect(() => {
+    if (!introPending || !clubId || opened.current.has(clubId)) return;
+    opened.current.add(clubId);
+    // This device already showed it for this club (the PATCH may have failed): only tell the server again.
+    if (localStorage.getItem(`${SETUP_INTRO_SEEN_PREFIX}${clubId}`)) {
+      void update({ introSeen: true });
+      return;
+    }
+    if (!isVisible && localStorage.getItem(INTRO_SEEN_KEY)) {
+      /* eslint-disable react-hooks/set-state-in-effect */
+      setStep(SETUP_STEP);
+      setFresh(true);
+      setIsVisible(true);
+      /* eslint-enable react-hooks/set-state-in-effect */
+    }
+  }, [introPending, clubId, isVisible, update]);
 
   const ready = clubs !== null;
   const hasClub = (clubs?.length ?? 0) > 0;
@@ -143,19 +204,31 @@ export default function IntroModal() {
     setIsVisible(false);
   };
 
-  const titles = [t('intro-modal.step1.title'), t('intro-modal.step2.title'), t('intro-modal.step3.title')];
-  const last = step === STEP_COUNT - 1;
+  // The setup step belongs to the club's administrators (`club_info:write`); it drops out on 403/404 and for everybody else.
+  const hasSetupStep = status === 'loading' || status === 'ready' || status === 'error';
+  const stepCount = hasSetupStep ? BASE_STEPS + 1 : BASE_STEPS;
+  const current = Math.min(step, stepCount - 1);
+  const titles = [t('intro-modal.step1.title'), t('intro-modal.step2.title'), t('intro-modal.step3.title'), ...(hasSetupStep ? [t('intro-modal.step4.title')] : [])];
+  const last = current === stepCount - 1;
+
+  // The setup step is on screen: now the club's "intro pending" flag may be answered (and remembered on this device).
+  useEffect(() => {
+    if (!introPending || !clubId || !isVisible || !hasSetupStep || current !== SETUP_STEP || acked.current.has(clubId)) return;
+    acked.current.add(clubId);
+    localStorage.setItem(`${SETUP_INTRO_SEEN_PREFIX}${clubId}`, '1');
+    void update({ introSeen: true });
+  }, [introPending, clubId, isVisible, hasSetupStep, current, update]);
 
   return (
     <Modal
       open={isVisible}
       onClose={handleClose}
-      title={titles[step]!}
+      title={titles[current]!}
       footer={
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-x-4">
             <p aria-live="polite" className="text-sm text-muted-foreground">
-              {t('intro-modal.progress', { current: String(step + 1), total: String(STEP_COUNT), title: titles[step]! })}
+              {t('intro-modal.progress', { current: String(current + 1), total: String(stepCount), title: titles[current]! })}
             </p>
             <div className="-mr-2 flex">
               {titles.map((title, i) => (
@@ -164,10 +237,10 @@ export default function IntroModal() {
                   type="button"
                   onClick={() => setStep(i)}
                   aria-label={t('intro-modal.dot', { n: String(i + 1) })}
-                  aria-current={i === step ? 'step' : undefined}
+                  aria-current={i === current ? 'step' : undefined}
                   className="flex h-11 w-9 items-center justify-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-text"
                 >
-                  <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full transition-colors ${i === step ? 'bg-primary' : 'bg-border'}`} />
+                  <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full transition-colors ${i === current ? 'bg-primary' : 'bg-border'}`} />
                 </button>
               ))}
             </div>
@@ -179,12 +252,12 @@ export default function IntroModal() {
               </button>
             )}
             <div className="ml-auto flex gap-2">
-              {step > 0 && (
-                <button type="button" onClick={() => setStep(step - 1)} className={UI_BTN_SECONDARY}>
+              {current > 0 && (
+                <button type="button" onClick={() => setStep(current - 1)} className={UI_BTN_SECONDARY}>
                   {t('intro-modal.back')}
                 </button>
               )}
-              <button type="button" onClick={last ? handleClose : () => setStep(step + 1)} className={UI_BTN_PRIMARY}>
+              <button type="button" onClick={last ? handleClose : () => setStep(current + 1)} className={UI_BTN_PRIMARY}>
                 {t(last ? 'intro-modal.done' : 'intro-modal.next')}
               </button>
             </div>
@@ -192,9 +265,10 @@ export default function IntroModal() {
         </div>
       }
     >
-      {step === 0 && <WelcomeStep />}
-      {step === 1 && <MapStep groups={groups} ready={ready} onNavigate={handleClose} />}
-      {step === 2 && <AreaStep hasProfile={hasProfile} onNavigate={handleClose} />}
+      {current === 0 && <WelcomeStep />}
+      {current === 1 && <MapStep groups={groups} ready={ready} onNavigate={handleClose} />}
+      {current === 2 && <AreaStep hasProfile={hasProfile} onNavigate={handleClose} />}
+      {current === SETUP_STEP && hasSetupStep && <SetupStep fresh={fresh} onNavigate={handleClose} />}
     </Modal>
   );
 }

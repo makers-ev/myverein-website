@@ -1,5 +1,7 @@
 'use client';
 
+import HelpLink from '@/components/HelpLink';
+import type { DocsTopic } from '@/lib/docs';
 import { useState } from 'react';
 
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -12,6 +14,9 @@ import DpaPanel from './DpaPanel';
 import PrivacyNoticePanel from './PrivacyNoticePanel';
 import PrivacySettingsPanel from './PrivacySettingsPanel';
 import RetentionPanel from './RetentionPanel';
+
+/** Guide per view (docs portal); views without a page of their own link to the privacy chapter. */
+const VIEW_HELP: Record<PrivacyView, DocsTopic> = { consents: 'consents', notice: 'privacyNotice', requests: 'privacy', retention: 'retention', settings: 'privacyNotice', dpa: 'privacyNotice', audit: 'privacy' };
 
 export type PrivacyView = 'consents' | 'notice' | 'requests' | 'retention' | 'settings' | 'dpa' | 'audit';
 
@@ -37,21 +42,24 @@ export default function PrivacyPanel({ clubId, permissions, startView, onDpaAcce
 
     return (
         <div className="space-y-4">
-            {views.length > 1 && (
-                <div role="group" aria-label={t('privacy.title')} className="inline-flex flex-wrap rounded-lg border border-control p-0.5">
-                    {views.map((value) => (
-                        <button
-                            key={value}
-                            type="button"
-                            aria-pressed={current === value}
-                            onClick={() => setView(value)}
-                            className={`rounded-md px-3 py-1.5 text-sm font-medium ${current === value ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`}
-                        >
-                            {t(`privacy.tab.${value}`)}
-                        </button>
-                    ))}
-                </div>
-            )}
+            <div className="flex flex-wrap items-center gap-1">
+                {views.length > 1 && (
+                    <div role="group" aria-label={t('privacy.title')} className="inline-flex flex-wrap rounded-lg border border-control p-0.5">
+                        {views.map((value) => (
+                            <button
+                                key={value}
+                                type="button"
+                                aria-pressed={current === value}
+                                onClick={() => setView(value)}
+                                className={`rounded-md px-3 py-1.5 text-sm font-medium ${current === value ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`}
+                            >
+                                {t(`privacy.tab.${value}`)}
+                            </button>
+                        ))}
+                    </div>
+                )}
+                <HelpLink topic={VIEW_HELP[current]} scope="panel" />
+            </div>
             {current === 'consents' && (
                 <div className="space-y-6">
                     <ConsentPurposesPanel clubId={clubId} canManage={canManage} onChanged={() => setPurposesVersion((n) => n + 1)} />
