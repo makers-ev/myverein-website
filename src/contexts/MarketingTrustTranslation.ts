@@ -6,6 +6,10 @@ type Translation = {
 
 const MarketingTrustTranslation: Translation = {
     de: {
+        'mk.assoc.title': 'Diese Vereine laufen auf MyVerein',
+        'mk.assoc.intro': 'Hier ist MyVerein im echten Vereinsalltag im Einsatz.',
+        'mk.assoc.link': '{{name}} besuchen (öffnet in neuem Tab)',
+
         'mk.trust.title.pre': 'Vertrauen statt',
         'mk.trust.title.mark': 'Kleingedrucktes',
         'mk.trust.intro': 'In deinem Verein stecken Namen, Fotos und manchmal Kinder. Darum bauen wir Schutz ein, den du selbst nachprüfen kannst.',
@@ -89,6 +93,10 @@ const MarketingTrustTranslation: Translation = {
         'mk.help.guides.label': 'Zu den Anleitungen (öffnet in neuem Tab)',
     },
     en: {
+        'mk.assoc.title': 'Clubs running on MyVerein',
+        'mk.assoc.intro': 'This is where MyVerein is used in everyday club life.',
+        'mk.assoc.link': 'Visit {{name}} (opens in a new tab)',
+
         'mk.trust.title.pre': 'Trust instead of',
         'mk.trust.title.mark': 'fine print',
         'mk.trust.intro': 'Your club holds names, photos and sometimes children. That is why we build in protection you can check yourself.',
