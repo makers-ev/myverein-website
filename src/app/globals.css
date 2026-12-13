@@ -363,4 +363,15 @@ body {
   .mk-b1-card { transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); }
   .mk-day-row { transition: background-color 200ms var(--ease-out); }
 }
+/* Clubs slider (only applied once the logos overflow): endless loop over two identical lists. */
+@media (prefers-reduced-motion: no-preference) {
+  .mk-slider-track { animation: mk-slide 30s linear infinite; }
+  .mk-slider:hover .mk-slider-track,
+  .mk-slider:focus-within .mk-slider-track { animation-play-state: paused; }
+  @keyframes mk-slide { to { transform: translateX(-50%); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-slider { overflow-x: auto; }
+  .mk-slider-track > [aria-hidden] { display: none; }
+}
 /* mk:home end */
