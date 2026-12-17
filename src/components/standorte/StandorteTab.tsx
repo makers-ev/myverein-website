@@ -8,6 +8,7 @@ import { ArrowLeft, Camera, Check, Clock, Copy, ExternalLink, Link as LinkIcon, 
 import { apiFetch } from '@/lib/api-client';
 import { isMediaClaimError, LOCATION_PHOTO_OUTPUT_SIZE, locationPhotoField, MEDIA_IMAGE_MAX_BYTES, mediaErrorKey, uploadMediaImage } from '@/lib/mediaUpload';
 import { useThrottledCallback } from '@/lib/useThrottledCallback';
+import { isSafeLegacyLinkUrl } from '@/lib/safeLinkUrl';
 import { LOCATION_VISIBILITIES, visibilityOf, type LocationVisibility } from '@/lib/locationVisibility';
 import { securityOf, WIFI_SECURITIES, wifiNeedsPassword, wifiPasswordFor, wifiQrValue, type WifiSecurity } from '@/lib/wifiQr';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -659,13 +660,24 @@ function LinksSection({ locationId, clubId, canWrite, t }: { locationId: string;
                 <ul className="divide-y divide-hairline">
                     {links.map((link) => (
                         <li key={link.id} className="flex items-center justify-between gap-2 py-2">
-                            <a href={link.url} target="_blank" rel="noreferrer" className="group flex min-w-0 items-center gap-2">
-                                <span className="shrink-0 text-lg leading-none">{link.icon || <ExternalLink className="h-4 w-4 text-primary-text" />}</span>
-                                <span className="min-w-0">
-                                    <span className="block truncate text-sm font-medium text-foreground group-hover:text-primary-text">{link.title}</span>
-                                    <span className="block truncate text-xs text-muted-foreground">{link.url}</span>
+                            {isSafeLegacyLinkUrl(link.url) ? (
+                                <a href={link.url} target="_blank" rel="noopener noreferrer nofollow" className="group flex min-w-0 items-center gap-2">
+                                    <span className="shrink-0 text-lg leading-none">{link.icon || <ExternalLink className="h-4 w-4 text-primary-text" />}</span>
+                                    <span className="min-w-0">
+                                        <span className="block truncate text-sm font-medium text-foreground group-hover:text-primary-text">{link.title}</span>
+                                        <span className="block truncate text-xs text-muted-foreground">{link.url}</span>
+                                    </span>
+                                </a>
+                            ) : (
+                                // Unsafe scheme (javascript:, data:, ...): never an anchor, text only.
+                                <span className="flex min-w-0 items-center gap-2">
+                                    <span className="shrink-0 text-lg leading-none">{link.icon || <ExternalLink className="h-4 w-4 text-muted-foreground" />}</span>
+                                    <span className="min-w-0">
+                                        <span className="block truncate text-sm font-medium text-foreground">{link.title}</span>
+                                        <span className="block truncate text-xs text-muted-foreground">{link.url}</span>
+                                    </span>
                                 </span>
-                            </a>
+                            )}
                             <div className="flex shrink-0 items-center gap-1">
                                 {canWrite && <Chip tone="primary">{t(`standorte.visibility.${visibilityOf(link)}`)}</Chip>}
                                 {canWrite && (

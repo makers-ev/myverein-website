@@ -20,6 +20,7 @@ import AssemblyRulesPanel from '@/components/assembly/AssemblyRulesPanel';
 import { ExpiringRolesCard, TermBadge } from '@/components/assembly/TermsOfOffice';
 import BrandingPanel from '@/components/documents/BrandingPanel';
 import StoragePanel from '@/components/documents/StoragePanel';
+import ClubLinksCard from '@/components/verein/ClubLinksCard';
 import ClubInfoDialog from '@/components/documents/ClubInfoDialog';
 import ClubSettingsPanel from '@/components/verein/ClubSettingsPanel';
 import PublicProfilePanel from '@/components/verein/PublicProfilePanel';
@@ -160,6 +161,9 @@ function VereinsinfoTab({ info, t, onPhotoExpired, termsClubId, clubId, canWrite
                     </button>
                 )}
             </SectionCard>
+            <div className="sm:col-span-2 empty:hidden">
+                <ClubLinksCard clubId={clubId} canWrite={canWriteInfo} />
+            </div>
             {openSlug !== null && <ClubInfoDialog clubId={clubId} slug={openSlug || null} canWrite={canWriteInfo} existingSlugs={info.pages.map((p) => p.slug)} onClose={() => setOpenSlug(null)} onChanged={onInfoChanged} />}
         </div>
     );
