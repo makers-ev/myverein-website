@@ -4,6 +4,8 @@ import nodemailer from 'nodemailer';
 
 import { buildAdminNotificationEmail } from '../../../lib/contactAdminEmailTemplate';
 import { buildConfirmationEmail } from '../../../lib/contactEmailTemplate';
+import { backendUrl } from '../../../lib/auth-client';
+import { trustedClientIp, trustedHeaders } from '../../../lib/publicClub';
 
 export type ContactCategory = 'beta' | 'bug' | 'feature' | 'general';
 
@@ -71,6 +73,30 @@ function buildTransporter() {
   });
 }
 
+/**
+ * Stores a beta request in the backend (`POST /public/beta-requests`, no cookie). The backend always answers 202 (also for duplicates
+ * and existing accounts, no oracle). `skipped` = no backend configured (mails only, as before). Nothing personal is logged.
+ */
+async function storeBetaRequest(payload: ContactPayload, clientIp: string | null): Promise<'ok' | 'skipped' | 'rateLimited' | 'invalid' | 'failed'> {
+  if (!backendUrl) return 'skipped';
+  try {
+    const res = await fetch(`${backendUrl}/public/beta-requests`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json', ...trustedHeaders(clientIp) },
+      body: JSON.stringify({ name: payload.name, email: payload.email, referral: payload.referral, honeypot: '' }),
+      credentials: 'omit',
+      cache: 'no-store',
+      signal: AbortSignal.timeout(8000),
+    });
+    if (res.ok) return 'ok';
+    if (res.status === 429) return 'rateLimited';
+    if (res.status === 422) return 'invalid';
+    return 'failed';
+  } catch {
+    return 'failed';
+  }
+}
+
 export async function POST(req: Request) {
   let payload: ContactPayload;
   try {
@@ -86,6 +112,13 @@ export async function POST(req: Request) {
   const fromAddress = process.env.CONTACT_FROM_EMAIL ?? process.env.CONTACT_SMTP_USER;
   if (!transporter || !toAddress || !fromAddress) {
     return Response.json({ error: 'Contact form is not configured' }, { status: 503 });
+  }
+
+  if (payload.category === 'beta') {
+    const stored = await storeBetaRequest(payload, trustedClientIp((name) => req.headers.get(name)));
+    if (stored === 'rateLimited') return Response.json({ error: 'Too many requests' }, { status: 429 });
+    if (stored === 'invalid') return Response.json({ error: 'Invalid request' }, { status: 400 });
+    if (stored === 'failed') return Response.json({ error: 'Could not send message' }, { status: 502 });
   }
 
   try {

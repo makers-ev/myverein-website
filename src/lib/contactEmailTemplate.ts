@@ -40,7 +40,9 @@ export function buildConfirmationEmail({
   const subject = `${APP_NAME} - Deine Nachricht wurde empfangen`;
   const greeting = `Hallo ${name},`;
   const body =
-    category === 'bug'
+    category === 'beta'
+      ? 'wir haben deine Anfrage erhalten und melden uns, sobald dein Zugang freigeschaltet ist. Schau bitte auch im Spam-Ordner nach.'
+      : category === 'bug'
       ? 'danke für die Meldung -- wir haben sie erhalten und kümmern uns so schnell wie möglich darum.'
       : category === 'feature'
         ? 'danke für den Vorschlag -- wir haben ihn erhalten und werden ihn berücksichtigen.'

@@ -28,6 +28,7 @@ export function buildAdminNotificationEmail(payload: ContactPayload): { subject:
   // us") field -- add the row only when there's actually a value, so every
   // other category's table stays exactly as it was.
   if (referral) rows.push(['Empfohlen durch', referral]);
+  if (category === 'beta') rows.push(['Hinweis', 'Die Anfrage steht im Admin unter Beta-Nutzer zur Freigabe.']);
 
   const body = rows
     .map(
