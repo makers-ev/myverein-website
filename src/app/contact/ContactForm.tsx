@@ -29,7 +29,7 @@ export default function ContactForm() {
   const [referral, setReferral] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'success' | 'error' | 'rateLimited'>('idle');
 
   useEffect(() => {
     // Deep-link support for `/contact#beta` and `/contact#bug` -- shareable
@@ -63,7 +63,7 @@ export default function ContactForm() {
           honeypot,
         }),
       });
-      setStatus(res.ok ? 'success' : 'error');
+      setStatus(res.ok ? 'success' : res.status === 429 ? 'rateLimited' : 'error');
     } catch {
       setStatus('error');
     } finally {
@@ -76,7 +76,7 @@ export default function ContactForm() {
       <PageHeader title={t('contact.title')} intro={t('contact.description')} className="mb-10" />
 
       {status === 'success' ? (
-        <p className="rounded-2xl shadow-card bg-card p-6 text-center text-foreground ">{t('contact.success')}</p>
+        <p className="rounded-2xl shadow-card bg-card p-6 text-center text-foreground ">{t(isBeta ? 'contact.beta-success' : 'contact.success')}</p>
       ) : (
     <form onSubmit={(e) => void handleSubmit(e)} className="rounded-2xl shadow-card bg-card p-6 sm:p-8">
       {/* Honeypot -- off-screen, not display:none (some bots skip hidden fields but not off-screen ones), real users never see or fill it. */}
@@ -142,6 +142,7 @@ export default function ContactForm() {
               className="mt-1 block w-full min-h-11 rounded-lg border border-control bg-background px-3 py-2 text-foreground transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
             />
           </div>
+          <p className="text-xs text-muted-foreground">{t('contact.beta-privacy')}</p>
         </div>
       ) : (
         <div id={category === 'bug' ? 'bug' : undefined} className="mt-4">
@@ -155,6 +156,8 @@ export default function ContactForm() {
           />
         </div>
       )}
+
+      {status === 'rateLimited' && <p className="mt-3 text-sm text-destructive">{t('contact.rate-limited')}</p>}
 
       {status === 'error' && (
         <div className="mt-3">

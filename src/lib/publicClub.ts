@@ -89,7 +89,7 @@ export function trustedClientIp(read: (name: string) => string | null, env: Reco
 }
 
 /** Server-only headers for the backend's public rate limits (never sent from the browser). The client address only goes along with the token. */
-function trustedHeaders(clientIp: string | null): Record<string, string> {
+export function trustedHeaders(clientIp: string | null): Record<string, string> {
     const token = typeof window === 'undefined' ? process.env.PUBLIC_API_TRUSTED_TOKEN : undefined;
     if (!token) return {};
     return { 'X-Public-Api-Token': token, ...(clientIp && IP_FORMAT.test(clientIp) ? { 'X-Public-Client-Ip': clientIp } : {}) };
