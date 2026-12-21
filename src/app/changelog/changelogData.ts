@@ -836,60 +836,6 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         ],
     },
     {
-        id: '2026-12-02-passwort-und-start',
-        date: '2026-12-02',
-        title: { de: 'Passwörter einfacher eingeben, neuer Startbildschirm', en: 'Easier password entry, new start screen' },
-        changes: [
-            {
-                type: 'improvement',
-                title: { de: 'Passwort anzeigen und bestätigen', en: 'Show and confirm password' },
-                description: {
-                    de: 'Bei Anmeldung, Registrierung und Passwortänderung blendest du das Passwort mit dem Auge ein und aus. Beim Festlegen eines neuen Passworts wird die Wiederholung direkt geprüft. Auf Website und in der App.',
-                    en: 'On sign-in, registration and password change you show or hide the password with the eye icon. When you set a new password, the repetition is checked right away. On the website and in the app.',
-                },
-            },
-            {
-                type: 'improvement',
-                title: { de: 'Startbildschirm mit Logo in der App', en: 'Start screen with logo in the app' },
-                description: {
-                    de: 'Beim Öffnen der App erscheint jetzt ein Startbildschirm mit dem MyVerein-Logo statt einer leeren Fläche.',
-                    en: 'When you open the app, a start screen with the MyVerein logo now appears instead of a blank area.',
-                },
-            },
-            {
-                type: 'improvement',
-                title: { de: 'Impressum und Kontakt', en: 'Imprint and contact' },
-                description: {
-                    de: 'Das Impressum in der App verweist auf das der Website, die Kontaktadressen sind aktualisiert und die Über-uns-Seite nennt unsere Kooperation.',
-                    en: 'The imprint in the app points to the one on the website, the contact addresses are updated and the About page mentions our cooperation.',
-                },
-            },
-        ],
-    },
-    {
-        id: '2026-12-03-warum-myverein',
-        date: '2026-12-03',
-        title: { de: 'Neue Seite „Warum MyVerein“', en: 'New page "Why MyVerein"' },
-        changes: [
-            {
-                type: 'feature',
-                title: { de: '„Warum MyVerein“ mit Geräte-Vorschau', en: '"Why MyVerein" with device preview' },
-                description: {
-                    de: 'Eine neue Seite erklärt, wofür MyVerein gedacht ist, und zeigt auf der Startseite Website und App auf Geräten. Dazu gibt es Links in Menü und Fußzeile und bessere Auffindbarkeit in Suchmaschinen.',
-                    en: 'A new page explains what MyVerein is for and shows the website and app on devices on the homepage. There are also links in the menu and footer and better discoverability in search engines.',
-                },
-            },
-            {
-                type: 'improvement',
-                title: { de: 'Echte Vereinsfotos auf der Startseite', en: 'Real club photos on the homepage' },
-                description: {
-                    de: 'Die Startseite zeigt echte Fotos aus dem Vereinsleben, und ein Karussell „Diese Vereine laufen auf MyVerein“ stellt Vereine vor.',
-                    en: 'The homepage shows real photos from club life, and a carousel "These clubs run on MyVerein" introduces clubs.',
-                },
-            },
-        ],
-    },
-    {
         id: '2026-12-06-vereinseinrichtung',
         date: '2026-12-06',
         title: { de: 'Verein einrichten, wechseln und gründen', en: 'Set up, switch and found clubs' },
