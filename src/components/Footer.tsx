@@ -105,7 +105,6 @@ export function Footer() {
                     <p className="text-center text-xs text-muted-foreground">
                         &copy; {currentYear} MyVerein, {t('footer.rights')}
                     </p>
-                    <p className="mt-1 text-center text-xs text-muted-foreground">{t('footer.since')}</p>
                 </div>
             </div>
         </footer>

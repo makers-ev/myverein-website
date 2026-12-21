@@ -835,4 +835,81 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
             },
         ],
     },
+    {
+        id: '2026-12-06-vereinseinrichtung',
+        date: '2026-12-06',
+        title: { de: 'Verein einrichten, wechseln und gründen', en: 'Set up, switch and found clubs' },
+        changes: [
+            {
+                type: 'feature',
+                title: { de: 'Einrichtung Schritt für Schritt', en: 'Set-up step by step' },
+                description: {
+                    de: 'Der Vorstand sieht auf „Heute“ eine einklappbare Checkliste mit dem Stand der Einrichtung und einen eigenen Tab „Einrichtung“. Zu jedem Schritt gibt es einen Link zur passenden Anleitung. In der App erscheint der Stand als vierte Einführungskarte.',
+                    en: 'On "Today" the board sees a collapsible checklist showing the state of the set-up and a separate "Set-up" tab. Each step links to the matching guide. In the app the state appears as the fourth intro card.',
+                },
+            },
+            {
+                type: 'feature',
+                title: { de: 'Vereine wechseln, beitreten und gründen', en: 'Switch, join and found clubs' },
+                description: {
+                    de: 'Der Vereinswechsler ist jetzt ein Menü mit „Beitreten“ und „Gründen“. Einen weiteren Verein gründest du direkt aus einem bestehenden Verein heraus. In der App findest du beides im Tab „Verein“.',
+                    en: 'The club switcher is now a menu with "Join" and "Found". You found another club right from an existing one. In the app you find both in the "Verein" tab.',
+                },
+            },
+            {
+                type: 'improvement',
+                title: { de: 'Sinnvolle Grundeinstellungen für neue Vereine', en: 'Sensible defaults for new clubs' },
+                description: {
+                    de: 'Wird ein Verein freigegeben, bekommt er gleich passende Voreinstellungen, damit niemand bei null anfängt.',
+                    en: 'When a club is approved, it immediately gets suitable defaults so nobody starts from scratch.',
+                },
+            },
+            {
+                type: 'improvement',
+                title: { de: 'Meine Vereine mit Kürzel und Rollen', en: 'My clubs with short name and roles' },
+                description: {
+                    de: 'Die Liste deiner Vereine zeigt das Vereinskürzel und deine Rollen im jeweiligen Verein.',
+                    en: 'The list of your clubs shows the club short name and your roles in each club.',
+                },
+            },
+        ],
+    },
+    {
+        id: '2026-12-10-app-anmeldung',
+        date: '2026-12-10',
+        title: { de: 'Anmeldung in der App zuverlässiger', en: 'More reliable sign-in in the app' },
+        changes: [
+            {
+                type: 'fix',
+                title: { de: 'Anmeldung in der veröffentlichten App', en: 'Sign-in in the released app' },
+                description: {
+                    de: 'Die veröffentlichte App verbindet sich mit dem richtigen Server. Fehler bei der Anmeldung werden angezeigt, und der Anmelde-Button bleibt antippbar und sagt dir, was noch fehlt.',
+                    en: 'The released app connects to the right server. Sign-in errors are shown, and the sign-in button stays tappable and tells you what is still missing.',
+                },
+            },
+        ],
+    },
+    {
+        id: '2026-12-16-vereinslinks',
+        date: '2026-12-16',
+        title: { de: 'Vereinslinks', en: 'Club links' },
+        changes: [
+            {
+                type: 'feature',
+                title: { de: 'Links für den ganzen Verein', en: 'Links for the whole club' },
+                description: {
+                    de: 'Der Vorstand pflegt Links für den Verein, etwa zur Satzung, zum Shop oder zum Verband, und legt fest, wer sie sieht. Erlaubt sind Webadressen, E-Mail- und Telefonlinks. Auf Website und in der App unter „Verein“.',
+                    en: 'The board maintains links for the club, for example to the bylaws, the shop or the federation, and decides who sees them. Web addresses, email and phone links are allowed. On the website and in the app under "Verein".',
+                },
+            },
+            {
+                type: 'improvement',
+                title: { de: 'Links bei Orten sicherer', en: 'Safer links on locations' },
+                description: {
+                    de: 'Links an Orten akzeptieren ebenfalls nur Web-, E-Mail- und Telefonadressen.',
+                    en: 'Links on locations also accept only web, email and phone addresses.',
+                },
+            },
+        ],
+    },
 ];
