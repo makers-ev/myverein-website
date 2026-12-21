@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { Boxes, FileSpreadsheet, FileText, IdCard, Languages, QrCode, ScanLine, Smartphone, Timer, TimerReset } from 'lucide-react';
+import { Boxes, ClipboardCheck, FileSpreadsheet, FileText, IdCard, Languages, Link2, QrCode, ScanLine, Sparkles, Smartphone, Timer, TimerReset, Trash2, WifiOff } from 'lucide-react';
 
 export type RoadmapStatus = 'planned' | 'in-progress' | 'done';
 
@@ -27,7 +27,7 @@ export interface RoadmapItem {
 }
 
 /**
- * The MyVerein roadmap, shown at /roadmap. Updated 2026-11-28: everything that
+ * The MyVerein roadmap, shown at /roadmap. Updated 2026-12-21: everything that
  * shipped (time tracking incl. fixing forgotten clock-outs, "Who is available?" while planning events, member card, documents, public club page, club
  * search, enquiries and trial sessions, sponsors, federation report, help
  * portal) moved to /features and /changelog. What remains are the honest
@@ -198,5 +198,85 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
         status: 'planned',
         period: 'Später',
         sortKey: 999100,
+    },
+    {
+        id: 'pflichtstunden',
+        icon: ClipboardCheck,
+        type: 'feature',
+        title: {
+            de: 'Pflichtstunden und Pflichtteilnahmen',
+            en: 'Required hours and attendance',
+        },
+        description: {
+            de: 'Vereine legen fest, wie viele Stunden oder Treffen ein Mitglied pro Zeitraum leisten soll, etwa Trainings für die Zulassung. Der Vorstand sieht je Mitglied Soll und Ist. Zählen sollen abgeschlossene Anwesenheitslisten, Zeiterfassung und Helferschichten. Zuerst auf der Website.',
+            en: 'Clubs set how many hours or meetings a member should complete per period, for example trainings for admission. The board sees target and actual per member. Closed attendance lists, time tracking and helper shifts are meant to count. Website first.',
+        },
+        status: 'planned',
+        period: 'Später',
+        sortKey: 999101,
+    },
+    {
+        id: 'verein-loeschen',
+        icon: Trash2,
+        type: 'feature',
+        title: {
+            de: 'Verein bei MyVerein löschen',
+            en: 'Delete a club on MyVerein',
+        },
+        description: {
+            de: 'Der Vorstand kann seinen Verein mit Bedenkzeit, Datenexport und anschließender endgültiger Löschung bei MyVerein entfernen lassen.',
+            en: 'The board can have its club removed from MyVerein with a grace period, a data export and final deletion afterwards.',
+        },
+        status: 'planned',
+        period: 'Später',
+        sortKey: 999102,
+    },
+    {
+        id: 'app-offline',
+        icon: WifiOff,
+        type: 'feature',
+        title: {
+            de: 'Bessere Nutzung der App bei schlechter Verbindung',
+            en: 'Better app use with a poor connection',
+        },
+        description: {
+            de: 'Die App soll zuletzt geladene Inhalte lokal vorhalten und anzeigen, ob gerade eine Verbindung besteht. Vollständig offen arbeiten ist damit nicht gemeint.',
+            en: 'The app should keep recently loaded content locally and show whether a connection is available. Working fully offline is not part of this.',
+        },
+        status: 'planned',
+        period: 'Später',
+        sortKey: 999103,
+    },
+    {
+        id: 'vereinslinks-ausbau',
+        icon: Link2,
+        type: 'feature',
+        title: {
+            de: 'Vereinslinks je Abteilung und auf der Vereinsseite',
+            en: 'Club links per department and on the club page',
+        },
+        description: {
+            de: 'Die Vereinslinks sollen künftig auch je Abteilung gepflegt und auf der öffentlichen Vereinsseite gezeigt werden können.',
+            en: 'Club links should in future also be maintainable per department and shown on the public club page.',
+        },
+        status: 'planned',
+        period: 'Später',
+        sortKey: 999104,
+    },
+    {
+        id: 'ki-assistent',
+        icon: Sparkles,
+        type: 'feature',
+        title: {
+            de: 'KI-Assistent (Idee)',
+            en: 'AI assistant (idea)',
+        },
+        description: {
+            de: 'Wir prüfen, ob ein Assistent bei Routineaufgaben helfen kann, etwa beim Formulieren von Mitteilungen. Das ist eine Ideensammlung und keine Zusage.',
+            en: 'We are exploring whether an assistant could help with routine tasks, such as drafting announcements. This is an idea under consideration, not a commitment.',
+        },
+        status: 'planned',
+        period: 'Später',
+        sortKey: 999105,
     },
 ];
