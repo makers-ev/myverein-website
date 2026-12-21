@@ -37,7 +37,6 @@ const PageLayoutTranslation: Translation = {
         'footer.cookie_settings': 'Cookie-Einstellungen',
         'footer.status': 'Systemstatus',
         'footer.rights': 'Alle Rechte vorbehalten.',
-        'footer.since': 'Since 2026',
 
         // 404 page
         'notFound.title': 'Seite nicht gefunden',
@@ -78,7 +77,6 @@ const PageLayoutTranslation: Translation = {
         'footer.cookie_settings': 'Cookie Settings',
         'footer.status': 'System status',
         'footer.rights': 'All rights reserved.',
-        'footer.since': 'Since 2026',
 
         // 404 page
         'notFound.title': 'Page not found',
@@ -117,7 +115,6 @@ const PageLayoutTranslation: Translation = {
         'footer.cookie_settings': 'Paramètres des cookies',
         'footer.status': 'État du système',
         'footer.rights': 'Tous droits réservés.',
-        'footer.since': 'Since 2026',
 
         'notFound.title': 'Page non trouvée',
         'notFound.subtitle': "La page que vous recherchez n'existe pas ou a été déplacée.",
@@ -154,7 +151,6 @@ const PageLayoutTranslation: Translation = {
         'footer.cookie_settings': 'Configuración de cookies',
         'footer.status': 'Estado del sistema',
         'footer.rights': 'Todos los derechos reservados.',
-        'footer.since': 'Since 2026',
 
         'notFound.title': 'Página no encontrada',
         'notFound.subtitle': 'La página que buscas no existe o ha sido movida.',
@@ -191,7 +187,6 @@ const PageLayoutTranslation: Translation = {
         'footer.cookie_settings': 'Definições de cookies',
         'footer.status': 'Estado do sistema',
         'footer.rights': 'Todos os direitos reservados.',
-        'footer.since': 'Since 2026',
 
         'notFound.title': 'Página não encontrada',
         'notFound.subtitle': 'A página que procura não existe ou foi movida.',
@@ -228,7 +223,6 @@ const PageLayoutTranslation: Translation = {
         'footer.cookie_settings': 'Impostazioni cookie',
         'footer.status': 'Stato del sistema',
         'footer.rights': 'Tutti i diritti riservati.',
-        'footer.since': 'Since 2026',
 
         'notFound.title': 'Pagina non trovata',
         'notFound.subtitle': 'La pagina cercata non esiste o è stata spostata.',
@@ -265,7 +259,6 @@ const PageLayoutTranslation: Translation = {
         'footer.cookie_settings': 'Cookie-instellingen',
         'footer.status': 'Systeemstatus',
         'footer.rights': 'Alle rechten voorbehouden.',
-        'footer.since': 'Since 2026',
 
         'notFound.title': 'Pagina niet gevonden',
         'notFound.subtitle': 'De pagina die je zoekt bestaat niet meer of is verplaatst.',
@@ -302,7 +295,6 @@ const PageLayoutTranslation: Translation = {
         'footer.cookie_settings': 'Ustawienia plików cookie',
         'footer.status': 'Status systemu',
         'footer.rights': 'Wszelkie prawa zastrzeżone.',
-        'footer.since': 'Since 2026',
 
         'notFound.title': 'Nie znaleziono strony',
         'notFound.subtitle': 'Szukana strona nie istnieje lub została przeniesiona.',
@@ -339,7 +331,6 @@ const PageLayoutTranslation: Translation = {
         'footer.cookie_settings': 'Настройки файлов cookie',
         'footer.status': 'Статус системы',
         'footer.rights': 'Все права защищены.',
-        'footer.since': 'Since 2026',
 
         'notFound.title': 'Страница не найдена',
         'notFound.subtitle': 'Искомая страница не существует или была перемещена.',
@@ -376,7 +367,6 @@ const PageLayoutTranslation: Translation = {
         'footer.cookie_settings': 'Cookie設定',
         'footer.status': 'システムステータス',
         'footer.rights': '全著作権所有。',
-        'footer.since': 'Since 2026',
 
         'notFound.title': 'ページが見つかりません',
         'notFound.subtitle': 'お探しのページは存在しないか、移動された可能性があります。',
@@ -413,7 +403,6 @@ const PageLayoutTranslation: Translation = {
         'footer.cookie_settings': 'Cookie 设置',
         'footer.status': '系统状态',
         'footer.rights': '保留所有权利。',
-        'footer.since': 'Since 2026',
 
         'notFound.title': '页面未找到',
         'notFound.subtitle': '你要找的页面不存在或已被移动。',
