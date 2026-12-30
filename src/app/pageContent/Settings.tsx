@@ -15,6 +15,7 @@ import { PaletteSettings } from "@/components/PaletteSettings"
 import { PasswordInput } from "@/components/PasswordInput"
 import NotificationPreferences from "@/components/NotificationPreferences"
 import { accountDeletionErrorKey } from "@/lib/privacyAdmin"
+import { PENDING_DOCS, docsUrl } from "@/lib/docs"
 
 function Avatar({ name }: { name: string }) {
 	const initials = name
@@ -214,10 +215,13 @@ export default function SettingsPageContent() {
 	const [deletePassword, setDeletePassword] = useState("")
 	const [deleteError, setDeleteError] = useState<string | null>(null)
 	const [deleteSubmitting, setDeleteSubmitting] = useState(false)
+	// Wave 18: the only owner of a club cannot delete the account; the text points to deleting the club at MyVerein.
+	const [soleOwnerBlocked, setSoleOwnerBlocked] = useState(false)
 
 	async function handleDeleteAccount(e: FormEvent) {
 		e.preventDefault()
 		setDeleteError(null)
+		setSoleOwnerBlocked(false)
 		setDeleteSubmitting(true)
 
 		const { error } = await authClient.deleteUser({ password: deletePassword })
@@ -229,6 +233,7 @@ export default function SettingsPageContent() {
 			// reported as `ERASURE_<BLOCKER>` and explained in plain words instead of the raw server text.
 			const blockerKey = accountDeletionErrorKey(error.code)
 			setDeleteError(blockerKey ? t(blockerKey) : (error.message ?? "Unable to delete account."))
+			setSoleOwnerBlocked(error.code === "ERASURE_SOLE_OWNER")
 			return
 		}
 
@@ -545,6 +550,17 @@ export default function SettingsPageContent() {
 							onChange={(e) => setDeletePassword(e.target.value)}
 						/>
 						{deleteError && <p className="text-sm text-destructive">{deleteError}</p>}
+						{soleOwnerBlocked && (
+							<p className="text-sm text-foreground">
+								<Link href="/verein?tab=einstellungen" className="font-semibold text-primary-text underline">
+									{t('clubDeletion.soleOwner.link')}
+								</Link>
+								{' · '}
+								<a href={docsUrl(PENDING_DOCS.deleteClub)} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary-text underline">
+									{t('clubDeletion.soleOwner.help')}
+								</a>
+							</p>
+						)}
 						<div className="flex gap-2">
 							<button
 								type="submit"
@@ -558,6 +574,7 @@ export default function SettingsPageContent() {
 								onClick={() => {
 									setShowDeleteForm(false)
 									setDeleteError(null)
+									setSoleOwnerBlocked(false)
 									setDeletePassword("")
 								}}
 								className="px-3 py-2 rounded-lg border border-control text-sm hover:bg-muted transition"

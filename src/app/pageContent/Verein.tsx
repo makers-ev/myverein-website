@@ -22,6 +22,7 @@ import BrandingPanel from '@/components/documents/BrandingPanel';
 import StoragePanel from '@/components/documents/StoragePanel';
 import ClubLinksCard from '@/components/verein/ClubLinksCard';
 import ClubInfoDialog from '@/components/documents/ClubInfoDialog';
+import ClubDeletionPanel from '@/components/verein/ClubDeletionPanel';
 import ClubSettingsPanel from '@/components/verein/ClubSettingsPanel';
 import PublicProfilePanel from '@/components/verein/PublicProfilePanel';
 import { PUBLIC_PROFILE_PERMISSION } from '@/lib/publicClub';
@@ -51,6 +52,7 @@ import ProfilTab, { type OwnMembership } from '@/components/verein/ProfilTab';
 import LoadingText from '@/components/LoadingText';
 import { useConfirm } from '@/components/useConfirm';
 import LoadError from '@/components/LoadError';
+import { canExportArchive, isClubOwner } from '@/lib/clubDeletion';
 
 interface MyClub {
     clubId: string;
@@ -450,6 +452,7 @@ export default function VereinPageContent() {
                                 {permissions.includes(PUBLIC_PROFILE_PERMISSION) && <PublicProfilePanel onDirtyChange={onPublicDirty} clubId={activeClub.clubId} clubName={activeClub.clubName ?? ''} departments={(info?.departments ?? []).map((d) => ({ id: d.id, name: d.name }))} />}
                                 {docsGate.storage && <StoragePanel clubId={activeClub.clubId} canEmptyTrash={docsGate.manage} />}
                                 {permissions.includes('members:write') && <CategoriesPanel clubId={activeClub.clubId} onChanged={() => setMembersReload((n) => n + 1)} />}
+                                <ClubDeletionPanel clubId={activeClub.clubId} clubName={activeClub.clubName ?? ''} isOwner={isClubOwner(activeClub.orgRole)} canExport={canExportArchive(isClubOwner(activeClub.orgRole), permissions)} />
                             </div>
                         )}
                     </div>

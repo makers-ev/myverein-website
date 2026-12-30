@@ -47,6 +47,8 @@ export const PENDING_DOCS = {
     memberNumbers: 'handbuch/mitglieder/mitgliedsnummern-und-praefix',
     mailSender: 'handbuch/mitteilungen/email-absender-und-vorlage',
     folderPermissions: 'handbuch/dokumente-und-pdf/ordnerrechte-im-archiv',
+    // Wave 18: deleting the club at MyVerein (docs PR in myverein-docs).
+    deleteClub: 'handbuch/datenschutz-und-recht/verein-loeschen',
 } as const;
 
 export type DocsTopic = keyof typeof DOCS_TOPICS;

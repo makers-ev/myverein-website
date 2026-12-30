@@ -33,6 +33,7 @@ import AssemblyTranslation from './AssemblyTranslation';
 import VerfuegbarkeitTranslation from './VerfuegbarkeitTranslation';
 import UxTranslation from './UxTranslation';
 import PublicClubTranslation from './PublicClubTranslation';
+import ClubDeletionTranslation from './ClubDeletionTranslation';
 import ExternalAccessTranslation from './ExternalAccessTranslation';
 import StandorteTranslation from './StandorteTranslation';
 import RoadmapTranslation from './RoadmapTranslation';
@@ -96,6 +97,7 @@ export const translations: Record<Language, Record<string, string>> = supportedL
             ...(id === 'de' || id === 'en' ? MarketingTrustTranslation[id] : {}),
             ...(id === 'de' || id === 'en' ? UxTranslation[id] : {}),
             ...(id === 'de' || id === 'en' ? PublicClubTranslation[id] : {}),
+            ...(id === 'de' || id === 'en' ? ClubDeletionTranslation[id] : {}),
             ...(id === 'de' || id === 'en' ? ExternalAccessTranslation[id] : {}),
             ...(id === 'de' || id === 'en' ? IntroTranslation[id] : {}),
             ...(id === 'de' || id === 'en' ? SetupTranslation[id] : {}),
