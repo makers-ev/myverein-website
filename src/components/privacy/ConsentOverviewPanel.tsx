@@ -86,7 +86,7 @@ export default function ConsentOverviewPanel({ clubId, permissions, onOpenAudit 
     return (
         <SectionCard title={t('privacy.overview.title')}>
             <p className="mb-3 text-sm text-muted-foreground">{t('privacy.overview.intro')}</p>
-            <form
+            <form data-readonly-exempt=""
                 className="mb-4 flex flex-wrap items-end gap-3"
                 onSubmit={(e) => {
                     e.preventDefault();

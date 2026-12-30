@@ -188,7 +188,7 @@ function MeetingList({ clubId, t, canWrite, onSelect }: { clubId: string; t: TFn
             title={t('treffen.list.title')}
             action={
                 canWrite ? (
-                    <button type="button" onClick={() => setShowCreate(true)} className={`${primaryBtn} inline-flex items-center gap-1.5 !px-3 !py-1.5`}>
+                    <button data-write type="button" onClick={() => setShowCreate(true)} className={`${primaryBtn} inline-flex items-center gap-1.5 !px-3 !py-1.5`}>
                         <Plus className="h-4 w-4" aria-hidden />
                         {t('treffen.create')}
                     </button>
@@ -771,7 +771,7 @@ function MeetingDetail({ clubId, meetingId, t, canWrite, canManageAssembly, canR
                         </div>
                         {status === 'abgesagt' && meeting.status !== 'abgesagt' && <NotifySwitch checked={notifyStatus} onChange={setNotifyStatus} hintKey="treffen.notify.hint.cancel" t={t} />}
                         <div className="flex flex-wrap gap-2">
-                            <button type="button" onClick={() => void handleSaveAgenda()} className={primaryBtn}>
+                            <button data-write type="button" onClick={() => void handleSaveAgenda()} className={primaryBtn}>
                                 {t('treffen.agenda-minutes.save')}
                             </button>
                             <button
@@ -804,7 +804,7 @@ function MeetingDetail({ clubId, meetingId, t, canWrite, canManageAssembly, canR
                         )}
                         {saved && <p className="text-xs text-success">{t('treffen.agenda-minutes.saved')}</p>}
                         {canWrite && (
-                            <button type="button" onClick={() => setEditing(true)} className={`${secondaryBtn} !px-3 !py-1.5`}>
+                            <button data-write type="button" onClick={() => setEditing(true)} className={`${secondaryBtn} !px-3 !py-1.5`}>
                                 {t('treffen.agenda-minutes.edit')}
                             </button>
                         )}
@@ -820,6 +820,7 @@ function MeetingDetail({ clubId, meetingId, t, canWrite, canManageAssembly, canR
                     </p>
                     <div className="flex flex-wrap gap-2">
                         <button
+                            data-write
                             type="button"
                             onClick={() => void handleRsvp('zugesagt')}
                             disabled={rsvpBusy || ownInvite.response === 'zugesagt'}
@@ -829,6 +830,7 @@ function MeetingDetail({ clubId, meetingId, t, canWrite, canManageAssembly, canR
                             {t('treffen.rsvp.accept')}
                         </button>
                         <button
+                            data-write
                             type="button"
                             onClick={() => void handleRsvp('abgesagt')}
                             disabled={rsvpBusy || ownInvite.response === 'abgesagt'}
@@ -866,6 +868,7 @@ function MeetingDetail({ clubId, meetingId, t, canWrite, canManageAssembly, canR
                                 </span>
                                 {canWrite ? (
                                     <button
+                                        data-write
                                         type="button"
                                         onClick={() => void handleRemoveInvitee(inv.memberId)}
                                         aria-label={`${t('treffen.invitees.remove')}: ${nameFor(inv.memberId)}`}
@@ -908,7 +911,7 @@ function MeetingDetail({ clubId, meetingId, t, canWrite, canManageAssembly, canR
                                 <NotifySwitch checked={notifyInvite} onChange={setNotifyInvite} hintKey="treffen.notify.hint.invite" t={t} />
                             </div>
                         )}
-                        <button type="button" onClick={() => void handleAddInvitee()} disabled={!newInviteeId} className={primaryBtn}>
+                        <button data-write type="button" onClick={() => void handleAddInvitee()} disabled={!newInviteeId} className={primaryBtn}>
                             {t('treffen.invitees.invite')}
                         </button>
                     </div>
@@ -1078,7 +1081,7 @@ function MeetingDetail({ clubId, meetingId, t, canWrite, canManageAssembly, canR
                 )}
                 {attendanceSaved && !attendanceError && <p className="mt-2 text-xs text-success">{t('treffen.attendance.saved')}</p>}
                 {canWrite && !attendanceLoadFailed && invitees.length > 0 && (
-                    <button type="button" onClick={() => void handleSaveAttendance()} disabled={attendanceSaving || attendancePatch.length === 0} className={`${primaryBtn} mt-3`}>
+                    <button data-write type="button" onClick={() => void handleSaveAttendance()} disabled={attendanceSaving || attendancePatch.length === 0} className={`${primaryBtn} mt-3`}>
                         {t('treffen.attendance.save')}
                     </button>
                 )}
@@ -1322,7 +1325,7 @@ function MeetingDetail({ clubId, meetingId, t, canWrite, canManageAssembly, canR
                             <button type="button" onClick={() => setDeleteOpen(false)} disabled={deleting} className={secondaryBtn}>
                                 {t('treffen.cancel')}
                             </button>
-                            <button type="button" onClick={() => void handleDeleteMeeting()} disabled={deleting} className="rounded-lg bg-destructive-fill px-4 py-2 text-sm font-semibold text-destructive-foreground disabled:opacity-60">
+                            <button data-write type="button" onClick={() => void handleDeleteMeeting()} disabled={deleting} className="rounded-lg bg-destructive-fill px-4 py-2 text-sm font-semibold text-destructive-foreground disabled:opacity-60">
                                 {t('treffen.delete')}
                             </button>
                         </div>

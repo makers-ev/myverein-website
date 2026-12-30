@@ -308,7 +308,7 @@ export default function InvitationContent() {
                     {preview.emailMatches ? (
                         <>
                             <p className="mb-4 text-xs text-muted-foreground">{t('verein.invite.accept.hint', { email: accountEmail })}</p>
-                            <button type="button" onClick={() => void accept()} disabled={accepting} className={buttonClass}>
+                            <button data-write type="button" onClick={() => void accept()} disabled={accepting} className={buttonClass}>
                                 {t('verein.invite.accept')}
                             </button>
                         </>
@@ -336,7 +336,7 @@ export default function InvitationContent() {
                                 </div>
                             )}
                             {acceptError.retry && (
-                                <button type="button" onClick={() => void accept()} disabled={accepting} className={secondaryClass}>
+                                <button data-write type="button" onClick={() => void accept()} disabled={accepting} className={secondaryClass}>
                                     {t('verein.invite.retryAccept')}
                                 </button>
                             )}

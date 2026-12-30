@@ -178,7 +178,7 @@ export default function ClubMailTemplatePanel({ clubId }: { clubId: string }) {
                             </option>
                         ))}
                     </select>
-                    <button type="button" onClick={() => void showPreview()} disabled={problems.length > 0 || preview?.state === 'loading'} className={secondaryButtonClass}>
+                    <button data-write type="button" onClick={() => void showPreview()} disabled={problems.length > 0 || preview?.state === 'loading'} className={secondaryButtonClass}>
                         {t('verein.mail.preview.show')}
                     </button>
                 </div>

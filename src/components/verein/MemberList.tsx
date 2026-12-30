@@ -348,7 +348,7 @@ export default function MemberList({
                     />
                 </div>
                 {canWrite && (
-                    <button type="button" onClick={() => setImporting(true)} className={`${secondaryButtonClass} inline-flex items-center gap-1.5 !px-3 !py-2`}>
+                    <button data-write type="button" onClick={() => setImporting(true)} className={`${secondaryButtonClass} inline-flex items-center gap-1.5 !px-3 !py-2`}>
                         <Upload className="h-4 w-4" aria-hidden="true" />
                         {t('verein.import.open')}
                     </button>
@@ -376,7 +376,7 @@ export default function MemberList({
                 </div>
                 <MemberListReportAction clubId={clubId} departments={departments} canSensitive={canSensitive} />
                 {canWrite && (
-                    <button type="button" onClick={() => setCreating(true)} className={`${primaryButtonClass} inline-flex items-center gap-1.5`}>
+                    <button data-write type="button" onClick={() => setCreating(true)} className={`${primaryButtonClass} inline-flex items-center gap-1.5`}>
                         <UserPlus className="h-4 w-4" aria-hidden="true" />
                         {t('verein.members.create')}
                     </button>
@@ -491,7 +491,7 @@ export default function MemberList({
                         </button>
                     ) : (
                         canWrite && (
-                            <button type="button" onClick={() => setCreating(true)} className={`${primaryButtonClass} mt-3`}>
+                            <button data-write type="button" onClick={() => setCreating(true)} className={`${primaryButtonClass} mt-3`}>
                                 {t('verein.members.create')}
                             </button>
                         )
@@ -580,6 +580,7 @@ export default function MemberList({
                                             {canWrite && (
                                                 <td className="px-3 py-3 text-right">
                                                     <button
+                                                        data-write
                                                         type="button"
                                                         onClick={() => setEditing(m)}
                                                         className="rounded-lg p-1 text-muted-foreground hover:bg-muted hover:text-foreground"

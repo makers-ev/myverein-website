@@ -261,6 +261,7 @@ export default function AttendancePanel({ clubId, event }: Props) {
                             <div role="group" aria-label={t('attendance.row.label', { name: e.displayName })} className="inline-flex overflow-hidden rounded-lg border border-control">
                                 {ATTENDANCE_STATUSES.map((s) => (
                                     <button
+                                        data-write
                                         key={s}
                                         type="button"
                                         aria-pressed={e.status === s}
@@ -337,6 +338,7 @@ export default function AttendancePanel({ clubId, event }: Props) {
                                     <li key={s.clubMemberId} className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-xs text-foreground">
                                         {s.displayName}
                                         <button
+                                            data-write
                                             type="button"
                                             disabled={!canEdit}
                                             aria-label={t('attendance.supervisors.remove', { name: s.displayName })}
@@ -365,6 +367,7 @@ export default function AttendancePanel({ clubId, event }: Props) {
                                     </select>
                                 </div>
                                 <button
+                                    data-write
                                     type="button"
                                     disabled={!canEdit || !supervisorPick}
                                     onClick={() => {
@@ -421,7 +424,7 @@ export default function AttendancePanel({ clubId, event }: Props) {
                         <button type="button" onClick={() => setClosing(false)} className={secondaryBtn}>
                             {t('kalender.cancel')}
                         </button>
-                        <button type="button" onClick={() => void closeList()} className={primaryBtn}>
+                        <button data-write type="button" onClick={() => void closeList()} className={primaryBtn}>
                             {t('attendance.close.confirm')}
                         </button>
                     </div>

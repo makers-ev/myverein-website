@@ -39,7 +39,7 @@ export default function OwnErasureRequest({ clubId }: { clubId: string }) {
     }, [load]);
 
     async function request() {
-        const ok = await confirm({ title: t('privacy.own.erasure.confirm.title'), body: t('privacy.own.erasure.confirm.body'), confirmLabel: t('privacy.own.erasure.confirm.action'), danger: true });
+        const ok = await confirm({ title: t('privacy.own.erasure.confirm.title'), body: t('privacy.own.erasure.confirm.body'), confirmLabel: t('privacy.own.erasure.confirm.action'), nonWrite: true, danger: true });
         if (!ok) return;
         setBusy(true);
         setError(null);
@@ -66,7 +66,7 @@ export default function OwnErasureRequest({ clubId }: { clubId: string }) {
     const openErasure = requests.find((r) => r.kind === 'erasure' && isOpenRequest(r));
 
     return (
-        <div className="space-y-3">
+        <div data-readonly-exempt="" className="space-y-3">
             <p className="text-sm text-muted-foreground">{t('privacy.own.erasure.intro')}</p>
             {openErasure ? (
                 <p role="status" className="text-sm text-foreground">

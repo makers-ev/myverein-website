@@ -106,7 +106,7 @@ export default function RequestAcknowledgementDialog({
                         {t(result ? 'docs.gen.close' : 'docs.common.cancel')}
                     </button>
                     {!result && (
-                        <button type="button" className={primaryButtonClass} disabled={busy || !valid} onClick={() => void submit()}>
+                        <button data-write type="button" className={primaryButtonClass} disabled={busy || !valid} onClick={() => void submit()}>
                             {t('docs.ack.request.submit')}
                         </button>
                     )}
@@ -142,7 +142,7 @@ export default function RequestAcknowledgementDialog({
                                             <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
                                                 {departments.map((d) => (
                                                     <label key={d.id} className="flex items-center gap-2 text-sm text-foreground">
-                                                        <input type="checkbox" checked={departmentIds.includes(d.id)} onChange={(e) => setDepartmentIds((l) => toggle(l, d.id, e.target.checked))} />
+                                                        <input data-write type="checkbox" checked={departmentIds.includes(d.id)} onChange={(e) => setDepartmentIds((l) => toggle(l, d.id, e.target.checked))} />
                                                         {d.name}
                                                     </label>
                                                 ))}
@@ -155,7 +155,7 @@ export default function RequestAcknowledgementDialog({
                                             <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
                                                 {categories.map((c) => (
                                                     <label key={c.key} className="flex items-center gap-2 text-sm text-foreground">
-                                                        <input type="checkbox" checked={categoryKeys.includes(c.key)} onChange={(e) => setCategoryKeys((l) => toggle(l, c.key, e.target.checked))} />
+                                                        <input data-write type="checkbox" checked={categoryKeys.includes(c.key)} onChange={(e) => setCategoryKeys((l) => toggle(l, c.key, e.target.checked))} />
                                                         {c.name}
                                                     </label>
                                                 ))}

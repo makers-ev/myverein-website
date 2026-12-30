@@ -72,7 +72,7 @@ export default function OccupancyTab({ clubId, locations, canWrite }: { clubId: 
                         <ChevronRight className="h-4 w-4" aria-hidden />
                     </button>
                     {canWrite && data?.bookable && (
-                        <button type="button" onClick={() => setBooking({})} className={primaryButtonClass}>
+                        <button data-write type="button" onClick={() => setBooking({})} className={primaryButtonClass}>
                             <Plus className="h-4 w-4" aria-hidden />
                             {t('occupancy.book')}
                         </button>
@@ -120,7 +120,7 @@ export default function OccupancyTab({ clubId, locations, canWrite }: { clubId: 
                                         const style = { top: `${b.top}%`, height: `${b.height}%` };
                                         const title = `${label} (${t(`occupancy.kind.${it.type}`)})`;
                                         return editable ? (
-                                            <button key={`${it.id}-${d.getDate()}`} type="button" style={style} className={cls} title={title} onClick={() => setBooking({ item: it })}>
+                                            <button data-write key={`${it.id}-${d.getDate()}`} type="button" style={style} className={cls} title={title} onClick={() => setBooking({ item: it })}>
                                                 {label}
                                             </button>
                                         ) : (
@@ -224,7 +224,7 @@ function BookingModal({ clubId, locationId, item, week, onClose, onSaved }: { cl
                 <div className="flex justify-between gap-2">
                     <div>
                         {item && (
-                            <button type="button" onClick={() => void remove()} className="rounded-lg border border-destructive/40 px-4 py-2 text-sm font-medium text-destructive hover:bg-destructive-soft">
+                            <button data-write type="button" onClick={() => void remove()} className="rounded-lg border border-destructive/40 px-4 py-2 text-sm font-medium text-destructive hover:bg-destructive-soft">
                                 {t('occupancy.booking.delete')}
                             </button>
                         )}

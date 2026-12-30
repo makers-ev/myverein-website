@@ -116,7 +116,7 @@ function VoteFlow({ clubId, ballot, forClubMemberId, forName, locked, onVoted, o
                 <Notice>{t(ballot.secret ? 'assembly.vote.explain.secret' : 'assembly.vote.explain.open')}</Notice>
                 <p className="text-sm text-muted-foreground">{t('assembly.vote.final')}</p>
                 <div className="flex flex-wrap gap-2">
-                    <button type="button" disabled={busy} onClick={() => void submit()} className={`${primaryBtn} min-h-12 !px-6 !text-base`}>
+                    <button data-write type="button" disabled={busy} onClick={() => void submit()} className={`${primaryBtn} min-h-12 !px-6 !text-base`}>
                         {t('assembly.vote.submit')}
                     </button>
                     <button

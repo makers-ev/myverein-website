@@ -185,7 +185,7 @@ export default function DocumentArchive({ clubId, gate, departments, initial }: 
                         </button>
                     )}
                     {trash && gate.manage && (
-                        <button type="button" onClick={() => void emptyTrash()} className={`${secondaryButtonClass} text-destructive`}>
+                        <button data-write type="button" onClick={() => void emptyTrash()} className={`${secondaryButtonClass} text-destructive`}>
                             {t('docs.archive.emptyTrash')}
                         </button>
                     )}
@@ -221,7 +221,7 @@ export default function DocumentArchive({ clubId, gate, departments, initial }: 
                                             {t('docs.archive.folder.rights')}
                                         </button>
                                     )}
-                                    <button type="button" className={`${secondaryButtonClass} text-destructive`} disabled={!!current.systemKey} onClick={() => void removeFolder(current)}>
+                                    <button data-write type="button" className={`${secondaryButtonClass} text-destructive`} disabled={!!current.systemKey} onClick={() => void removeFolder(current)}>
                                         <Trash2 className="h-4 w-4" aria-hidden="true" />
                                         {t('docs.archive.folder.delete')}
                                     </button>

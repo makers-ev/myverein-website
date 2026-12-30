@@ -315,7 +315,7 @@ export default function ComposePanel({
                     <button type="submit" disabled={busy !== null || problem !== null} className={`${primaryButtonClass} justify-center`}>
                         {busy === 'send' ? t('mitteilungen.action.sending') : t(schedule ? 'mitteilungen.action.schedule' : 'mitteilungen.action.send')}
                     </button>
-                    <button type="button" onClick={() => void saveDraft()} disabled={busy !== null || !title.trim() || !body.trim()} className={`${secondaryButtonClass} justify-center`}>
+                    <button data-write type="button" onClick={() => void saveDraft()} disabled={busy !== null || !title.trim() || !body.trim()} className={`${secondaryButtonClass} justify-center`}>
                         {t('mitteilungen.action.draft')}
                     </button>
                 </div>

@@ -301,7 +301,7 @@ function ItemList({
                     />
                 </div>
                 {canWrite && (
-                    <button onClick={() => setShowCreate(true)} className={`${primaryButtonClass} justify-center`}>
+                    <button data-write onClick={() => setShowCreate(true)} className={`${primaryButtonClass} justify-center`}>
                         <Plus className="h-4 w-4" />
                         {t('standorte.items.new')}
                     </button>
@@ -441,6 +441,7 @@ function LoansSection({
             action={
                 borrowAllowed && (
                     <button
+                        data-write
                         type="button"
                         disabled={busy}
                         onClick={() => void act(() => apiFetch(`/inventory-items/${itemId}/loans?clubId=${clubId}`, { method: 'POST', body: {} }))}
@@ -501,6 +502,7 @@ function LoansSection({
                                         )}
                                         {canReturn(loan, ownMemberId, canManage) && (
                                             <button
+                                                data-write
                                                 type="button"
                                                 disabled={busy}
                                                 onClick={() => void act(() => apiFetch(`/inventory-items/${itemId}/loans/${loan.id}?clubId=${clubId}`, { method: 'PATCH' }))}
@@ -598,6 +600,7 @@ function DamageReportsSection({ itemId, clubId, canWrite, t }: { itemId: string;
                                         const active = report.status === status;
                                         return (
                                             <button
+                                                data-write
                                                 key={status}
                                                 role="radio"
                                                 aria-checked={active}
@@ -691,11 +694,11 @@ function ItemDetail({
                     </div>
                     {canWrite && (
                         <div className="flex gap-2">
-                            <button onClick={() => setEditing(true)} className={secondaryButtonClass}>
+                            <button data-write onClick={() => setEditing(true)} className={secondaryButtonClass}>
                                 <Pencil className="h-4 w-4" />
                                 {t('standorte.items.edit')}
                             </button>
-                            <button onClick={() => setDeleting(true)} className={`${secondaryButtonClass} text-destructive hover:bg-destructive-soft`}>
+                            <button data-write onClick={() => setDeleting(true)} className={`${secondaryButtonClass} text-destructive hover:bg-destructive-soft`}>
                                 <Trash2 className="h-4 w-4" />
                                 {t('standorte.items.delete')}
                             </button>

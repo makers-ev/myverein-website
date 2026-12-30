@@ -183,7 +183,7 @@ export default function DpaPanel({ clubId, onAccepted }: { clubId: string; onAcc
                                             <input type="checkbox" checked={authorized} onChange={(e) => setAuthorized(e.target.checked)} className="mt-1" />
                                             {t('privacy.dpa.accept.authorized')}
                                         </label>
-                                        <button type="button" disabled={busy || !signerOk || !authorized} onClick={() => void accept()} className={primaryButtonClass}>
+                                        <button data-write type="button" disabled={busy || !signerOk || !authorized} onClick={() => void accept()} className={primaryButtonClass}>
                                             {t('privacy.dpa.accept.action', { version: v.version })}
                                         </button>
                                     </>

@@ -207,16 +207,16 @@ export default function ApplicationReviewDialog({
                     <button type="button" onClick={() => setRejecting(false)} disabled={busy} className={secondaryButtonClass}>
                         {t('forms.review.reject.back')}
                     </button>
-                    <button type="button" onClick={() => void decide('reject')} disabled={busy} className="rounded-lg bg-destructive-fill px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
+                    <button data-write type="button" onClick={() => void decide('reject')} disabled={busy} className="rounded-lg bg-destructive-fill px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
                         {busy ? t('forms.review.working') : t('forms.review.reject.confirm')}
                     </button>
                 </div>
             ) : (
                 <div className="flex flex-wrap items-center justify-end gap-2">
-                    <button type="button" onClick={() => setRejecting(true)} disabled={busy} className={secondaryButtonClass}>
+                    <button data-write type="button" onClick={() => setRejecting(true)} disabled={busy} className={secondaryButtonClass}>
                         {t('verein.applications.reject')}
                     </button>
-                    <button type="button" onClick={() => void decide('approve')} disabled={busy} className={primaryButtonClass}>
+                    <button data-write type="button" onClick={() => void decide('approve')} disabled={busy} className={primaryButtonClass}>
                         {busy ? t('forms.review.working') : t('verein.applications.approve')}
                     </button>
                 </div>

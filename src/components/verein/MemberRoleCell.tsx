@@ -113,6 +113,7 @@ export default function MemberRoleCell({
                         ))}
                     </select>
                     <button
+                        data-write
                         onClick={() => void handleAdd()}
                         disabled={submitting}
                         className="rounded-md bg-primary px-2 py-1 text-xs font-semibold text-primary-foreground disabled:opacity-50"
@@ -125,7 +126,7 @@ export default function MemberRoleCell({
                 </div>
             ) : (
                 availableRoles.length > 0 && (
-                    <button onClick={() => setAdding(true)} className="mt-1.5 text-xs font-medium text-primary-text hover:underline">
+                    <button data-write onClick={() => setAdding(true)} className="mt-1.5 text-xs font-medium text-primary-text hover:underline">
                         {t('verein.roles.add')}
                     </button>
                 )

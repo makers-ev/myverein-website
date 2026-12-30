@@ -94,7 +94,7 @@ export default function CustomFieldsPanel({ clubId, permissions }: { clubId: str
                         <LayoutGrid className="h-4 w-4" aria-hidden="true" />
                         {t('forms.mod.open')}
                     </button>
-                    <button type="button" disabled={(defs?.length ?? 0) >= MAX_CUSTOM_FIELDS} onClick={() => setCreating(true)} className={`${primaryButtonClass} inline-flex items-center gap-1.5`}>
+                    <button data-write type="button" disabled={(defs?.length ?? 0) >= MAX_CUSTOM_FIELDS} onClick={() => setCreating(true)} className={`${primaryButtonClass} inline-flex items-center gap-1.5`}>
                         <Plus className="h-4 w-4" aria-hidden="true" />
                         {t('forms.cf.create')}
                     </button>
@@ -146,16 +146,17 @@ export default function CustomFieldsPanel({ clubId, permissions }: { clubId: str
                                         </div>
                                         <div className="flex items-center gap-1">
                                             {d.archived ? (
-                                                <button type="button" disabled={busyId === d.id} onClick={() => void unarchive(d)} className={`${secondaryButtonClass} inline-flex items-center gap-1.5`}>
+                                                <button data-write type="button" disabled={busyId === d.id} onClick={() => void unarchive(d)} className={`${secondaryButtonClass} inline-flex items-center gap-1.5`}>
                                                     <ArchiveRestore className="h-4 w-4" aria-hidden="true" />
                                                     {t('forms.cf.unarchive')}
                                                 </button>
                                             ) : (
                                                 <>
-                                                    <button type="button" onClick={() => setEditing(d)} aria-label={t('forms.cf.editNamed', { label: labelOf(d) })} className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground">
+                                                    <button data-write type="button" onClick={() => setEditing(d)} aria-label={t('forms.cf.editNamed', { label: labelOf(d) })} className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground">
                                                         <Pencil className="h-4 w-4" aria-hidden="true" />
                                                     </button>
                                                     <button
+                                                        data-write
                                                         type="button"
                                                         onClick={() => setRemoving(d)}
                                                         disabled={d.valueCount === null}
@@ -238,7 +239,7 @@ function RemoveDialog({ clubId, definition, onClose, onDone }: { clubId: string;
                     <button type="button" onClick={onClose} disabled={busy} className={secondaryButtonClass}>
                         {t('forms.editor.publish.cancel')}
                     </button>
-                    <button type="button" onClick={() => void remove()} disabled={busy} className="rounded-lg bg-destructive-fill px-4 py-2 text-sm font-semibold text-destructive-foreground disabled:opacity-50">
+                    <button data-write type="button" onClick={() => void remove()} disabled={busy} className="rounded-lg bg-destructive-fill px-4 py-2 text-sm font-semibold text-destructive-foreground disabled:opacity-50">
                         {hasValues ? t('forms.cf.remove.confirmArchive') : t('forms.cf.remove.confirmDelete')}
                     </button>
                 </div>

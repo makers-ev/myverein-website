@@ -116,7 +116,7 @@ export default function MemberCustomFields({ clubId, target, title, showSensitiv
     useEffect(() => () => onDirtyChangeRef.current?.(false), []);
     // Reload / close / Back with unsaved custom field edits asks first (tab switches are guarded by the page via onDirtyChange); a page that
     // hosts several sections passes `disableGuard` and guards the combined state itself.
-    useUnsavedGuard(dirty && !disableGuard, () => confirm({ title: t('forms.editor.leave.title'), body: t('forms.cf.values.leaveConfirm'), confirmLabel: t('forms.editor.leave.confirm'), danger: true }));
+    useUnsavedGuard(dirty && !disableGuard, () => confirm({ title: t('forms.editor.leave.title'), body: t('forms.cf.values.leaveConfirm'), confirmLabel: t('forms.editor.leave.confirm'), nonWrite: true, danger: true }));
 
     if (state === 'loading') return <LoadingText />;
     if (state === 'hidden') return null;
@@ -233,7 +233,7 @@ export default function MemberCustomFields({ clubId, target, title, showSensitiv
                         }}
                     />
                     <div className="flex flex-wrap items-center gap-3">
-                        <button type="button" onClick={() => void save()} disabled={busy || !dirty} className={primaryButtonClass}>
+                        <button data-write type="button" onClick={() => void save()} disabled={busy || !dirty} className={primaryButtonClass}>
                             {t('forms.cf.values.save')}
                         </button>
                         {status && (

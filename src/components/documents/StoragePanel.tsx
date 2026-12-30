@@ -76,7 +76,7 @@ export default function StoragePanel({ clubId, canEmptyTrash }: { clubId: string
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
                 <span>{t('docs.storage.trash', { size: formatBytes(data.trashBytes, language) })}</span>
                 {canEmptyTrash && (
-                    <button type="button" className={secondaryButtonClass} disabled={data.trashBytes === 0} onClick={() => void emptyTrash()}>
+                    <button data-write type="button" className={secondaryButtonClass} disabled={data.trashBytes === 0} onClick={() => void emptyTrash()}>
                         {t('docs.archive.emptyTrash')}
                     </button>
                 )}

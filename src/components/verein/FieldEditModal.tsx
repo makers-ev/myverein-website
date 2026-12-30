@@ -215,7 +215,7 @@ export default function FieldEditModal({
     }
 
     async function requestClose() {
-        if (dirty && !(await confirm({ title: t('forms.confirm.discard.title'), body: t('forms.editor.field.discard'), confirmLabel: t('forms.confirm.discard.confirm'), danger: true }))) return;
+        if (dirty && !(await confirm({ title: t('forms.confirm.discard.title'), body: t('forms.editor.field.discard'), confirmLabel: t('forms.confirm.discard.confirm'), nonWrite: true, danger: true }))) return;
         onClose();
     }
 

@@ -141,7 +141,7 @@ function CategoryFormModal({
                     <button type="button" onClick={requestClose} disabled={saving} className={secondaryButtonClass}>
                         {t('verein.roles.add.cancel')}
                     </button>
-                    <button type="button" onClick={() => void save()} disabled={saving} className={primaryButtonClass}>
+                    <button data-write type="button" onClick={() => void save()} disabled={saving} className={primaryButtonClass}>
                         {category ? t('verein.profil.save') : t('verein.departments.new.submit')}
                     </button>
                 </div>
@@ -307,6 +307,7 @@ function ArchiveModal({
                         {t('verein.roles.add.cancel')}
                     </button>
                     <button
+                        data-write
                         type="button"
                         onClick={() => void archive()}
                         disabled={busy}
@@ -389,7 +390,7 @@ export default function CategoriesPanel({ clubId, onChanged }: { clubId: string;
                     </div>
                     <p className="mt-1 max-w-xl text-xs text-muted-foreground">{t('verein.categories.hint')}</p>
                 </div>
-                <button type="button" onClick={() => setCreating(true)} className={`${primaryButtonClass} inline-flex items-center gap-1.5`}>
+                <button data-write type="button" onClick={() => setCreating(true)} className={`${primaryButtonClass} inline-flex items-center gap-1.5`}>
                     <Plus className="h-4 w-4" aria-hidden="true" />
                     {t('verein.categories.create')}
                 </button>
@@ -442,6 +443,7 @@ export default function CategoriesPanel({ clubId, onChanged }: { clubId: string;
                                         {!c.archived && (
                                             <div className="flex items-center gap-1">
                                                 <button
+                                                    data-write
                                                     type="button"
                                                     onClick={() => setEditing(c)}
                                                     className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -455,6 +457,7 @@ export default function CategoriesPanel({ clubId, onChanged }: { clubId: string;
                                                     </span>
                                                 ) : (
                                                     <button
+                                                        data-write
                                                         type="button"
                                                         onClick={() => setArchiving(c)}
                                                         className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-destructive"

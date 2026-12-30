@@ -59,7 +59,7 @@ function InviteDialog({ clubId, sponsors, onClose, onDone }: { clubId: string; s
 
     async function requestClose() {
         if (busy) return;
-        if (hasInput && !(await confirm({ title: t('forms.confirm.discard.title'), body: t('forms.editor.discardChanges.body'), confirmLabel: t('forms.confirm.discard.confirm'), danger: true }))) return;
+        if (hasInput && !(await confirm({ title: t('forms.confirm.discard.title'), body: t('forms.editor.discardChanges.body'), confirmLabel: t('forms.confirm.discard.confirm'), nonWrite: true, danger: true }))) return;
         onClose();
     }
 
@@ -87,7 +87,7 @@ function InviteDialog({ clubId, sponsors, onClose, onDone }: { clubId: string; s
                         <button type="button" onClick={() => void requestClose()} disabled={busy} className={secondaryButtonClass}>
                             {t('ext.cancel')}
                         </button>
-                        <button type="button" onClick={() => void send()} disabled={busy || !!problem} className={primaryButtonClass}>
+                        <button data-write type="button" onClick={() => void send()} disabled={busy || !!problem} className={primaryButtonClass}>
                             {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                             {t('ext.invite.send')}
                         </button>
@@ -183,7 +183,7 @@ function AssignmentDialog({ clubId, account, assignment, locations, onClose, onD
 
     async function requestClose() {
         if (busy) return;
-        if (hasInput && !(await confirm({ title: t('forms.confirm.discard.title'), body: t('forms.editor.discardChanges.body'), confirmLabel: t('forms.confirm.discard.confirm'), danger: true }))) return;
+        if (hasInput && !(await confirm({ title: t('forms.confirm.discard.title'), body: t('forms.editor.discardChanges.body'), confirmLabel: t('forms.confirm.discard.confirm'), nonWrite: true, danger: true }))) return;
         onClose();
     }
 
@@ -224,7 +224,7 @@ function AssignmentDialog({ clubId, account, assignment, locations, onClose, onD
                     <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             {assignment && (
-                                <button type="button" onClick={() => void remove()} disabled={busy} className={`${UI_BTN_DANGER_OUTLINE} gap-1.5`}>
+                                <button data-write type="button" onClick={() => void remove()} disabled={busy} className={`${UI_BTN_DANGER_OUTLINE} gap-1.5`}>
                                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                                     {t('ext.assign.delete')}
                                 </button>
@@ -234,7 +234,7 @@ function AssignmentDialog({ clubId, account, assignment, locations, onClose, onD
                             <button type="button" onClick={() => void requestClose()} disabled={busy} className={secondaryButtonClass}>
                                 {t('ext.cancel')}
                             </button>
-                            <button type="button" onClick={() => void save()} disabled={busy || !!problem || (!!assignment && !hasInput)} className={primaryButtonClass}>
+                            <button data-write type="button" onClick={() => void save()} disabled={busy || !!problem || (!!assignment && !hasInput)} className={primaryButtonClass}>
                                 {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                                 {t('ext.assign.save')}
                             </button>
@@ -398,7 +398,7 @@ export default function ExternalAccessPanel({ clubId }: { clubId: string }) {
                     <h2 className="text-xl font-bold text-primary-soft-foreground">{t('ext.title')}</h2>
                     <p className="mt-1 text-sm text-primary-soft-foreground">{t('ext.intro')}</p>
                 </div>
-                <button type="button" onClick={() => setInviting(true)} className={primaryButtonClass}>
+                <button data-write type="button" onClick={() => setInviting(true)} className={primaryButtonClass}>
                     <Plus className="h-4 w-4" aria-hidden="true" />
                     {t('ext.invite.open')}
                 </button>
@@ -428,7 +428,7 @@ export default function ExternalAccessPanel({ clubId }: { clubId: string }) {
                     title={t('ext.empty.title')}
                     hint={t('ext.empty.hint')}
                     action={
-                        <button type="button" onClick={() => setInviting(true)} className={primaryButtonClass}>
+                        <button data-write type="button" onClick={() => setInviting(true)} className={primaryButtonClass}>
                             <Plus className="h-4 w-4" aria-hidden="true" />
                             {t('ext.invite.open')}
                         </button>
@@ -456,18 +456,18 @@ export default function ExternalAccessPanel({ clubId }: { clubId: string }) {
                                         </div>
                                         <div className="flex flex-wrap gap-2">
                                             {row.kind === 'invite' && canResend(row.invite) && (
-                                                <button type="button" disabled={busy} onClick={() => void resend(row.invite)} className={`${secondaryButtonClass} gap-1.5`}>
+                                                <button data-write type="button" disabled={busy} onClick={() => void resend(row.invite)} className={`${secondaryButtonClass} gap-1.5`}>
                                                     <Mail className="h-4 w-4" aria-hidden="true" />
                                                     {t('ext.resend')}
                                                 </button>
                                             )}
                                             {row.kind === 'invite' && canRevoke(row.invite) && (
-                                                <button type="button" disabled={busy} onClick={() => void revoke(row.invite)} className={secondaryButtonClass}>
+                                                <button data-write type="button" disabled={busy} onClick={() => void revoke(row.invite)} className={secondaryButtonClass}>
                                                     {t('ext.revoke')}
                                                 </button>
                                             )}
                                             {row.kind === 'account' && row.account.roleTypes[0] === row.role && (
-                                                <button type="button" disabled={busy} onClick={() => void removeAccess(row.account)} className={`${UI_BTN_DANGER_OUTLINE} gap-1.5`}>
+                                                <button data-write type="button" disabled={busy} onClick={() => void removeAccess(row.account)} className={`${UI_BTN_DANGER_OUTLINE} gap-1.5`}>
                                                     <KeyRound className="h-4 w-4" aria-hidden="true" />
                                                     {t('ext.remove')}
                                                 </button>
@@ -482,7 +482,7 @@ export default function ExternalAccessPanel({ clubId }: { clubId: string }) {
                                                     <CalendarClock className="h-4 w-4" aria-hidden="true" />
                                                     {t('ext.assign.heading')}
                                                 </h5>
-                                                <button type="button" onClick={() => setAssigning({ account: row.account, assignment: null })} className={`${secondaryButtonClass} gap-1.5`}>
+                                                <button data-write type="button" onClick={() => setAssigning({ account: row.account, assignment: null })} className={`${secondaryButtonClass} gap-1.5`}>
                                                     <Plus className="h-4 w-4" aria-hidden="true" />
                                                     {t('ext.assign.add')}
                                                 </button>
@@ -494,7 +494,7 @@ export default function ExternalAccessPanel({ clubId }: { clubId: string }) {
                                                 <ul className="mt-2 space-y-2">
                                                     {row.account.assignments.map((a) => (
                                                         <li key={a.id}>
-                                                            <button type="button" onClick={() => setAssigning({ account: row.account, assignment: a })} className="flex min-h-11 w-full flex-wrap items-center justify-between gap-2 rounded-xl bg-muted/50 px-3 py-2 text-left text-sm hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-text">
+                                                            <button data-write type="button" onClick={() => setAssigning({ account: row.account, assignment: a })} className="flex min-h-11 w-full flex-wrap items-center justify-between gap-2 rounded-xl bg-muted/50 px-3 py-2 text-left text-sm hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-text">
                                                                 <span className="min-w-0">
                                                                     <span className="block font-medium text-foreground">{a.title}</span>
                                                                     <span className="block text-xs text-muted-foreground">

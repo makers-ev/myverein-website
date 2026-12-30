@@ -232,16 +232,16 @@ export default function ClubLinksCard({ clubId, canWrite }: { clubId: string; ca
                             )}
                             {canWrite && (
                                 <div className="flex shrink-0 items-center gap-0.5">
-                                    <button type="button" disabled={busy || index === 0} onClick={() => void move(index, -1)} className={`${iconButtonClass} disabled:opacity-40`} aria-label={t('clubLinks.moveUp')} title={t('clubLinks.moveUp')}>
+                                    <button data-write type="button" disabled={busy || index === 0} onClick={() => void move(index, -1)} className={`${iconButtonClass} disabled:opacity-40`} aria-label={t('clubLinks.moveUp')} title={t('clubLinks.moveUp')}>
                                         <ArrowUp className="h-4 w-4" />
                                     </button>
-                                    <button type="button" disabled={busy || index === links.length - 1} onClick={() => void move(index, 1)} className={`${iconButtonClass} disabled:opacity-40`} aria-label={t('clubLinks.moveDown')} title={t('clubLinks.moveDown')}>
+                                    <button data-write type="button" disabled={busy || index === links.length - 1} onClick={() => void move(index, 1)} className={`${iconButtonClass} disabled:opacity-40`} aria-label={t('clubLinks.moveDown')} title={t('clubLinks.moveDown')}>
                                         <ArrowDown className="h-4 w-4" />
                                     </button>
-                                    <button type="button" disabled={busy} onClick={() => setEditing(link)} className={iconButtonClass} aria-label={t('clubLinks.edit')} title={t('clubLinks.edit')}>
+                                    <button data-write type="button" disabled={busy} onClick={() => setEditing(link)} className={iconButtonClass} aria-label={t('clubLinks.edit')} title={t('clubLinks.edit')}>
                                         <Pencil className="h-4 w-4" />
                                     </button>
-                                    <button type="button" disabled={busy} onClick={() => void remove(link)} className={iconButtonClass} aria-label={t('clubLinks.delete')} title={t('clubLinks.delete')}>
+                                    <button data-write type="button" disabled={busy} onClick={() => void remove(link)} className={iconButtonClass} aria-label={t('clubLinks.delete')} title={t('clubLinks.delete')}>
                                         <Trash2 className="h-4 w-4" />
                                     </button>
                                 </div>

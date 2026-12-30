@@ -163,6 +163,7 @@ export default function ParticipantsPanel({ clubId, event, canManage }: Props) {
                                                 {t('participants.change', { name: p.displayName })}
                                             </label>
                                             <select
+                                                data-write
                                                 id={`pstatus-${p.id}`}
                                                 value=""
                                                 disabled={busyId === p.id}

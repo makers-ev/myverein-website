@@ -227,11 +227,11 @@ export default function RegistrationSettings({ clubId, event, info, onSaved }: P
                             )}
                             {!link && publicLinkActive && <p className="text-muted-foreground">{t('registration.link.active')}</p>}
                             <div className="flex flex-wrap gap-2">
-                                <button type="button" disabled={linkBusy} onClick={() => void createLink()} className={secondaryBtn}>
+                                <button data-write type="button" disabled={linkBusy} onClick={() => void createLink()} className={secondaryBtn}>
                                     {t(publicLinkActive ? 'registration.link.replace' : 'registration.link.create')}
                                 </button>
                                 {publicLinkActive && (
-                                    <button type="button" disabled={linkBusy} onClick={() => void revokeLink()} className="rounded-lg border border-destructive/40 px-4 py-2 text-sm font-medium text-destructive hover:bg-destructive-soft disabled:opacity-50">
+                                    <button data-write type="button" disabled={linkBusy} onClick={() => void revokeLink()} className="rounded-lg border border-destructive/40 px-4 py-2 text-sm font-medium text-destructive hover:bg-destructive-soft disabled:opacity-50">
                                         {t('registration.link.revoke')}
                                     </button>
                                 )}

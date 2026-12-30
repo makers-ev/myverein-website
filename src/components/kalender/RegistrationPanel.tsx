@@ -196,7 +196,7 @@ function RegistrationForm({ clubId, event, info, target, onChanged }: { clubId: 
                             {t(existing ? 'register.update' : who ? 'register.submit.for' : 'register.submit', { name: who ?? '' })}
                         </button>
                         {existing && (
-                            <button type="button" disabled={busy} onClick={() => void cancel()} className={secondaryBtn}>
+                            <button data-write type="button" disabled={busy} onClick={() => void cancel()} className={secondaryBtn}>
                                 {t('kalender.events.rsvp.cancel')}
                             </button>
                         )}
@@ -204,7 +204,7 @@ function RegistrationForm({ clubId, event, info, target, onChanged }: { clubId: 
                 </>
             )}
             {closed && existing && !cancelled && (
-                <button type="button" disabled={busy} onClick={() => void cancel()} className={secondaryBtn}>
+                <button data-write type="button" disabled={busy} onClick={() => void cancel()} className={secondaryBtn}>
                     {t('kalender.events.rsvp.cancel')}
                 </button>
             )}

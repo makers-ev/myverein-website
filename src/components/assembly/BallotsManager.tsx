@@ -222,17 +222,17 @@ export function BallotCard({ clubId, ballot, onChanged, onCheckIn }: { clubId: s
                             </button>
                         )}
                         {actions.close && (
-                            <button type="button" disabled={busy} onClick={() => void confirmThen('assembly.ballot.action.close', 'assembly.ballot.confirm.close', '/close')} className={primaryBtn}>
+                            <button data-write type="button" disabled={busy} onClick={() => void confirmThen('assembly.ballot.action.close', 'assembly.ballot.confirm.close', '/close')} className={primaryBtn}>
                                 {t('assembly.ballot.action.close')}
                             </button>
                         )}
                         {actions.count && (
-                            <button type="button" disabled={busy} onClick={() => void act('/count', {})} className={primaryBtn}>
+                            <button data-write type="button" disabled={busy} onClick={() => void act('/count', {})} className={primaryBtn}>
                                 {t('assembly.ballot.action.count')}
                             </button>
                         )}
                         {actions.finalize && (
-                            <button type="button" disabled={busy} onClick={() => void confirmThen('assembly.ballot.action.finalize', 'assembly.ballot.confirm.finalize', '/finalize')} className={primaryBtn}>
+                            <button data-write type="button" disabled={busy} onClick={() => void confirmThen('assembly.ballot.action.finalize', 'assembly.ballot.confirm.finalize', '/finalize')} className={primaryBtn}>
                                 {t('assembly.ballot.action.finalize')}
                             </button>
                         )}
@@ -242,12 +242,12 @@ export function BallotCard({ clubId, ballot, onChanged, onCheckIn }: { clubId: s
                             </button>
                         )}
                         {actions.cancel && (
-                            <button type="button" disabled={busy} onClick={() => void confirmThen('assembly.ballot.action.cancel', 'assembly.ballot.confirm.cancel', '/cancel', true)} className={dangerBtn}>
+                            <button data-write type="button" disabled={busy} onClick={() => void confirmThen('assembly.ballot.action.cancel', 'assembly.ballot.confirm.cancel', '/cancel', true)} className={dangerBtn}>
                                 {t('assembly.ballot.action.cancel')}
                             </button>
                         )}
                         {actions.remove && (
-                            <button type="button" disabled={busy} onClick={() => void confirmThen('assembly.ballot.action.delete', 'assembly.ballot.confirm.delete', '', true, 'DELETE')} className={dangerBtn}>
+                            <button data-write type="button" disabled={busy} onClick={() => void confirmThen('assembly.ballot.action.delete', 'assembly.ballot.confirm.delete', '', true, 'DELETE')} className={dangerBtn}>
                                 {t('assembly.ballot.action.delete')}
                             </button>
                         )}
@@ -279,7 +279,7 @@ export function BallotCard({ clubId, ballot, onChanged, onCheckIn }: { clubId: s
                         <button type="button" onClick={() => setOpenDialog(false)} className={secondaryBtn}>
                             {t('treffen.cancel')}
                         </button>
-                        <button type="button" disabled={busy || windowIssue !== null || (circular && !fromDatetimeLocal(closesAt))} onClick={() => void doOpen()} className={primaryBtn}>
+                        <button data-write type="button" disabled={busy || windowIssue !== null || (circular && !fromDatetimeLocal(closesAt))} onClick={() => void doOpen()} className={primaryBtn}>
                             {t('assembly.ballot.action.open')}
                         </button>
                     </div>

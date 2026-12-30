@@ -70,6 +70,7 @@ export default function FieldVisibility({ clubId, clubMemberId }: { clubId: stri
                             {t(`privacy.visibility.field.${field}`)}
                         </label>
                         <select
+                            data-write
                             id={`vis-${field}`}
                             value={levels[field]}
                             disabled={saving === field}

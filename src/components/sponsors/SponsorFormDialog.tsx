@@ -111,7 +111,7 @@ export default function SponsorFormDialog({
     const hasInput = !readOnly && (isEdit ? dirty : JSON.stringify(form) !== JSON.stringify(original) || logoFile !== null);
     async function requestClose() {
         if (busy) return;
-        if (hasInput && !(await confirm({ title: t('forms.confirm.discard.title'), body: t('forms.editor.discardChanges.body'), confirmLabel: t('forms.confirm.discard.confirm'), danger: true }))) return;
+        if (hasInput && !(await confirm({ title: t('forms.confirm.discard.title'), body: t('forms.editor.discardChanges.body'), confirmLabel: t('forms.confirm.discard.confirm'), nonWrite: true, danger: true }))) return;
         onClose();
     }
 
@@ -187,7 +187,7 @@ export default function SponsorFormDialog({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             {isEdit && canWrite && (
-                                <button type="button" onClick={() => void remove()} disabled={busy} className={`${UI_BTN_DANGER_OUTLINE} gap-1.5`}>
+                                <button data-write type="button" onClick={() => void remove()} disabled={busy} className={`${UI_BTN_DANGER_OUTLINE} gap-1.5`}>
                                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                                     {t('sponsors.form.delete')}
                                 </button>
@@ -198,7 +198,7 @@ export default function SponsorFormDialog({
                                 {t(readOnly ? 'sponsors.form.close' : 'sponsors.form.cancel')}
                             </button>
                             {canWrite && (
-                                <button type="button" onClick={() => void save()} disabled={busy || !!problem || !dirty} className={primaryButtonClass}>
+                                <button data-write type="button" onClick={() => void save()} disabled={busy || !!problem || !dirty} className={primaryButtonClass}>
                                     {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                                     {t(busy ? 'sponsors.form.saving' : isEdit ? 'sponsors.form.save' : 'sponsors.form.create')}
                                 </button>

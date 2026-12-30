@@ -180,7 +180,7 @@ export default function AssemblyCockpit({ clubId, meetingId, canManage }: { club
                 action={
                     canManage &&
                     !roll.frozen && (
-                        <button type="button" disabled={busy} onClick={() => void freeze()} className={`${secondaryBtn} inline-flex items-center gap-1.5`}>
+                        <button data-write type="button" disabled={busy} onClick={() => void freeze()} className={`${secondaryBtn} inline-flex items-center gap-1.5`}>
                             <Lock className="h-4 w-4" aria-hidden />
                             {t('assembly.roll.freeze')}
                         </button>
@@ -222,13 +222,13 @@ export default function AssemblyCockpit({ clubId, meetingId, canManage }: { club
                                                 </button>
                                             )}
                                             {present ? (
-                                                <button type="button" disabled={busy} aria-pressed onClick={() => void setPresent(e.clubMemberId, false)} className={`${bigBtn} inline-flex items-center gap-2 bg-success-soft text-success`}>
+                                                <button data-write type="button" disabled={busy} aria-pressed onClick={() => void setPresent(e.clubMemberId, false)} className={`${bigBtn} inline-flex items-center gap-2 bg-success-soft text-success`}>
                                                     <LogOut className="h-5 w-5" aria-hidden />
                                                     {t('assembly.checkin.leave')}
                                                     <span className="sr-only">{e.displayName}</span>
                                                 </button>
                                             ) : (
-                                                <button type="button" disabled={busy || gaveProxy} onClick={() => void setPresent(e.clubMemberId, true)} className={`${bigBtn} inline-flex items-center gap-2 bg-primary text-primary-foreground`}>
+                                                <button data-write type="button" disabled={busy || gaveProxy} onClick={() => void setPresent(e.clubMemberId, true)} className={`${bigBtn} inline-flex items-center gap-2 bg-primary text-primary-foreground`}>
                                                     <LogIn className="h-5 w-5" aria-hidden />
                                                     {t('assembly.checkin.arrive')}
                                                     <span className="sr-only">{e.displayName}</span>
@@ -253,7 +253,7 @@ export default function AssemblyCockpit({ clubId, meetingId, canManage }: { club
                                 <li key={p.id} className="flex items-center justify-between gap-2 rounded-lg border border-control bg-background px-3 py-2 text-sm text-foreground">
                                     <span>{t('assembly.proxy.line', { grantor: p.grantorName ?? '—', holder: p.holderName ?? '—' })}</span>
                                     {canManage && p.grantorClubMemberId && (
-                                        <button type="button" disabled={busy} onClick={() => void run(() => apiFetch(`/meetings/${meetingId}/proxies/${p.grantorClubMemberId}?clubId=${clubId}`, { method: 'DELETE' }))} className={`${dangerBtn} !px-3 !py-1.5`}>
+                                        <button data-write type="button" disabled={busy} onClick={() => void run(() => apiFetch(`/meetings/${meetingId}/proxies/${p.grantorClubMemberId}?clubId=${clubId}`, { method: 'DELETE' }))} className={`${dangerBtn} !px-3 !py-1.5`}>
                                             {t('assembly.proxy.revoke')}
                                         </button>
                                     )}
@@ -273,7 +273,7 @@ export default function AssemblyCockpit({ clubId, meetingId, canManage }: { club
                                 </div>
                             </div>
                             <div className="flex gap-2">
-                                <button type="button" disabled={busy || !grantor || !holder} onClick={() => void addProxy()} className={primaryBtn}>
+                                <button data-write type="button" disabled={busy || !grantor || !holder} onClick={() => void addProxy()} className={primaryBtn}>
                                     {t('assembly.proxy.add')}
                                 </button>
                                 {(grantor || holder) && (
@@ -307,7 +307,7 @@ export default function AssemblyCockpit({ clubId, meetingId, canManage }: { club
                             <input id="ov-reason" type="text" minLength={5} maxLength={500} value={overrideReason} onChange={(e) => setOverrideReason(e.target.value)} className={inputClass} />
                         </div>
                         <div className="flex gap-2">
-                            <button type="button" disabled={busy || overrideReason.trim().length < 5} onClick={() => void saveOverride()} className={primaryBtn}>
+                            <button data-write type="button" disabled={busy || overrideReason.trim().length < 5} onClick={() => void saveOverride()} className={primaryBtn}>
                                 {t('assembly.roll.override.save')}
                             </button>
                             <button type="button" onClick={() => setOverrideFor(null)} className={secondaryBtn}>

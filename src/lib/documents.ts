@@ -1,4 +1,4 @@
-import { ApiError } from './api-client';
+import { ApiError, clubReadOnlyError, isWriteLocked } from './api-client';
 import { backendUrl } from './auth-client';
 import { memberErrorKey } from './clubMembers';
 import { apiErrorFromBody, progressPercent } from './formUpload';
@@ -204,6 +204,7 @@ export function uploadWithProgress<T>(
 ): Promise<T> {
     return new Promise((resolve, reject) => {
         if (signal?.aborted) return reject(new Error('aborted'));
+        if (isWriteLocked()) return reject(clubReadOnlyError());
         const xhr = new XMLHttpRequest();
         const body = new FormData();
         for (const [k, v] of Object.entries(fields)) if (v !== undefined && v !== '') body.append(k, v);

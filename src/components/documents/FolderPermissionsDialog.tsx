@@ -194,7 +194,7 @@ export default function FolderPermissionsDialog({ clubId, folderId, folderName, 
                         <button type="button" className={secondaryButtonClass} onClick={onClose}>
                             {t('docs.perm.close')}
                         </button>
-                        <button type="button" className={primaryButtonClass} disabled={saving} onClick={() => void save()}>
+                        <button data-write type="button" className={primaryButtonClass} disabled={saving} onClick={() => void save()}>
                             {t('docs.common.save')}
                         </button>
                     </div>

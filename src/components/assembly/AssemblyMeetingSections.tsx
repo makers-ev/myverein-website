@@ -111,7 +111,7 @@ function MemberView({ clubId, meetingId, ownClubMemberId, status, mode, onlineUr
                         {given ? (
                             <div className="flex flex-wrap items-center justify-between gap-2">
                                 <p className="text-sm text-foreground">{t('assembly.member.proxy.given', { name: given.holderName ?? '—' })}</p>
-                                <button type="button" disabled={busy || !ownClubMemberId} onClick={() => void run(() => apiFetch(`/meetings/${meetingId}/proxies/${ownClubMemberId}?clubId=${clubId}`, { method: 'DELETE' }))} className={`${dangerBtn} !px-3 !py-1.5`}>
+                                <button data-write type="button" disabled={busy || !ownClubMemberId} onClick={() => void run(() => apiFetch(`/meetings/${meetingId}/proxies/${ownClubMemberId}?clubId=${clubId}`, { method: 'DELETE' }))} className={`${dangerBtn} !px-3 !py-1.5`}>
                                     {t('assembly.proxy.revoke')}
                                 </button>
                             </div>

@@ -111,6 +111,7 @@ export default function BrandingPanel({ clubId }: { clubId: string }) {
                                     }
                                 }} className="max-h-20 max-w-48 rounded-lg border border-border bg-white object-contain p-2" />
                             <button
+                                data-write
                                 type="button"
                                 className={`${secondaryButtonClass} text-destructive`}
                                 onClick={async () => {
@@ -194,7 +195,7 @@ export default function BrandingPanel({ clubId }: { clubId: string }) {
                     </p>
                 )}
                 <div className="flex flex-wrap gap-2">
-                    <button type="button" className={primaryButtonClass} disabled={saving || !!problem || Object.keys(patch).length === 0} onClick={() => void save()}>
+                    <button data-write type="button" className={primaryButtonClass} disabled={saving || !!problem || Object.keys(patch).length === 0} onClick={() => void save()}>
                         {t('docs.common.save')}
                     </button>
                     <button type="button" className={secondaryButtonClass} disabled={previewing} onClick={() => void preview()}>

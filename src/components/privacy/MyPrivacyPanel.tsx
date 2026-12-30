@@ -25,7 +25,7 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
 export default function MyPrivacyPanel({ clubId, clubMemberId }: { clubId: string; clubMemberId: string }) {
     const { t } = useLanguage();
     return (
-        <section aria-label={t('privacy.own.title')} className="space-y-4">
+        <section data-readonly-exempt="" aria-label={t('privacy.own.title')} className="space-y-4">
             <div>
                 <h2 className="text-lg font-medium text-foreground">{t('privacy.own.title')}</h2>
                 <p className="mt-1 text-sm text-muted-foreground">{t('privacy.own.intro')}</p>

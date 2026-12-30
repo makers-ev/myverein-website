@@ -193,10 +193,10 @@ function AnswerDialog({ clubId, row, onClose, onStale, onAnswered }: { clubId: s
                     </button>
                     {canAnswer && (
                         <>
-                            <button type="button" className={secondaryButtonClass} disabled={busy || (row.requiresReauth && !password)} onClick={() => void decide('abgelehnt')}>
+                            <button data-write type="button" className={secondaryButtonClass} disabled={busy || (row.requiresReauth && !password)} onClick={() => void decide('abgelehnt')}>
                                 {t('docs.ack.decline')}
                             </button>
-                            <button type="button" className={primaryButtonClass} disabled={busy || (row.requiresReauth && !password)} onClick={() => void decide('bestaetigt')}>
+                            <button data-write type="button" className={primaryButtonClass} disabled={busy || (row.requiresReauth && !password)} onClick={() => void decide('bestaetigt')}>
                                 {t('docs.ack.confirm')}
                             </button>
                         </>
