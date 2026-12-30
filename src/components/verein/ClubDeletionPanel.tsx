@@ -317,7 +317,7 @@ export default function ClubDeletionPanel({ clubId, clubName, isOwner, canExport
 
     return (
         <SectionCard title={t('clubDeletion.title')} action={<GuideLink />}>
-            <div className="space-y-4">
+            <div data-readonly-exempt="" className="space-y-4">
                 {loadError && (
                     <p role="alert" className="text-sm text-destructive">
                         {t('clubDeletion.load.error')}{' '}

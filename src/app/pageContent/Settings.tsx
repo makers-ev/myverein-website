@@ -241,7 +241,7 @@ export default function SettingsPageContent() {
 	}
 
 	return (
-		<div className="p-6 max-w-2xl mx-auto">
+		<div data-readonly-exempt="" className="p-6 max-w-2xl mx-auto">
 			<header className="flex items-center gap-4 mb-8">
 				<Avatar name={name || email} />
 				<div>

@@ -46,7 +46,7 @@ export default function DataExportSection({ clubId, target }: { clubId: string; 
     }
 
     return (
-        <div className="space-y-3">
+        <div data-readonly-exempt="" className="space-y-3">
             <p className="text-sm text-muted-foreground">{t(board ? 'privacy.export.boardIntro' : 'privacy.export.selfIntro')}</p>
             <div className="flex flex-wrap items-end gap-3">
                 <label className="block">

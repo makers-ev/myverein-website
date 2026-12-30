@@ -11,6 +11,7 @@ import { ActiveClubProvider, useActiveClub } from '@/components/shell/ActiveClub
 import ClubDeletionBanner from '@/components/shell/ClubDeletionBanner';
 import ClubSuspensionBanner from '@/components/shell/ClubSuspensionBanner';
 import ClubSwitcher from '@/components/shell/ClubSwitcher';
+import { ReadOnlyGuard } from '@/components/shell/ClubReadOnly';
 import GlobalSearch from '@/components/shell/GlobalSearch';
 import Sidebar from '@/components/shell/Sidebar';
 import { Skeleton } from '@/components/ui';
@@ -169,7 +170,7 @@ function ShellBody({ switchKey, children }: { switchKey: number; children: React
                 <div key={switchKey} className="bg-background">
                     <ClubSuspensionBanner />
                     <ClubDeletionBanner />
-                    {children}
+                    <ReadOnlyGuard>{children}</ReadOnlyGuard>
                 </div>
             </div>
         </div>

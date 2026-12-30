@@ -101,7 +101,7 @@ export default function AuditLogPanel({ clubId, focus, onFocusChange }: { clubId
                 </div>
             )}
 
-            <form
+            <form data-readonly-exempt=""
                 className="mb-4 flex flex-wrap items-end gap-3"
                 onSubmit={(e) => {
                     e.preventDefault();

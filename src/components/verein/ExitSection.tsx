@@ -79,7 +79,7 @@ export default function ExitSection({
     const history = (requests ?? []).filter((r) => r.id !== active?.id);
 
     return (
-        <SectionCard title={t('verein.exit.title')}>
+        <div data-readonly-exempt=""><SectionCard title={t('verein.exit.title')}>
             {loadError ? (
                 <div role="alert" className="text-sm text-destructive">
                     {loadError}{' '}
@@ -202,7 +202,7 @@ export default function ExitSection({
                     }}
                 />
             )}
-        </SectionCard>
+        </SectionCard></div>
     );
 }
 

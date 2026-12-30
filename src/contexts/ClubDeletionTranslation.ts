@@ -10,6 +10,7 @@ const ClubDeletionTranslation: Translation = {
         'clubDeletion.banner.title': 'Dieser Verein wird am {{date}} gelöscht',
         'clubDeletion.banner.body': 'Bis dahin ist der Verein schreibgeschützt: Du kannst alles ansehen, aber nichts mehr ändern. Deine eigenen Daten kannst du weiter exportieren.',
         'clubDeletion.banner.readOnly': 'Verein ist schreibgeschützt.',
+        'clubDeletion.readOnlyTitle': 'Verein ist schreibgeschützt (Löschung am {{date}})',
         'clubDeletion.banner.help': 'Mehr dazu',
         // section
         'clubDeletion.title': 'Verein bei MyVerein löschen',
@@ -92,6 +93,7 @@ const ClubDeletionTranslation: Translation = {
         'clubDeletion.soleOwner.help': 'Anleitung ansehen',
     },
     en: {
+        'clubDeletion.readOnlyTitle': 'Club is read-only (deletion on {{date}})',
         'err.clubDeletionPending': 'The club is read-only: it is being deleted at MyVerein. Viewing still works, changes do not. The chair can still cancel the deletion.',
         'clubDeletion.banner.title': 'This club will be deleted on {{date}}',
         'clubDeletion.banner.body': 'Until then the club is read-only: you can look at everything but not change anything. You can still export your own data.',
