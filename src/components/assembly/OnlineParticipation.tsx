@@ -96,7 +96,7 @@ export function ParticipationCard({ clubId, meetingId, mode, onlineUrl, onSaved 
                         {t('assembly.online.saved')}
                     </p>
                 )}
-                <button type="button" disabled={busy || !dirty || urlInvalid} onClick={() => void save()} className={primaryBtn}>
+                <button data-write type="button" disabled={busy || !dirty || urlInvalid} onClick={() => void save()} className={primaryBtn}>
                     {t('assembly.online.save')}
                 </button>
             </div>

@@ -182,7 +182,7 @@ export default function ProfilTab({ me, clubId, onSaved, onPhotoExpired, onDirty
     useEffect(() => () => onDirtyChange?.(false), [onDirtyChange]);
 
     const leaveBody = t('verein.profil.leaveConfirm');
-    const askLeave = () => confirm({ title: t('forms.editor.leave.title'), body: leaveBody, confirmLabel: t('forms.editor.leave.confirm'), danger: true });
+    const askLeave = () => confirm({ title: t('forms.editor.leave.title'), body: leaveBody, confirmLabel: t('forms.editor.leave.confirm'), nonWrite: true, danger: true });
     // Reload / close / Back: ONE guard for the combined state (profile form, own custom fields, all children); the custom field sections
     // inside this tab are rendered with `disableGuard` so no second guard stacks up.
     useUnsavedGuard(dirty || customDirty, askLeave);

@@ -161,7 +161,7 @@ export default function MinutesPanel({ clubId, meetingId, canWrite, canAssembly 
                             className={`${inputClass} font-mono`}
                         />
                         <div className="mt-2 flex flex-wrap gap-2">
-                            <button type="button" disabled={busy || !dirty} onClick={() => void save()} className={primaryBtn}>
+                            <button data-write type="button" disabled={busy || !dirty} onClick={() => void save()} className={primaryBtn}>
                                 {t('assembly.minutes.save')}
                             </button>
                             {agenda.length > 0 && (
@@ -189,7 +189,7 @@ export default function MinutesPanel({ clubId, meetingId, canWrite, canAssembly 
                         <p className="text-xs text-muted-foreground">{t('assembly.minutes.confirm.hint')}</p>
                         <div className="flex flex-wrap gap-2">
                             {MINUTES_CONFIRM_ROLES.map((role) => (
-                                <button key={role} type="button" disabled={busy || dirty || !!confirmedBy(role)} onClick={() => void run(() => post('/confirm', { role }))} className={secondaryBtn}>
+                                <button data-write key={role} type="button" disabled={busy || dirty || !!confirmedBy(role)} onClick={() => void run(() => post('/confirm', { role }))} className={secondaryBtn}>
                                     {confirmedBy(role) ? t('assembly.minutes.confirm.done', { role: t(`assembly.minutes.role.${role}`) }) : t('assembly.minutes.confirm.action', { role: t(`assembly.minutes.role.${role}`) })}
                                 </button>
                             ))}
@@ -201,6 +201,7 @@ export default function MinutesPanel({ clubId, meetingId, canWrite, canAssembly 
                 <div className="flex flex-wrap gap-2">
                     {canWrite && actions.submit && (
                         <button
+                            data-write
                             type="button"
                             disabled={busy || dirty || !minutesConfirmed(current)}
                             onClick={async () => {
@@ -212,12 +213,12 @@ export default function MinutesPanel({ clubId, meetingId, canWrite, canAssembly 
                         </button>
                     )}
                     {canWrite && actions.reopen && (
-                        <button type="button" disabled={busy} onClick={() => void run(() => post('/reopen'))} className={secondaryBtn}>
+                        <button data-write type="button" disabled={busy} onClick={() => void run(() => post('/reopen'))} className={secondaryBtn}>
                             {t('assembly.minutes.reopen')}
                         </button>
                     )}
                     {canAssembly && actions.archive && (
-                        <button type="button" disabled={busy} onClick={() => void run(() => post('/archive'))} className={secondaryBtn}>
+                        <button data-write type="button" disabled={busy} onClick={() => void run(() => post('/archive'))} className={secondaryBtn}>
                             {t('assembly.minutes.archive')}
                         </button>
                     )}
@@ -259,6 +260,7 @@ export default function MinutesPanel({ clubId, meetingId, canWrite, canAssembly 
                             </select>
                         )}
                         <button
+                            data-write
                             type="button"
                             disabled={busy || !resolutionId}
                             onClick={async () => {
@@ -300,6 +302,7 @@ export default function MinutesPanel({ clubId, meetingId, canWrite, canAssembly 
                                 </label>
                                 <textarea id="mn-note" rows={2} maxLength={2000} value={note} onChange={(e) => setNote(e.target.value)} className={inputClass} />
                                 <button
+                                    data-write
                                     type="button"
                                     disabled={busy || !note.trim()}
                                     onClick={async () => {

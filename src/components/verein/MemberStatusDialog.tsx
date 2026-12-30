@@ -119,6 +119,7 @@ export default function MemberStatusDialog({
                         {t('verein.roles.add.cancel')}
                     </button>
                     <button
+                        data-write
                         type="button"
                         onClick={handleSave}
                         disabled={busy || target === ''}
@@ -138,6 +139,7 @@ export default function MemberStatusDialog({
                 <div className="mt-3 rounded-lg border border-warning/40 bg-warning-soft p-3 text-sm text-foreground">
                     <p>{t('verein.status.pendingExit', { date: formatDate(member.leftAt, language) })}</p>
                     <button
+                        data-write
                         type="button"
                         disabled={busy}
                         onClick={() => void submit({ toStatus: member.status })}

@@ -615,7 +615,7 @@ export default function FormRenderer({
                                                     {current ? t('forms.image.change') : t('forms.image.choose')}
                                                 </button>
                                                 {current && onRemoveFile && (
-                                                    <button type="button" disabled={disabled || busy || removing[current.id]} onClick={() => void remove(field, current)} className={secondaryButtonClass}>
+                                                    <button data-write type="button" disabled={disabled || busy || removing[current.id]} onClick={() => void remove(field, current)} className={secondaryButtonClass}>
                                                         {t('forms.file.remove')}
                                                     </button>
                                                 )}
@@ -634,6 +634,7 @@ export default function FormRenderer({
                                                             </span>
                                                             {onRemoveFile && (
                                                                 <button
+                                                                    data-write
                                                                     type="button"
                                                                     disabled={disabled || busy || removing[f.id]}
                                                                     onClick={() => void remove(field, f)}

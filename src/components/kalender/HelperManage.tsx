@@ -204,10 +204,10 @@ export function StationEditor({ clubId, eventId, station, onChanged }: { clubId:
                 </form>
             ) : (
                 <>
-                    <button type="button" onClick={() => setEditing(true)} className={`${secondaryBtn} !px-3 !py-1 text-xs`}>
+                    <button data-write type="button" onClick={() => setEditing(true)} className={`${secondaryBtn} !px-3 !py-1 text-xs`}>
                         {t('helpers.manage.rename')}
                     </button>
-                    <button type="button" onClick={() => void remove()} className="rounded-lg border border-destructive/40 px-3 py-1 text-xs font-medium text-destructive hover:bg-destructive-soft">
+                    <button data-write type="button" onClick={() => void remove()} className="rounded-lg border border-destructive/40 px-3 py-1 text-xs font-medium text-destructive hover:bg-destructive-soft">
                         {t('helpers.manage.station.delete')}
                     </button>
                 </>
@@ -279,7 +279,7 @@ export function ShiftEditor({ clubId, eventId, shift, onChanged, onSignUp }: { c
                 <button type="button" onClick={() => (mode === 'suggest' ? setMode('closed') : void loadSuggestions())} aria-expanded={mode === 'suggest'} className={`${secondaryBtn} !px-3 !py-1 text-xs`}>
                     {t('helpers.manage.suggest')}
                 </button>
-                <button type="button" onClick={() => void remove()} className="rounded-lg border border-destructive/40 px-3 py-1 text-xs font-medium text-destructive hover:bg-destructive-soft">
+                <button data-write type="button" onClick={() => void remove()} className="rounded-lg border border-destructive/40 px-3 py-1 text-xs font-medium text-destructive hover:bg-destructive-soft">
                     {t('helpers.manage.shift.delete')}
                 </button>
             </div>
@@ -313,7 +313,7 @@ export function ShiftEditor({ clubId, eventId, shift, onChanged, onSignUp }: { c
                                             {c.conflicting ? ` · ${t('helpers.manage.suggest.conflict')}` : ''}
                                         </span>
                                     </span>
-                                    <button type="button" disabled={c.alreadyOnShift} onClick={() => void onSignUp(c.clubMemberId)} className={`${secondaryBtn} !px-3 !py-1 text-xs`}>
+                                    <button data-write type="button" disabled={c.alreadyOnShift} onClick={() => void onSignUp(c.clubMemberId)} className={`${secondaryBtn} !px-3 !py-1 text-xs`}>
                                         {t('helpers.manage.suggest.add')}
                                     </button>
                                 </li>

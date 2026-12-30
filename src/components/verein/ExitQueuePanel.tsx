@@ -432,6 +432,7 @@ function ReviewDialog({
                             {t('verein.roles.add.cancel')}
                         </button>
                         <button
+                            data-write
                             type="button"
                             onClick={() => void submit()}
                             disabled={busy || noteMissing || (mode === 'approve' && dateInvalid)}
@@ -574,7 +575,7 @@ function BoardWithdrawDialog({ clubId, request, onClose, onDone }: { clubId: str
                     <button type="button" onClick={onClose} disabled={busy} className={secondaryButtonClass}>
                         {t('verein.roles.add.cancel')}
                     </button>
-                    <button type="button" onClick={() => void submit()} disabled={busy} className={primaryButtonClass}>
+                    <button data-write type="button" onClick={() => void submit()} disabled={busy} className={primaryButtonClass}>
                         {t('verein.exit.withdraw.submit')}
                     </button>
                 </div>
@@ -700,7 +701,7 @@ function DirectExitDialog({
                     <button type="button" onClick={onClose} disabled={busy} className={secondaryButtonClass}>
                         {t('verein.roles.add.cancel')}
                     </button>
-                    <button type="button" onClick={() => void submit()} disabled={!canSubmit} className={exclusion ? dangerButtonClass : primaryButtonClass}>
+                    <button data-write type="button" onClick={() => void submit()} disabled={!canSubmit} className={exclusion ? dangerButtonClass : primaryButtonClass}>
                         {exclusion ? t('verein.exit.direct.submit.exclusion') : t('verein.exit.direct.submit.cancellation')}
                     </button>
                 </div>

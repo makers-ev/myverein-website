@@ -142,7 +142,7 @@ export default function FormEditor({
         onDirtyChange(dirty);
     }, [dirty, onDirtyChange]);
     useEffect(() => () => onDirtyChange(false), [onDirtyChange]);
-    useUnsavedGuard(dirty, () => ask({ title: t('forms.editor.leave.title'), body: t('forms.editor.leaveConfirm'), confirmLabel: t('forms.editor.leave.confirm'), danger: true }));
+    useUnsavedGuard(dirty, () => ask({ title: t('forms.editor.leave.title'), body: t('forms.editor.leaveConfirm'), confirmLabel: t('forms.editor.leave.confirm'), nonWrite: true, danger: true }));
 
     // Focus follows a moved field.
     useEffect(() => {
@@ -153,7 +153,7 @@ export default function FormEditor({
     }, [moved, state.fields]);
 
     async function leave() {
-        if (dirty && !(await ask({ title: t('forms.editor.leave.title'), body: t('forms.editor.leaveConfirm'), confirmLabel: t('forms.editor.leave.confirm'), danger: true }))) return;
+        if (dirty && !(await ask({ title: t('forms.editor.leave.title'), body: t('forms.editor.leaveConfirm'), confirmLabel: t('forms.editor.leave.confirm'), nonWrite: true, danger: true }))) return;
         onBack(changedRef.current);
     }
 
@@ -481,7 +481,7 @@ export default function FormEditor({
                             <h3 id="form-editor-fields" className="text-sm font-bold text-foreground">
                                 {t('forms.editor.fields.title', { count: fieldCount, max: MAX_FIELDS })}
                             </h3>
-                            <button type="button" disabled={fieldCount >= MAX_FIELDS} onClick={() => setEditing('new')} className={`${primaryButtonClass} inline-flex items-center gap-1.5`}>
+                            <button data-write type="button" disabled={fieldCount >= MAX_FIELDS} onClick={() => setEditing('new')} className={`${primaryButtonClass} inline-flex items-center gap-1.5`}>
                                 <Plus className="h-4 w-4" aria-hidden="true" />
                                 {t('forms.editor.field.add')}
                             </button>
@@ -566,6 +566,7 @@ export default function FormEditor({
                                                         <ArrowDown className="h-4 w-4" aria-hidden="true" />
                                                     </button>
                                                     <button
+                                                        data-write
                                                         type="button"
                                                         onClick={() => setEditing(index)}
                                                         aria-label={t('forms.editor.field.editNamed', { label: title })}
@@ -675,7 +676,7 @@ export default function FormEditor({
             </div>
 
             <div className="sticky bottom-0 z-10 -mx-1 flex flex-wrap items-center gap-2 rounded-xl shadow-card bg-card/95 p-3 backdrop-blur">
-                <button type="button" onClick={() => void save()} disabled={busy || saveBlocked || (!dirty && hasDraft)} className={primaryButtonClass}>
+                <button data-write type="button" onClick={() => void save()} disabled={busy || saveBlocked || (!dirty && hasDraft)} className={primaryButtonClass}>
                     {t('forms.editor.save')}
                 </button>
                 <button
@@ -690,14 +691,14 @@ export default function FormEditor({
                 >
                     {t('forms.editor.publish')}
                 </button>
-                <button type="button" onClick={() => setConfirm('discard')} disabled={busy || (!hasDraft && !dirty)} className={secondaryButtonClass}>
+                <button data-write type="button" onClick={() => setConfirm('discard')} disabled={busy || (!hasDraft && !dirty)} className={secondaryButtonClass}>
                     {hasDraft ? t('forms.editor.discardDraft') : t('forms.editor.discardChanges')}
                 </button>
                 <button type="button" onClick={() => setVersionsOpen(true)} className={`${secondaryButtonClass} inline-flex items-center gap-1.5`}>
                     <History className="h-4 w-4" aria-hidden="true" />
                     {t('forms.editor.versions')}
                 </button>
-                <button type="button" onClick={() => setConfirm('archive')} disabled={busy} className="ml-auto rounded-lg border border-destructive/40 px-4 py-2 text-sm text-destructive hover:bg-destructive-soft disabled:opacity-50">
+                <button data-write type="button" onClick={() => setConfirm('archive')} disabled={busy} className="ml-auto rounded-lg border border-destructive/40 px-4 py-2 text-sm text-destructive hover:bg-destructive-soft disabled:opacity-50">
                     {t('forms.editor.archive')}
                 </button>
             </div>
@@ -762,7 +763,7 @@ export default function FormEditor({
                             <button type="button" onClick={() => setConfirm(null)} disabled={busy} className={secondaryButtonClass}>
                                 {t('forms.editor.publish.cancel')}
                             </button>
-                            <button type="button" onClick={() => void discard()} disabled={busy} className="rounded-lg bg-destructive-fill px-4 py-2 text-sm font-semibold text-destructive-foreground disabled:opacity-50">
+                            <button data-write type="button" onClick={() => void discard()} disabled={busy} className="rounded-lg bg-destructive-fill px-4 py-2 text-sm font-semibold text-destructive-foreground disabled:opacity-50">
                                 {hasDraft ? t('forms.editor.discardDraft') : t('forms.editor.discardChanges')}
                             </button>
                         </div>
@@ -782,7 +783,7 @@ export default function FormEditor({
                             <button type="button" onClick={() => setConfirm(null)} disabled={busy} className={secondaryButtonClass}>
                                 {t('forms.editor.publish.cancel')}
                             </button>
-                            <button type="button" onClick={() => void archive()} disabled={busy} className="rounded-lg bg-destructive-fill px-4 py-2 text-sm font-semibold text-destructive-foreground disabled:opacity-50">
+                            <button data-write type="button" onClick={() => void archive()} disabled={busy} className="rounded-lg bg-destructive-fill px-4 py-2 text-sm font-semibold text-destructive-foreground disabled:opacity-50">
                                 {t('forms.editor.archive.confirm')}
                             </button>
                         </div>

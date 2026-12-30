@@ -39,7 +39,7 @@ export default function OwnErasureRequest({ clubId }: { clubId: string }) {
     }, [load]);
 
     async function request() {
-        const ok = await confirm({ title: t('privacy.own.erasure.confirm.title'), body: t('privacy.own.erasure.confirm.body'), confirmLabel: t('privacy.own.erasure.confirm.action'), danger: true });
+        const ok = await confirm({ title: t('privacy.own.erasure.confirm.title'), body: t('privacy.own.erasure.confirm.body'), confirmLabel: t('privacy.own.erasure.confirm.action'), nonWrite: true, danger: true });
         if (!ok) return;
         setBusy(true);
         setError(null);

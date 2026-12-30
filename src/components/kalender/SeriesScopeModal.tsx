@@ -53,7 +53,7 @@ export default function SeriesScopeModal({ mode, event, t, onClose, onConfirm }:
                     <button type="button" onClick={onClose} className={secondaryBtn}>
                         {t('kalender.cancel')}
                     </button>
-                    <button type="submit" form="series-scope-form" disabled={busy} className={isDelete ? dangerBtn : primaryBtn}>
+                    <button data-write type="submit" form="series-scope-form" disabled={busy} className={isDelete ? dangerBtn : primaryBtn}>
                         {t(isDelete ? 'kalender.series.scope.delete.confirm' : 'kalender.series.scope.edit.confirm')}
                     </button>
                 </div>

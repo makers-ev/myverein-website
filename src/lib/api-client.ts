@@ -9,6 +9,45 @@ export function isClubSuspended(err: unknown): boolean {
     return err instanceof ApiError && err.status === 403 && (err.code === 'CLUB_SUSPENDED' || (err.details as { code?: unknown } | undefined)?.code === 'club_suspended');
 }
 
+/** `403 CLUB_DELETION_PENDING`: the club is in the deletion grace period, every club write is refused (Wave 18). */
+export const CLUB_DELETION_PENDING_CODE = 'CLUB_DELETION_PENDING';
+
+/**
+ * Writes that stay possible while the club is read-only: cancelling the deletion and the archive export, data-subject rights and the
+ * own data export / erasure, the member's exit request, own read markers and notification settings, Better Auth. Everything else is a club write.
+ */
+const WRITE_LOCK_EXEMPT = [
+    /^\/clubs\/[^/?]+\/(deletion|archive-export)(\/|\?|$)/,
+    /^\/club-exit-requests(\/|\?|$)/,
+    /^\/data-subject-requests(\/|\?|$)/,
+    /^\/club-members\/[^/?]+\/(erasure|erasure-request|data-export|data-requests)(\/|\?|$)/,
+    /^\/club-inbox\/[^/?]+\/read(\?|$)/,
+    /^\/notification-preferences(\/|\?|$)/,
+    /^(\/api)?\/auth(\/|$)/,
+];
+
+/** Pure: may this request go out while the club is read-only? Reads always may; writes only to the exempt endpoints. */
+export function isWriteLockExempt(method: string | undefined, path: string): boolean {
+    if (!method || method.toUpperCase() === 'GET') return true;
+    return WRITE_LOCK_EXEMPT.some((re) => re.test(path));
+}
+
+let writeLocked = false;
+/** Set by `ReadOnlyGuard` while the active club is read-only: `apiFetch` then refuses writes without a network call (the backend stays the authority). */
+export function setWriteLock(locked: boolean): void {
+    writeLocked = locked;
+}
+
+/** The same lock for upload paths that bypass `apiFetch` (XHR multipart): true while the club is read-only. */
+export function isWriteLocked(): boolean {
+    return writeLocked;
+}
+
+/** The friendly refusal `apiFetch` throws for a locked write. */
+export function clubReadOnlyError(): ApiError {
+    return new ApiError(403, CLUB_DELETION_PENDING_CODE, 'The club is read-only while its deletion is pending');
+}
+
 /** Mirrors the backend's `AppError`/`ErrorCode` shape (src/lib/errors.ts). */
 export class ApiError extends Error {
     readonly status: number;
@@ -64,6 +103,8 @@ export function cachePolicyFor(path: string): RequestCache | undefined {
 }
 
 export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): Promise<T> {
+    // Safety net behind the disabled controls: same friendly error the backend would answer, no request.
+    if (writeLocked && !isWriteLockExempt(options.method, path)) throw clubReadOnlyError();
     const { data, error } = await authClient.$fetch<T>(`${backendUrl}${path}`, {
         method: options.method ?? 'GET',
         body: options.body,

@@ -59,7 +59,7 @@ export default function MemberErasureSection({ clubId, clubMemberId, displayName
         const ok = await confirm({
             title: t('privacy.erasure.confirm.title'),
             body: t('privacy.erasure.confirm.body', { name: plan.displayName }),
-            confirmLabel: t('privacy.erasure.confirm.action'),
+            confirmLabel: t('privacy.erasure.confirm.action'), nonWrite: true,
             danger: true,
         });
         if (!ok) return;

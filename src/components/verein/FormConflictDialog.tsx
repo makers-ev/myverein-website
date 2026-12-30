@@ -34,7 +34,7 @@ export default function FormConflictDialog({ latest, mine, busy, onKeep, onReloa
                     <button type="button" onClick={onReload} disabled={busy} className={secondaryButtonClass}>
                         {t('forms.editor.conflict.reload')}
                     </button>
-                    <button type="button" onClick={onKeep} disabled={busy} className={primaryButtonClass}>
+                    <button data-write type="button" onClick={onKeep} disabled={busy} className={primaryButtonClass}>
                         {t('forms.editor.conflict.keep')}
                     </button>
                 </div>

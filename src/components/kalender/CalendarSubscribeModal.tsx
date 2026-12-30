@@ -216,11 +216,11 @@ export default function CalendarSubscribeModal({ clubId, calendars, language, t,
                                         </span>
                                     </span>
                                     <span className="flex gap-2">
-                                        <button type="button" disabled={busy} onClick={() => void rotate(link)} className={`${secondaryBtn} inline-flex items-center gap-1.5 !px-3 !py-1.5`}>
+                                        <button data-write type="button" disabled={busy} onClick={() => void rotate(link)} className={`${secondaryBtn} inline-flex items-center gap-1.5 !px-3 !py-1.5`}>
                                             <RefreshCw className="h-4 w-4" aria-hidden />
                                             {t('kalender.feeds.rotate')}
                                         </button>
-                                        <button type="button" disabled={busy} onClick={() => void revoke(link)} className={`${dangerBtn} inline-flex items-center gap-1.5 !px-3 !py-1.5`}>
+                                        <button data-write type="button" disabled={busy} onClick={() => void revoke(link)} className={`${dangerBtn} inline-flex items-center gap-1.5 !px-3 !py-1.5`}>
                                             <Trash2 className="h-4 w-4" aria-hidden />
                                             {t('kalender.feeds.revoke')}
                                         </button>

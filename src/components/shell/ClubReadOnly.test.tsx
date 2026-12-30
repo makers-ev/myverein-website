@@ -2,6 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, render, renderHook, screen, waitFor } from '@testing-library/react';
 
+import { isWriteLocked } from '@/lib/api-client';
 import { ReadOnlyGuard, WriteButton, isClubReadOnly, useClubReadOnly } from './ClubReadOnly';
 
 vi.mock('@/contexts/LanguageContext', () => ({
@@ -64,5 +65,35 @@ describe('write buttons while read-only', () => {
         active = null;
         await act(async () => rerender(ui(true)));
         expect((screen.getByText('Speichern') as HTMLButtonElement).disabled).toBe(false);
+    });
+
+    it('locks data-write controls (inline delete, switch, select, checkbox) and sets the central write lock', async () => {
+        active = { deletionScheduledFor: '2027-01-08T10:00:00.000Z' };
+        const deleted = vi.fn();
+        const ui = () => (
+            <ReadOnlyGuard>
+                <button type="button" data-write onClick={deleted}>Löschen</button>
+                <button type="button" role="switch" data-write>Schalter</button>
+                <select data-write aria-label="rolle"><option>a</option></select>
+                <input type="checkbox" data-write aria-label="haken" />
+                <button type="button">Filter</button>
+                <div data-readonly-exempt=""><button type="button" data-write>Löschung abbrechen</button></div>
+            </ReadOnlyGuard>
+        );
+        const { rerender, unmount } = render(ui());
+        expect((screen.getByText('Löschen') as HTMLButtonElement).disabled).toBe(true);
+        expect((screen.getByText('Schalter') as HTMLButtonElement).disabled).toBe(true);
+        expect((screen.getByLabelText('rolle') as HTMLSelectElement).disabled).toBe(true);
+        expect((screen.getByLabelText('haken') as HTMLInputElement).disabled).toBe(true);
+        expect((screen.getByText('Filter') as HTMLButtonElement).disabled).toBe(false);
+        expect((screen.getByText('Löschung abbrechen') as HTMLButtonElement).disabled).toBe(false);
+        screen.getByText('Löschen').click();
+        expect(deleted).not.toHaveBeenCalled();
+        expect(isWriteLocked()).toBe(true);
+        active = null;
+        await act(async () => rerender(ui()));
+        expect((screen.getByText('Löschen') as HTMLButtonElement).disabled).toBe(false);
+        expect(isWriteLocked()).toBe(false);
+        unmount();
     });
 });

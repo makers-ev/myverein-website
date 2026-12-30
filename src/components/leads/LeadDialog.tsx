@@ -45,7 +45,7 @@ export default function LeadDialog({ clubId, lead, departments, canConvertMember
     const hasInput = isEdit ? dirty : JSON.stringify(form) !== JSON.stringify(original);
     async function requestClose() {
         if (busy) return;
-        if (hasInput && !(await confirm({ title: t('forms.confirm.discard.title'), body: t('forms.editor.discardChanges.body'), confirmLabel: t('forms.confirm.discard.confirm'), danger: true }))) return;
+        if (hasInput && !(await confirm({ title: t('forms.confirm.discard.title'), body: t('forms.editor.discardChanges.body'), confirmLabel: t('forms.confirm.discard.confirm'), nonWrite: true, danger: true }))) return;
         onClose();
     }
 
@@ -125,7 +125,7 @@ export default function LeadDialog({ clubId, lead, departments, canConvertMember
                     <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             {isEdit && (
-                                <button type="button" onClick={() => void remove()} disabled={busy} className={`${UI_BTN_DANGER_OUTLINE} gap-1.5`}>
+                                <button data-write type="button" onClick={() => void remove()} disabled={busy} className={`${UI_BTN_DANGER_OUTLINE} gap-1.5`}>
                                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                                     {t('leads.delete')}
                                 </button>
@@ -135,7 +135,7 @@ export default function LeadDialog({ clubId, lead, departments, canConvertMember
                             <button type="button" onClick={() => void requestClose()} disabled={busy} className={secondaryButtonClass}>
                                 {t('leads.cancel')}
                             </button>
-                            <button type="button" onClick={() => void save()} disabled={busy || !!problem || !dirty} className={primaryButtonClass}>
+                            <button data-write type="button" onClick={() => void save()} disabled={busy || !!problem || !dirty} className={primaryButtonClass}>
                                 {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                                 {t(isEdit ? 'leads.save' : 'leads.create')}
                             </button>
@@ -277,7 +277,7 @@ export default function LeadDialog({ clubId, lead, departments, canConvertMember
                         <section className="rounded-xl bg-primary-soft p-4">
                             <h3 className="text-sm font-bold text-primary-soft-foreground">{t('leads.convert.heading')}</h3>
                             <p className="mt-1 text-sm text-primary-soft-foreground">{t('leads.convert.hint')}</p>
-                            <button type="button" onClick={() => void convert()} disabled={busy || dirty} className={`${primaryButtonClass} mt-3`}>
+                            <button data-write type="button" onClick={() => void convert()} disabled={busy || dirty} className={`${primaryButtonClass} mt-3`}>
                                 <UserPlus className="h-4 w-4" aria-hidden="true" />
                                 {t('leads.convert.action')}
                             </button>

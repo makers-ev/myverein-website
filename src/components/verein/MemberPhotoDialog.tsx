@@ -128,7 +128,7 @@ export default function MemberPhotoDialog({
                     <button type="button" onClick={onClose} disabled={busy} className={secondaryButtonClass}>
                         {t('verein.roles.add.cancel')}
                     </button>
-                    <button type="button" onClick={() => void handleSave()} disabled={busy || decoding || !bitmap} className={primaryButtonClass}>
+                    <button data-write type="button" onClick={() => void handleSave()} disabled={busy || decoding || !bitmap} className={primaryButtonClass}>
                         {busy ? t('verein.photo.uploading') : t('verein.photo.save')}
                     </button>
                 </div>

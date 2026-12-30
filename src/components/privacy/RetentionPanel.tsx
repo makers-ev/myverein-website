@@ -80,11 +80,12 @@ function RuleRow({ clubId, rule, preview, canManage, onChanged }: { clubId: stri
                                 className={`${inputClass} w-24`}
                             />
                             <span className="text-xs text-muted-foreground">{t('privacy.retention.daysUnit')}</span>
-                            <button type="button" disabled={busy || !changed} onClick={save} className={secondaryButtonClass}>
+                            <button data-write type="button" disabled={busy || !changed} onClick={save} className={secondaryButtonClass}>
                                 {t('privacy.retention.save')}
                             </button>
                             {rule.overridden && (
                                 <button
+                                    data-write
                                     type="button"
                                     disabled={busy}
                                     onClick={() => void run(async () => { await apiFetch(path, { method: 'DELETE' }); })}

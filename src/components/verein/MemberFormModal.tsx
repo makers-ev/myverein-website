@@ -386,7 +386,7 @@ export default function MemberFormModal({
                         <button type="button" onClick={requestClose} disabled={saving} className={secondaryButtonClass}>
                             {t('verein.roles.add.cancel')}
                         </button>
-                        <button type="button" onClick={() => void handleSave()} disabled={saving || !dirty} className={primaryButtonClass}>
+                        <button data-write type="button" onClick={() => void handleSave()} disabled={saving || !dirty} className={primaryButtonClass}>
                             {isCreate ? t('verein.form.create.submit') : t('verein.profil.save')}
                         </button>
                     </div>
@@ -432,6 +432,7 @@ export default function MemberFormModal({
                             {member.hasAccount ? t('verein.members.account.yes') : t('verein.members.account.no')}
                         </span>
                         <button
+                            data-write
                             type="button"
                             onClick={() => setStatusOpen(true)}
                             className="ml-auto rounded-md border border-control px-3 py-1 text-xs font-semibold text-foreground hover:bg-muted"
@@ -608,6 +609,7 @@ export default function MemberFormModal({
                                             {d.name} <span className="text-xs text-muted-foreground">· {t('verein.form.departments.since', { date: formatDate(d.since, language) })}</span>
                                         </span>
                                         <button
+                                            data-write
                                             type="button"
                                             disabled={deptBusy}
                                             onClick={() => void endDepartment(d.id)}
@@ -629,7 +631,7 @@ export default function MemberFormModal({
                                         </option>
                                     ))}
                                 </select>
-                                <button type="button" disabled={deptBusy || !deptToAdd} onClick={() => void assignDepartment()} className={`${secondaryButtonClass} shrink-0`}>
+                                <button data-write type="button" disabled={deptBusy || !deptToAdd} onClick={() => void assignDepartment()} className={`${secondaryButtonClass} shrink-0`}>
                                     {t('verein.form.departments.add')}
                                 </button>
                             </div>

@@ -252,7 +252,7 @@ function CancelDialog({
 
     async function requestClose() {
         const touched = exitDialogTouched(desired, answers) || reason.trim() !== '';
-        if (touched && !(await confirm({ title: t('forms.confirm.discard.title'), body: t('verein.form.discard'), confirmLabel: t('forms.confirm.discard.confirm'), danger: true }))) return;
+        if (touched && !(await confirm({ title: t('forms.confirm.discard.title'), body: t('verein.form.discard'), confirmLabel: t('forms.confirm.discard.confirm'), nonWrite: true, danger: true }))) return;
         onClose();
     }
 

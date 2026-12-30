@@ -4,6 +4,7 @@ import { useEffect, useRef, type ButtonHTMLAttributes, type ReactNode } from 're
 
 import { useActiveClub, type ShellClub } from '@/components/shell/ActiveClubProvider';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { setWriteLock } from '@/lib/api-client';
 import { formatDate } from '@/lib/clubMembers';
 
 /** Marks a subtree whose actions stay usable while the club is read-only (cancel deletion, archive, own data, exit request). */
@@ -67,6 +68,11 @@ function lockAll(root: ParentNode, title: string): void {
 export function ReadOnlyGuard({ children }: { children: ReactNode }) {
     const { readOnly, title } = useClubReadOnly();
     const ref = useRef<HTMLDivElement>(null);
+    // Central safety net: `apiFetch` refuses non-exempt writes without a request while read-only.
+    useEffect(() => {
+        setWriteLock(readOnly);
+        return () => setWriteLock(false);
+    }, [readOnly]);
     useEffect(() => {
         const root = ref.current;
         if (!root || !readOnly || !title) return;

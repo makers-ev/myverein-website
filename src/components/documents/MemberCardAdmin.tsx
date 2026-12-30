@@ -93,12 +93,13 @@ export default function MemberCardAdmin({ clubId, clubMemberId }: { clubId: stri
             </label>
             <div className="flex flex-wrap gap-2">
                 {!issued && (
-                    <button type="button" className={primaryButtonClass} disabled={busy} onClick={() => void act('', 'POST', 'docs.card.admin.issued')}>
+                    <button data-write type="button" className={primaryButtonClass} disabled={busy} onClick={() => void act('', 'POST', 'docs.card.admin.issued')}>
                         {t('docs.card.admin.issue')}
                     </button>
                 )}
                 {issued && (
                     <button
+                        data-write
                         type="button"
                         className={secondaryButtonClass}
                         disabled={busy}
@@ -111,6 +112,7 @@ export default function MemberCardAdmin({ clubId, clubMemberId }: { clubId: stri
                 )}
                 {issued && card?.hint !== 'widerrufen' && (
                     <button
+                        data-write
                         type="button"
                         className={`${secondaryButtonClass} text-destructive`}
                         disabled={busy}

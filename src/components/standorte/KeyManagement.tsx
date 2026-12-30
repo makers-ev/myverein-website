@@ -90,7 +90,7 @@ function KeyHoldersSection({
             title={t('standorte.keyholders.title')}
             action={
                 canWrite && (
-                    <button type="button" onClick={() => setIssuing(true)} className={secondaryButtonClass}>
+                    <button data-write type="button" onClick={() => setIssuing(true)} className={secondaryButtonClass}>
                         <Plus className="h-4 w-4" aria-hidden="true" />
                         {t('standorte.keys.issue')}
                     </button>
@@ -111,6 +111,7 @@ function KeyHoldersSection({
                             </span>
                             {canWrite && (
                                 <button
+                                    data-write
                                     type="button"
                                     onClick={() => setReturning(kh)}
                                     className={`${iconButtonClass} inline-flex items-center gap-1 text-xs`}

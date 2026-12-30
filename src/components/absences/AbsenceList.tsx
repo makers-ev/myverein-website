@@ -36,7 +36,7 @@ export default function AbsenceList({ absences, canEdit, onWithdraw }: { absence
                             {a.note && <span className="truncate text-muted-foreground">{a.note}</span>}
                         </span>
                         {canEdit && (
-                            <button type="button" disabled={busyId === a.id} onClick={() => void withdraw(a.id)} className={secondaryButtonClass}>
+                            <button data-write type="button" disabled={busyId === a.id} onClick={() => void withdraw(a.id)} className={secondaryButtonClass}>
                                 {t('absence.list.withdraw')}
                             </button>
                         )}

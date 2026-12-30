@@ -160,7 +160,7 @@ export default function FormsPanel({
                         )}
                     </form>
                 ) : (
-                    <button type="button" onClick={() => setCreating(true)} className={secondaryButtonClass}>
+                    <button data-write type="button" onClick={() => setCreating(true)} className={secondaryButtonClass}>
                         <Plus className="h-4 w-4" aria-hidden="true" />
                         {t('forms.editor.createEvent')}
                     </button>

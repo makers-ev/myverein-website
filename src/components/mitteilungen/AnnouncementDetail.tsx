@@ -116,7 +116,7 @@ function DeliveryStatus({ clubId, announcement, gate, onResent }: { clubId: stri
             )}
 
             {gate.canSeeRecipients && actions.resend && agg.failed > 0 && (
-                <button type="button" onClick={() => void resend()} disabled={busy} className={primaryBtn}>
+                <button data-write type="button" onClick={() => void resend()} disabled={busy} className={primaryBtn}>
                     {t('mitteilungen.delivery.resend')}
                 </button>
             )}
@@ -275,17 +275,17 @@ export default function AnnouncementDetail({
                             </button>
                         )}
                         {actions.cancel && (
-                            <button type="button" disabled={busy} onClick={() => void cancelScheduled()} className={dangerBtn}>
+                            <button data-write type="button" disabled={busy} onClick={() => void cancelScheduled()} className={dangerBtn}>
                                 {t('mitteilungen.cancel.action')}
                             </button>
                         )}
                         {actions.withdraw && (
-                            <button type="button" disabled={busy} onClick={() => void withdraw()} className={dangerBtn}>
+                            <button data-write type="button" disabled={busy} onClick={() => void withdraw()} className={dangerBtn}>
                                 {t('mitteilungen.withdraw.action')}
                             </button>
                         )}
                         {actions.delete && (
-                            <button type="button" disabled={busy} onClick={() => void remove()} className={dangerBtn}>
+                            <button data-write type="button" disabled={busy} onClick={() => void remove()} className={dangerBtn}>
                                 {t('mitteilungen.delete.action')}
                             </button>
                         )}

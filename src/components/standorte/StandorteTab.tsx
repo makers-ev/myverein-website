@@ -222,7 +222,7 @@ function LocationFormModal({ clubId, location, t, onClose, onSaved }: { clubId: 
             <div className="flex flex-wrap items-center gap-3">
                 <LocationPhoto url={shownPhoto} className="h-20 w-28 shrink-0 overflow-hidden rounded-lg" />
                 <div className="flex flex-wrap gap-2">
-                    <button type="button" onClick={() => setPickingPhoto(true)} className={secondaryButtonClass}>
+                    <button data-write type="button" onClick={() => setPickingPhoto(true)} className={secondaryButtonClass}>
                         <Camera className="h-4 w-4" aria-hidden="true" />
                         {shownPhoto ? t('standorte.locations.photo.change') : t('standorte.locations.photo.add')}
                     </button>
@@ -300,7 +300,7 @@ function LocationGrid({
         <div className="space-y-4">
             {canWrite && (
                 <div className="flex justify-end">
-                    <button onClick={() => setShowCreate(true)} className={primaryButtonClass}>
+                    <button data-write onClick={() => setShowCreate(true)} className={primaryButtonClass}>
                         <Plus className="h-4 w-4" />
                         {t('standorte.locations.new')}
                     </button>
@@ -508,10 +508,10 @@ function WifiSection({ locationId, clubId, canWrite, t }: { locationId: string; 
                                 </div>
                                 {canWrite && (
                                     <div className="flex shrink-0">
-                                        <button onClick={() => setEditing(net)} className={iconButtonClass} aria-label={t('standorte.wifi.edit')} title={t('standorte.wifi.edit')}>
+                                        <button data-write onClick={() => setEditing(net)} className={iconButtonClass} aria-label={t('standorte.wifi.edit')} title={t('standorte.wifi.edit')}>
                                             <Pencil className="h-4 w-4" />
                                         </button>
-                                        <button onClick={() => setDeleting(net)} className={iconButtonClass} aria-label={t('standorte.wifi.delete')} title={t('standorte.wifi.delete')}>
+                                        <button data-write onClick={() => setDeleting(net)} className={iconButtonClass} aria-label={t('standorte.wifi.delete')} title={t('standorte.wifi.delete')}>
                                             <Trash2 className="h-4 w-4" />
                                         </button>
                                     </div>
@@ -682,10 +682,10 @@ function LinksSection({ locationId, clubId, canWrite, t }: { locationId: string;
                                 {canWrite && <Chip tone="primary">{t(`standorte.visibility.${visibilityOf(link)}`)}</Chip>}
                                 {canWrite && (
                                     <>
-                                        <button onClick={() => setEditing(link)} className={iconButtonClass} aria-label={t('standorte.links.edit')} title={t('standorte.links.edit')}>
+                                        <button data-write onClick={() => setEditing(link)} className={iconButtonClass} aria-label={t('standorte.links.edit')} title={t('standorte.links.edit')}>
                                             <Pencil className="h-4 w-4" />
                                         </button>
-                                        <button onClick={() => setDeleting(link)} className={iconButtonClass} aria-label={t('standorte.links.delete')} title={t('standorte.links.delete')}>
+                                        <button data-write onClick={() => setDeleting(link)} className={iconButtonClass} aria-label={t('standorte.links.delete')} title={t('standorte.links.delete')}>
                                             <Trash2 className="h-4 w-4" />
                                         </button>
                                     </>
@@ -783,11 +783,12 @@ function LocationDetail({
                         <h2 className="text-xl font-bold text-foreground">{location.name}</h2>
                         {canWrite && (
                             <div className="flex gap-2">
-                                <button onClick={() => setEditing(true)} className={secondaryButtonClass}>
+                                <button data-write onClick={() => setEditing(true)} className={secondaryButtonClass}>
                                     <Pencil className="h-4 w-4" />
                                     {t('standorte.locations.edit')}
                                 </button>
                                 <button
+                                    data-write
                                     onClick={() => setDeleting(true)}
                                     className={`${secondaryButtonClass} text-destructive hover:bg-destructive-soft`}
                                 >
