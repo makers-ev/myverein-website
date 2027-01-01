@@ -77,6 +77,7 @@ export function Field({ label, children }: { label: string; children: ReactNode 
 export function Toggle({ checked, onChange, label, disabled = false, describedBy }: { checked: boolean; onChange: (value: boolean) => void; label: string; disabled?: boolean; describedBy?: string }) {
     return (
         <button
+            data-write
             type="button"
             role="switch"
             aria-checked={checked}
@@ -203,6 +204,7 @@ export function ConfirmModal({
                         {cancelLabel}
                     </button>
                     <button
+                        data-write
                         type="button"
                         onClick={() => void confirm()}
                         disabled={busy}

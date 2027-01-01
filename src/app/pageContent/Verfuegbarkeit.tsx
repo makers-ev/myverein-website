@@ -194,6 +194,7 @@ export default function VerfuegbarkeitPageContent() {
                                     const row = rows[day] ?? DEFAULT_ROW;
                                     return (
                                         <button
+                                            data-write
                                             key={key}
                                             type="button"
                                             aria-pressed={row.available}
@@ -272,6 +273,7 @@ export default function VerfuegbarkeitPageContent() {
                                             </span>
                                             <span className="min-w-0 flex-1 truncate text-muted-foreground">{exc.note}</span>
                                             <button
+                                                data-write
                                                 type="button"
                                                 onClick={() => void handleDeleteException(exc.id)}
                                                 aria-label={`${t('verfuegbarkeit.exceptions.remove')}: ${exc.date}`}
@@ -314,7 +316,7 @@ export default function VerfuegbarkeitPageContent() {
                                         <input id="exc-note" type="text" maxLength={500} value={excNote} onChange={(e) => setExcNote(e.target.value)} className={inputClass} />
                                     </div>
                                 </div>
-                                <button type="button" onClick={() => void handleAddException()} disabled={!excDate} className={`${primaryBtn} mt-3`}>
+                                <button data-write type="button" onClick={() => void handleAddException()} disabled={!excDate} className={`${primaryBtn} mt-3`}>
                                     {t('verfuegbarkeit.exceptions.add')}
                                 </button>
                                 {excError && (

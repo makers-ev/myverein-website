@@ -200,6 +200,7 @@ function VisibilityModal({
                                 <li key={g.id} className="inline-flex items-center gap-1 rounded-full bg-primary-soft py-1 pl-3 pr-1 text-xs font-medium text-primary-soft-foreground">
                                     {labelFor(g)}
                                     <button
+                                        data-write
                                         type="button"
                                         onClick={() => void mutate(() => apiFetch(`${baseUrl}/${g.id}?clubId=${clubId}`, { method: 'DELETE' }))}
                                         aria-label={`${t('kalender.calendars.visibility.remove')}: ${labelFor(g)}`}
@@ -253,6 +254,7 @@ function VisibilityModal({
                             )}
                         </div>
                         <button
+                            data-write
                             type="button"
                             onClick={() =>
                                 void mutate(() =>
@@ -354,6 +356,7 @@ export default function CalendarManager({
                                 <Pencil className="h-4 w-4" />
                             </button>
                             <button
+                                data-write
                                 type="button"
                                 onClick={() => void handleDelete(cal)}
                                 disabled={isLockedDefaultCalendar(cal, calendars)}

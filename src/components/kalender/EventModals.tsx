@@ -340,12 +340,12 @@ export function EventDetailModal({ event, clubId, calendar, color, canWrite, can
                                 >
                                     {t(rsvp === 'angemeldet' ? 'kalender.events.rsvp.confirmed' : 'kalender.events.rsvp.waitlist')}
                                 </span>
-                                <button type="button" onClick={() => void handleCancel()} disabled={busy} className={secondaryBtn}>
+                                <button data-write type="button" onClick={() => void handleCancel()} disabled={busy} className={secondaryBtn}>
                                     {t('kalender.events.rsvp.cancel')}
                                 </button>
                             </>
                         ) : (
-                            <button type="button" onClick={() => void handleRsvp()} disabled={busy} className={primaryBtn}>
+                            <button data-write type="button" onClick={() => void handleRsvp()} disabled={busy} className={primaryBtn}>
                                 {t('kalender.events.rsvp')}
                             </button>
                         )}
@@ -357,12 +357,12 @@ export function EventDetailModal({ event, clubId, calendar, color, canWrite, can
                                     <button type="button" onClick={onEdit} disabled={busy} className={secondaryBtn}>
                                         {t('kalender.events.edit')}
                                     </button>
-                                    <button type="button" onClick={() => setCancelling(true)} disabled={busy} className={dangerBtn}>
+                                    <button data-write type="button" onClick={() => setCancelling(true)} disabled={busy} className={dangerBtn}>
                                         {t('kalender.cancelEvent.action')}
                                     </button>
                                 </>
                             )}
-                            <button type="button" onClick={handleDelete} disabled={busy} className={dangerBtn}>
+                            <button data-write type="button" onClick={handleDelete} disabled={busy} className={dangerBtn}>
                                 {t('kalender.events.delete')}
                             </button>
                         </div>

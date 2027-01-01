@@ -77,7 +77,7 @@ export default function MemberPhotoSection({
                     <>
                         <p className="text-xs text-muted-foreground">{t('verein.photo.minorHint')}</p>
                         {photoUrl && (
-                            <button type="button" onClick={() => void remove()} disabled={busy} className={`${secondaryButtonClass} mt-2 inline-flex items-center gap-1.5 !px-3 !py-1.5 text-xs`}>
+                            <button data-write type="button" onClick={() => void remove()} disabled={busy} className={`${secondaryButtonClass} mt-2 inline-flex items-center gap-1.5 !px-3 !py-1.5 text-xs`}>
                                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                                 {t('verein.photo.remove')}
                             </button>
@@ -90,7 +90,7 @@ export default function MemberPhotoSection({
                             {photoUrl ? t('verein.photo.change') : t('verein.photo.add')}
                         </button>
                         {photoUrl && (
-                            <button type="button" onClick={() => void remove()} disabled={busy} className={`${secondaryButtonClass} inline-flex items-center gap-1.5 !px-3 !py-1.5 text-xs`}>
+                            <button data-write type="button" onClick={() => void remove()} disabled={busy} className={`${secondaryButtonClass} inline-flex items-center gap-1.5 !px-3 !py-1.5 text-xs`}>
                                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                                 {t('verein.photo.remove')}
                             </button>

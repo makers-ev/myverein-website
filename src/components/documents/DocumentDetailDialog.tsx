@@ -105,6 +105,7 @@ export default function DocumentDetailDialog({ clubId, docId, folders, departmen
                                 </label>
                                 <div className="sm:col-span-2">
                                     <button
+                                        data-write
                                         type="button"
                                         className={primaryButtonClass}
                                         disabled={busy || !dirty || !title.trim()}
@@ -166,13 +167,14 @@ export default function DocumentDetailDialog({ clubId, docId, folders, departmen
                                 </button>
                             )}
                             {writable && trashed && (
-                                <button type="button" className={secondaryButtonClass} disabled={busy} onClick={() => void run(() => apiFetch(`/documents/${encodeURIComponent(doc.id)}/restore?${q}`, { method: 'POST', body: {} }))}>
+                                <button data-write type="button" className={secondaryButtonClass} disabled={busy} onClick={() => void run(() => apiFetch(`/documents/${encodeURIComponent(doc.id)}/restore?${q}`, { method: 'POST', body: {} }))}>
                                     <RotateCcw className="h-4 w-4" aria-hidden="true" />
                                     {t('docs.archive.restore')}
                                 </button>
                             )}
                             {writable && !trashed && (
                                 <button
+                                    data-write
                                     type="button"
                                     className={`${secondaryButtonClass} text-destructive`}
                                     disabled={busy}
@@ -186,6 +188,7 @@ export default function DocumentDetailDialog({ clubId, docId, folders, departmen
                             )}
                             {managed && trashed && (
                                 <button
+                                    data-write
                                     type="button"
                                     className={`${secondaryButtonClass} text-destructive`}
                                     disabled={busy}

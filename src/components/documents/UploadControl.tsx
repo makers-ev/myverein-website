@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from 'react';
 import { Upload } from 'lucide-react';
 
+import { useClubReadOnly } from '@/components/shell/ClubReadOnly';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { DOCUMENT_ACCEPT, documentErrorKey, fileProblem } from '@/lib/documents';
 import { primaryButtonClass } from '@/components/standorte/ui';
@@ -18,7 +19,7 @@ export default function UploadControl({
     multiple = false,
     label,
     hint,
-    disabled = false,
+    disabled: disabledProp = false,
 }: {
     onUpload: (file: File, onProgress: (percent: number | null) => void) => Promise<void>;
     /** Called once after all chosen files were processed (also if some failed). */
@@ -30,6 +31,8 @@ export default function UploadControl({
     disabled?: boolean;
 }) {
     const { t } = useLanguage();
+    const { readOnly } = useClubReadOnly();
+    const disabled = disabledProp || readOnly;
     const inputId = useId();
     const inputRef = useRef<HTMLInputElement>(null);
     const [busy, setBusy] = useState<{ name: string; percent: number | null; index: number; total: number } | null>(null);

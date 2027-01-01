@@ -111,13 +111,14 @@ export default function RidesPanel({ clubId, event, ownClubMemberId }: Props) {
                                         <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${mineReq.status === 'zugesagt' ? 'bg-success-soft text-success' : mineReq.status === 'abgelehnt' ? 'bg-destructive-soft text-destructive' : 'bg-warning-soft text-warning'}`}>
                                             {t(`rides.status.${mineReq.status}`)}
                                         </span>
-                                        <button type="button" disabled={busy} onClick={() => void act(() => apiFetch(`${base}/${ride.id}/requests/${mineReq.requestId}?${q}`, { method: 'DELETE' }))} className={`${secondaryBtn} !px-3 !py-1 text-xs`}>
+                                        <button data-write type="button" disabled={busy} onClick={() => void act(() => apiFetch(`${base}/${ride.id}/requests/${mineReq.requestId}?${q}`, { method: 'DELETE' }))} className={`${secondaryBtn} !px-3 !py-1 text-xs`}>
                                             {t('rides.request.withdraw')}
                                         </button>
                                     </p>
                                 )}
                                 {!ride.mine && !mineReq && !locked && (
                                     <button
+                                        data-write
                                         type="button"
                                         disabled={busy || ride.seatsFree === 0}
                                         onClick={() => void act(() => apiFetch(`${base}/${ride.id}/requests?${q}`, { method: 'POST', body: actor.clubMemberId ? { clubMemberId: actor.clubMemberId } : {} }))}
@@ -138,16 +139,16 @@ export default function RidesPanel({ clubId, event, ownClubMemberId }: Props) {
                                                 <span className="flex gap-2">
                                                     {r.status === 'angefragt' && (
                                                         <>
-                                                            <button type="button" disabled={busy} onClick={() => void act(() => apiFetch(`${base}/${ride.id}/requests/${r.requestId}?${q}`, { method: 'PATCH', body: { status: 'zugesagt' } }))} className={`${primaryBtn} !px-3 !py-1 text-xs`}>
+                                                            <button data-write type="button" disabled={busy} onClick={() => void act(() => apiFetch(`${base}/${ride.id}/requests/${r.requestId}?${q}`, { method: 'PATCH', body: { status: 'zugesagt' } }))} className={`${primaryBtn} !px-3 !py-1 text-xs`}>
                                                                 {t('rides.accept')}
                                                             </button>
-                                                            <button type="button" disabled={busy} onClick={() => void act(() => apiFetch(`${base}/${ride.id}/requests/${r.requestId}?${q}`, { method: 'PATCH', body: { status: 'abgelehnt' } }))} className={`${secondaryBtn} !px-3 !py-1 text-xs`}>
+                                                            <button data-write type="button" disabled={busy} onClick={() => void act(() => apiFetch(`${base}/${ride.id}/requests/${r.requestId}?${q}`, { method: 'PATCH', body: { status: 'abgelehnt' } }))} className={`${secondaryBtn} !px-3 !py-1 text-xs`}>
                                                                 {t('rides.decline')}
                                                             </button>
                                                         </>
                                                     )}
                                                     {r.status === 'zugesagt' && (
-                                                        <button type="button" disabled={busy} onClick={() => void act(() => apiFetch(`${base}/${ride.id}/requests/${r.requestId}?${q}`, { method: 'DELETE' }))} className={`${secondaryBtn} !px-3 !py-1 text-xs`}>
+                                                        <button data-write type="button" disabled={busy} onClick={() => void act(() => apiFetch(`${base}/${ride.id}/requests/${r.requestId}?${q}`, { method: 'DELETE' }))} className={`${secondaryBtn} !px-3 !py-1 text-xs`}>
                                                             {t('rides.remove')}
                                                         </button>
                                                     )}
@@ -159,6 +160,7 @@ export default function RidesPanel({ clubId, event, ownClubMemberId }: Props) {
                                                 {t('rides.edit')}
                                             </button>
                                             <button
+                                                data-write
                                                 type="button"
                                                 disabled={busy}
                                                 onClick={() =>

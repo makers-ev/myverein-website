@@ -101,7 +101,7 @@ export default function AcknowledgementManager({ clubId, departments }: { clubId
                     <h2 className="text-lg font-medium text-foreground">{t('docs.ack.mgr.title')}</h2>
                     <p className="mt-1 text-sm text-muted-foreground">{t('docs.ack.mgr.intro')}</p>
                 </div>
-                <button type="button" className={primaryButtonClass} onClick={() => setRequesting(true)}>
+                <button data-write type="button" className={primaryButtonClass} onClick={() => setRequesting(true)}>
                     <Plus className="h-4 w-4" aria-hidden="true" />
                     {t('docs.ack.request.open')}
                 </button>
@@ -176,7 +176,7 @@ export default function AcknowledgementManager({ clubId, departments }: { clubId
                         </div>
                         {docId && (
                             <div className="mt-3 flex flex-wrap gap-2">
-                                <button type="button" className={secondaryButtonClass} onClick={() => void remind()}>
+                                <button data-write type="button" className={secondaryButtonClass} onClick={() => void remind()}>
                                     <BellRing className="h-4 w-4" aria-hidden="true" />
                                     {t('docs.ack.mgr.remind')}
                                 </button>
@@ -280,7 +280,7 @@ function PaperProofDialog({ clubId, row, onClose, onDone }: { clubId: string; ro
                     <button type="button" className={secondaryButtonClass} onClick={onClose}>
                         {t('docs.common.cancel')}
                     </button>
-                    <button type="button" className={primaryButtonClass} disabled={busy || !valid} onClick={() => void submit()}>
+                    <button data-write type="button" className={primaryButtonClass} disabled={busy || !valid} onClick={() => void submit()}>
                         {t('docs.ack.paper.submit')}
                     </button>
                 </div>

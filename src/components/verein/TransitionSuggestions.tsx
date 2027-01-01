@@ -149,6 +149,7 @@ export default function TransitionSuggestions({
                             {items.length > MAX_APPLY && <p className="mt-1 text-xs text-muted-foreground">{t('verein.suggestions.limit')}</p>}
                             <div className="mt-3 flex items-center gap-3">
                                 <button
+                                    data-write
                                     type="button"
                                     onClick={() => void apply()}
                                     disabled={busy || selected.size === 0}

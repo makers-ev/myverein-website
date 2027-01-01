@@ -167,13 +167,13 @@ export default function MemberDocuments({ clubId, memberId, extra, canAcknowledg
                                     <span className="hidden sm:inline">{t('docs.archive.download')}</span>
                                 </button>
                                 {d.canHide && (
-                                    <button type="button" className={secondaryButtonClass} onClick={() => void act(() => apiFetch(`${base}/${encodeURIComponent(d.id)}/${d.hidden ? 'unhide' : 'hide'}?${q}`, { method: 'POST', body: {} }))}>
+                                    <button data-write type="button" className={secondaryButtonClass} onClick={() => void act(() => apiFetch(`${base}/${encodeURIComponent(d.id)}/${d.hidden ? 'unhide' : 'hide'}?${q}`, { method: 'POST', body: {} }))}>
                                         {d.hidden ? <Eye className="h-4 w-4" aria-hidden="true" /> : <EyeOff className="h-4 w-4" aria-hidden="true" />}
                                         <span className="hidden sm:inline">{t(d.hidden ? 'docs.person.unhide' : 'docs.person.hide')}</span>
                                     </button>
                                 )}
                                 {d.canDelete && (
-                                    <button type="button" aria-label={t('docs.person.deleteNamed', { title: d.title })} className={`${secondaryButtonClass} text-destructive`} onClick={() => setDeleting(d)}>
+                                    <button data-write type="button" aria-label={t('docs.person.deleteNamed', { title: d.title })} className={`${secondaryButtonClass} text-destructive`} onClick={() => setDeleting(d)}>
                                         <Trash2 className="h-4 w-4" aria-hidden="true" />
                                     </button>
                                 )}
@@ -261,6 +261,7 @@ function DeleteDialog({ doc, board, onClose, onConfirm }: { doc: PersonalDocumen
                         {t('docs.common.cancel')}
                     </button>
                     <button
+                        data-write
                         type="button"
                         className={`${primaryButtonClass} bg-destructive-fill`}
                         disabled={busy}

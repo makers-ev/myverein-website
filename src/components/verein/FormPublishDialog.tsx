@@ -86,7 +86,7 @@ export default function FormPublishDialog({
                     <button type="button" onClick={onClose} disabled={busy} className={secondaryButtonClass}>
                         {t('forms.editor.publish.cancel')}
                     </button>
-                    <button type="button" onClick={onConfirm} disabled={busy || blocked || nothing} className={primaryButtonClass}>
+                    <button data-write type="button" onClick={onConfirm} disabled={busy || blocked || nothing} className={primaryButtonClass}>
                         {busy ? t('forms.editor.publish.working') : needsSave ? t('forms.editor.publish.confirmSave') : t('forms.editor.publish.confirm')}
                     </button>
                 </div>

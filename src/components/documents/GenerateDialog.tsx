@@ -152,7 +152,7 @@ export default function GenerateDialog({
                         {t(job ? 'docs.gen.close' : 'docs.common.cancel')}
                     </button>
                     {!job && (
-                        <button type="button" className={primaryButtonClass} disabled={busy || !canSubmit} onClick={() => void start()}>
+                        <button data-write type="button" className={primaryButtonClass} disabled={busy || !canSubmit} onClick={() => void start()}>
                             <FilePlus2 className="h-4 w-4" aria-hidden="true" />
                             {submitLabel ?? t('docs.gen.submit')}
                         </button>
@@ -164,7 +164,7 @@ export default function GenerateDialog({
                         </button>
                     )}
                     {job?.status === 'fehlgeschlagen' && (
-                        <button type="button" className={primaryButtonClass} disabled={busy} onClick={() => void retry()}>
+                        <button data-write type="button" className={primaryButtonClass} disabled={busy} onClick={() => void retry()}>
                             {t('docs.gen.retry')}
                         </button>
                     )}

@@ -472,6 +472,7 @@ export default function ClubRegistrationWizard({
                                         </div>
                                     </div>
                                     <button
+                                        data-write
                                         type="button"
                                         onClick={() => void handleDeleteDocument(d.id)}
                                         disabled={deletingId === d.id || uploading}
@@ -548,7 +549,7 @@ export default function ClubRegistrationWizard({
                             {t('verein.create.docs.choose')}
                         </button>
                         {queue.length > 0 && (
-                            <button type="button" onClick={() => void handleUpload()} disabled={uploading} className={primaryButton}>
+                            <button data-write type="button" onClick={() => void handleUpload()} disabled={uploading} className={primaryButton}>
                                 {uploading ? t('verein.create.docs.uploading') : t('verein.create.docs.upload')}
                             </button>
                         )}
@@ -646,7 +647,7 @@ export default function ClubRegistrationWizard({
                         <button type="button" onClick={() => { setError(null); setStep(2); }} disabled={busy} className={secondaryButton}>
                             {t('verein.create.back')}
                         </button>
-                        <button type="button" onClick={() => void handleSubmit()} disabled={busy || !confirmed} className={primaryButton}>
+                        <button data-write type="button" onClick={() => void handleSubmit()} disabled={busy || !confirmed} className={primaryButton}>
                             {busy ? t('verein.create.saving') : t('verein.create.submit')}
                         </button>
                     </div>

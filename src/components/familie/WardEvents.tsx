@@ -36,14 +36,14 @@ function EventRow({ event, busy, onRespond, onClear }: { event: WardEvent; busy:
             {cancelled && event.cancelReason && <p className="mt-1 text-xs text-muted-foreground">{event.cancelReason}</p>}
             {!cancelled && event.canRespond && (
                 <div className="mt-2 flex flex-wrap gap-2">
-                    <button type="button" disabled={busy || event.response === 'angemeldet'} aria-pressed={event.response === 'angemeldet'} onClick={() => onRespond('angemeldet')} className={primaryButtonClass}>
+                    <button data-write type="button" disabled={busy || event.response === 'angemeldet'} aria-pressed={event.response === 'angemeldet'} onClick={() => onRespond('angemeldet')} className={primaryButtonClass}>
                         {t('familie.events.accept')}
                     </button>
-                    <button type="button" disabled={busy || event.response === 'abgesagt'} aria-pressed={event.response === 'abgesagt'} onClick={() => onRespond('abgesagt')} className={secondaryButtonClass}>
+                    <button data-write type="button" disabled={busy || event.response === 'abgesagt'} aria-pressed={event.response === 'abgesagt'} onClick={() => onRespond('abgesagt')} className={secondaryButtonClass}>
                         {t('familie.events.decline')}
                     </button>
                     {event.response && (
-                        <button type="button" disabled={busy} onClick={onClear} className="px-2 text-sm text-muted-foreground underline">
+                        <button data-write type="button" disabled={busy} onClick={onClear} className="px-2 text-sm text-muted-foreground underline">
                             {t('familie.events.clear')}
                         </button>
                     )}

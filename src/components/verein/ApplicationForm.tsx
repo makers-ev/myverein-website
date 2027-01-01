@@ -583,7 +583,7 @@ export default function ApplicationForm({ slug, mode, current, resume, registerF
                     (confirmDiscard ? (
                         <span className="flex flex-wrap items-center gap-2 text-xs text-foreground">
                             {t('forms.apply.discard.confirm')}
-                            <button type="button" disabled={discarding || submitting} onClick={() => void discard()} className="rounded-md bg-destructive-fill px-2.5 py-1 text-xs font-semibold text-white disabled:opacity-50">
+                            <button data-write type="button" disabled={discarding || submitting} onClick={() => void discard()} className="rounded-md bg-destructive-fill px-2.5 py-1 text-xs font-semibold text-white disabled:opacity-50">
                                 {t('forms.apply.discard.yes')}
                             </button>
                             <button type="button" disabled={discarding} onClick={() => setConfirmDiscard(false)} className="text-xs text-muted-foreground hover:text-foreground">

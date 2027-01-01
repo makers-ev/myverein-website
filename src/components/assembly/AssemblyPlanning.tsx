@@ -131,13 +131,14 @@ function AgendaEditor({ clubId, meetingId, canEdit }: { clubId: string; meetingI
                                 </div>
                                 {canEdit && !item.announced && (
                                     <div className="flex shrink-0 gap-1">
-                                        <button type="button" disabled={busy || i === 0} aria-label={t('assembly.agenda.up')} onClick={() => void run(() => apiFetch(`/meetings/${meetingId}/agenda-items/${item.id}?clubId=${clubId}`, { method: 'PATCH', body: { position: item.position - 1 } }))} className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted disabled:opacity-40">
+                                        <button data-write type="button" disabled={busy || i === 0} aria-label={t('assembly.agenda.up')} onClick={() => void run(() => apiFetch(`/meetings/${meetingId}/agenda-items/${item.id}?clubId=${clubId}`, { method: 'PATCH', body: { position: item.position - 1 } }))} className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted disabled:opacity-40">
                                             <ArrowUp className="h-4 w-4" aria-hidden />
                                         </button>
-                                        <button type="button" disabled={busy || i === items.length - 1} aria-label={t('assembly.agenda.down')} onClick={() => void run(() => apiFetch(`/meetings/${meetingId}/agenda-items/${item.id}?clubId=${clubId}`, { method: 'PATCH', body: { position: item.position + 1 } }))} className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted disabled:opacity-40">
+                                        <button data-write type="button" disabled={busy || i === items.length - 1} aria-label={t('assembly.agenda.down')} onClick={() => void run(() => apiFetch(`/meetings/${meetingId}/agenda-items/${item.id}?clubId=${clubId}`, { method: 'PATCH', body: { position: item.position + 1 } }))} className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted disabled:opacity-40">
                                             <ArrowDown className="h-4 w-4" aria-hidden />
                                         </button>
                                         <button
+                                            data-write
                                             type="button"
                                             disabled={busy}
                                             aria-label={`${t('assembly.agenda.delete')}: ${item.title}`}
@@ -324,7 +325,7 @@ function InvitationProof({ clubId, meetingId, invitation, canSensitive, onChange
                             </button>
                         )}
                         {postQueued > 0 && (
-                            <button type="button" disabled={busy} onClick={() => void markPosted()} className={secondaryBtn}>
+                            <button data-write type="button" disabled={busy} onClick={() => void markPosted()} className={secondaryBtn}>
                                 {t('assembly.invite.markPosted', { count: postQueued })}
                             </button>
                         )}
@@ -541,7 +542,7 @@ export default function AssemblyPlanning({ clubId, meetingId, status, canSensiti
                             {t('assembly.invite.sent')}
                         </p>
                     )}
-                    <button type="button" disabled={!canSend || sending} onClick={() => void send()} className={tooLate ? dangerBtn : primaryBtn}>
+                    <button data-write type="button" disabled={!canSend || sending} onClick={() => void send()} className={tooLate ? dangerBtn : primaryBtn}>
                         {t(preview.kind === 'nachtrag' ? 'assembly.invite.sendNachtrag' : tooLate ? 'assembly.invite.sendException' : 'assembly.invite.send')}
                     </button>
                 </div>

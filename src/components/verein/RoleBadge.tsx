@@ -10,6 +10,7 @@ export default function RoleBadge({ roleType, onRemove }: { roleType: string; on
             {roleLabel(t, roleType)}
             {onRemove && (
                 <button
+                    data-write
                     onClick={onRemove}
                     className="rounded-full text-primary-text/70 hover:text-destructive"
                     aria-label={t('verein.roles.remove')}

@@ -248,6 +248,7 @@ export default function MemberImportDialog({
                 </button>
                 {stale ? (
                     <button
+                        data-write
                         type="button"
                         onClick={() => csv && void dryRun(csv, overrides, defaultCategoryKey, true, baseColumns)}
                         disabled={busy || conflicts.length > 0 || headerClashes.length > 0}
@@ -256,7 +257,7 @@ export default function MemberImportDialog({
                         {t('verein.import.recheck')}
                     </button>
                 ) : (
-                    <button type="button" onClick={() => void commit()} disabled={busy || !report?.committable} className={`${primaryButtonClass} inline-flex items-center gap-1.5`}>
+                    <button data-write type="button" onClick={() => void commit()} disabled={busy || !report?.committable} className={`${primaryButtonClass} inline-flex items-center gap-1.5`}>
                         {phase === 'committing' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                         {t('verein.import.confirm', { count: report?.summary.ok ?? 0 })}
                     </button>
@@ -308,6 +309,7 @@ export default function MemberImportDialog({
                                 {t('verein.import.file')}
                             </label>
                             <input
+                                data-write
                                 ref={fileRef}
                                 id={fileId}
                                 type="file"
@@ -319,7 +321,7 @@ export default function MemberImportDialog({
                         </div>
                         {categoryField}
                         {csv && phase === 'pick' && (
-                            <button type="button" onClick={() => void dryRun(csv, overrides, defaultCategoryKey, false, baseColumns)} className={secondaryButtonClass}>
+                            <button data-write type="button" onClick={() => void dryRun(csv, overrides, defaultCategoryKey, false, baseColumns)} className={secondaryButtonClass}>
                                 {t('verein.import.recheck')}
                             </button>
                         )}

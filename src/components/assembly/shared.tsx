@@ -81,6 +81,7 @@ export function MemberPicker({ clubId, label, onPick, excludeIds = [], disabled 
                     {visible.map((m) => (
                         <li key={m.id}>
                             <button
+                                data-write
                                 type="button"
                                 onClick={() => {
                                     onPick({ id: m.id, name: m.name });

@@ -123,7 +123,7 @@ export default function PrivacySettingsPanel({ clubId, canManage }: { clubId: st
                     </label>
                 </div>
                 {canManage ? (
-                    <button type="button" disabled={busy || !dirty} onClick={() => void save()} className={primaryButtonClass}>
+                    <button data-write type="button" disabled={busy || !dirty} onClick={() => void save()} className={primaryButtonClass}>
                         {t('privacy.settings.save')}
                     </button>
                 ) : (

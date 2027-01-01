@@ -177,7 +177,7 @@ export default function HelperPlanPanel({ clubId, event, ownClubMemberId }: Prop
                                                     <li key={s.signupId} className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs ${s.mine ? 'bg-primary/15 font-semibold text-primary-text' : 'bg-muted text-foreground'}`}>
                                                         {s.displayName ?? t('helpers.someone')}
                                                         {plan.canManage && !locked && !s.mine && (
-                                                            <button type="button" disabled={busy !== null} aria-label={t('helpers.remove', { name: s.displayName ?? t('helpers.someone') })} onClick={() => void withdraw(shift, s.clubMemberId)} className="font-bold text-muted-foreground hover:text-foreground">
+                                                            <button data-write type="button" disabled={busy !== null} aria-label={t('helpers.remove', { name: s.displayName ?? t('helpers.someone') })} onClick={() => void withdraw(shift, s.clubMemberId)} className="font-bold text-muted-foreground hover:text-foreground">
                                                                 ×
                                                             </button>
                                                         )}
@@ -192,10 +192,10 @@ export default function HelperPlanPanel({ clubId, event, ownClubMemberId }: Prop
                                             <div key={w.id} className="flex flex-wrap items-center gap-2 rounded-lg bg-primary-soft px-3 py-2">
                                                 <ArrowLeftRight className="h-4 w-4 text-primary-text" aria-hidden />
                                                 <span className="text-foreground">{t('helpers.swap.toMe', { name: w.fromName ?? t('helpers.someone') })}</span>
-                                                <button type="button" disabled={busy !== null} onClick={() => void accept(w.id)} className={`${primaryBtn} !px-3 !py-1 text-xs`}>
+                                                <button data-write type="button" disabled={busy !== null} onClick={() => void accept(w.id)} className={`${primaryBtn} !px-3 !py-1 text-xs`}>
                                                     {t('helpers.swap.accept')}
                                                 </button>
-                                                <button type="button" disabled={busy !== null} onClick={() => void decline(w.id)} className={`${secondaryBtn} !px-3 !py-1 text-xs`}>
+                                                <button data-write type="button" disabled={busy !== null} onClick={() => void decline(w.id)} className={`${secondaryBtn} !px-3 !py-1 text-xs`}>
                                                     {t('helpers.swap.decline')}
                                                 </button>
                                             </div>
@@ -203,7 +203,7 @@ export default function HelperPlanPanel({ clubId, event, ownClubMemberId }: Prop
                                         {swaps.takeOver.map((w) => (
                                             <div key={w.id} className="flex flex-wrap items-center gap-2 rounded-lg bg-muted px-3 py-2">
                                                 <span className="text-foreground">{t('helpers.swap.open', { name: w.fromName ?? t('helpers.someone') })}</span>
-                                                <button type="button" disabled={busy !== null || locked} onClick={() => void accept(w.id)} className={`${primaryBtn} !px-3 !py-1 text-xs`}>
+                                                <button data-write type="button" disabled={busy !== null || locked} onClick={() => void accept(w.id)} className={`${primaryBtn} !px-3 !py-1 text-xs`}>
                                                     {t('helpers.swap.takeOver')}
                                                 </button>
                                             </div>
@@ -211,7 +211,7 @@ export default function HelperPlanPanel({ clubId, event, ownClubMemberId }: Prop
                                         {swaps.withdraw.map((w) => (
                                             <div key={w.id} className="flex flex-wrap items-center gap-2 rounded-lg bg-muted px-3 py-2">
                                                 <span className="text-foreground">{t(w.toClubMemberId ? 'helpers.swap.pendingTo' : 'helpers.swap.pendingOpen')}</span>
-                                                <button type="button" disabled={busy !== null} onClick={() => void retract(w.id)} className={`${secondaryBtn} !px-3 !py-1 text-xs`}>
+                                                <button data-write type="button" disabled={busy !== null} onClick={() => void retract(w.id)} className={`${secondaryBtn} !px-3 !py-1 text-xs`}>
                                                     {t('helpers.swap.withdraw')}
                                                 </button>
                                             </div>
@@ -221,12 +221,12 @@ export default function HelperPlanPanel({ clubId, event, ownClubMemberId }: Prop
                                             <div className="flex flex-wrap gap-2">
                                                 {onShift ? (
                                                     <>
-                                                        <button type="button" disabled={busy !== null} onClick={() => void withdraw(shift)} className={secondaryBtn}>
+                                                        <button data-write type="button" disabled={busy !== null} onClick={() => void withdraw(shift)} className={secondaryBtn}>
                                                             {forSelf ? t('helpers.withdraw') : t('helpers.withdraw.for', { name: actor.name })}
                                                         </button>
                                                         {canOfferSwap(shift, actingId) && (
                                                             <>
-                                                                <button type="button" disabled={busy !== null} onClick={() => void offer(shift)} className={secondaryBtn}>
+                                                                <button data-write type="button" disabled={busy !== null} onClick={() => void offer(shift)} className={secondaryBtn}>
                                                                     {t('helpers.offer')}
                                                                 </button>
                                                                 <button type="button" disabled={busy !== null} onClick={() => setSwapPickFor(swapPickFor === shift.id ? null : shift.id)} aria-expanded={swapPickFor === shift.id} className={secondaryBtn}>
@@ -236,7 +236,7 @@ export default function HelperPlanPanel({ clubId, event, ownClubMemberId }: Prop
                                                         )}
                                                     </>
                                                 ) : (
-                                                    <button type="button" disabled={busy !== null || shift.full} onClick={() => void signUp(shift)} className={primaryBtn}>
+                                                    <button data-write type="button" disabled={busy !== null || shift.full} onClick={() => void signUp(shift)} className={primaryBtn}>
                                                         {shift.full ? t('helpers.full') : forSelf ? t('helpers.signup') : t('helpers.signup.for', { name: actor.name })}
                                                     </button>
                                                 )}

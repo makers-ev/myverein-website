@@ -98,7 +98,7 @@ export default function MemberAccountSection({
                 <div className="mt-2 flex flex-wrap items-center gap-2">
                     <Chip tone="success">{t('verein.account.linked')}</Chip>
                     <p className="text-xs text-muted-foreground">{t('verein.account.linked.hint')}</p>
-                    <button type="button" onClick={() => openDialog('unlink')} className={`ml-auto ${secondaryButtonClass}`}>
+                    <button data-write type="button" onClick={() => openDialog('unlink')} className={`ml-auto ${secondaryButtonClass}`}>
                         <Link2Off className="h-4 w-4" aria-hidden="true" /> {t('verein.account.unlink')}
                     </button>
                 </div>
@@ -133,13 +133,13 @@ export default function MemberAccountSection({
                             {invite ? t('verein.account.invite.resend') : t('verein.account.invite')}
                         </button>
                         {invite && (invite.status === 'pending' || invite.status === 'expired') && (
-                            <button type="button" onClick={() => void resend()} disabled={resending} className={secondaryButtonClass}>
+                            <button data-write type="button" onClick={() => void resend()} disabled={resending} className={secondaryButtonClass}>
                                 <Mail className="h-4 w-4" aria-hidden="true" />
                                 {resending ? t('verein.account.invite.resending') : t('verein.account.invite.resendNow')}
                             </button>
                         )}
                         {invite && (
-                            <button type="button" onClick={() => openDialog('revoke')} className={secondaryButtonClass}>
+                            <button data-write type="button" onClick={() => openDialog('revoke')} className={secondaryButtonClass}>
                                 {t('verein.account.invite.revoke')}
                             </button>
                         )}
@@ -304,6 +304,7 @@ function RevokeDialog({ member, clubId, onClose, onDone }: { member: ClubMember;
                         {t('verein.roles.add.cancel')}
                     </button>
                     <button
+                        data-write
                         type="button"
                         onClick={() => void revoke()}
                         disabled={busy}
@@ -376,6 +377,7 @@ function UnlinkDialog({
                         {t('verein.roles.add.cancel')}
                     </button>
                     <button
+                        data-write
                         type="button"
                         onClick={() => void unlink()}
                         disabled={busy || (needsForce && !force)}

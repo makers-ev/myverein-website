@@ -13,6 +13,8 @@ export interface ConfirmOptions {
     danger?: boolean;
     /** Label of the cancel button; default "Abbrechen". */
     cancelLabel?: string;
+    /** Confirm does not write (discard unsaved changes, leave a form): stays usable while the club is read-only. */
+    nonWrite?: boolean;
 }
 
 /**
@@ -50,6 +52,7 @@ export function useConfirm(): { confirm: (options: ConfirmOptions) => Promise<bo
                         {options.cancelLabel ?? t('forms.confirm.cancel')}
                     </button>
                     <button
+                        data-write={options.nonWrite ? undefined : true}
                         type="button"
                         onClick={() => settle(true)}
                         className={`rounded-lg px-4 py-2 text-sm font-semibold ${options.danger ? 'bg-destructive-fill text-destructive-foreground' : 'bg-primary text-primary-foreground'}`}

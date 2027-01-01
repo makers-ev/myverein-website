@@ -283,7 +283,7 @@ export default function ExternalInvitationContent() {
                     {preview.emailMatches ? (
                         <>
                             <p className="mb-4 text-xs text-muted-foreground">{t('ext.accept.hint', { email: accountEmail })}</p>
-                            <button type="button" onClick={() => void accept()} disabled={accepting} className={buttonClass}>
+                            <button data-write type="button" onClick={() => void accept()} disabled={accepting} className={buttonClass}>
                                 {t('ext.accept.action')}
                             </button>
                         </>
@@ -299,7 +299,7 @@ export default function ExternalInvitationContent() {
                         <div role="alert" className="mt-4 w-full space-y-2 text-left text-sm">
                             <p className="text-destructive">{t(acceptError.textKey)}</p>
                             {acceptError.retry && (
-                                <button type="button" onClick={() => void accept()} disabled={accepting} className={secondaryClass}>
+                                <button data-write type="button" onClick={() => void accept()} disabled={accepting} className={secondaryClass}>
                                     {t('ext.accept.retry')}
                                 </button>
                             )}

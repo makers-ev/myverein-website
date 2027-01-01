@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const fetchMock = vi.fn();
 vi.mock('@/lib/auth-client', () => ({ authClient: { $fetch: (...args: unknown[]) => fetchMock(...args) }, backendUrl: 'http://backend.test' }));
 
-import { ApiError, apiFetch, cachePolicyFor, DPA_REQUIRED_EVENT, parseJsonPlain } from './api-client';
+import { ApiError, apiFetch, cachePolicyFor, DPA_REQUIRED_EVENT, isWriteLockExempt, parseJsonPlain, setWriteLock } from './api-client';
 
 beforeEach(() => fetchMock.mockReset());
 
@@ -129,5 +129,41 @@ describe('cache policy of personal-data routes', () => {
         expect(fetchMock.mock.calls[0]![1]).toMatchObject({ cache: 'no-store' });
         await apiFetch('/my-clubs');
         expect(fetchMock.mock.calls[1]![1]).not.toHaveProperty('cache');
+    });
+});
+
+describe('club write lock (deletion grace period)', () => {
+    it('knows the exempt endpoints; reads are always exempt', () => {
+        expect(isWriteLockExempt('GET', '/members?clubId=1')).toBe(true);
+        expect(isWriteLockExempt(undefined, '/members')).toBe(true);
+        expect(isWriteLockExempt('DELETE', '/clubs/c1/deletion')).toBe(true);
+        expect(isWriteLockExempt('POST', '/clubs/c1/archive-export')).toBe(true);
+        expect(isWriteLockExempt('POST', '/club-exit-requests?clubId=c1')).toBe(true);
+        expect(isWriteLockExempt('POST', '/club-members/me/erasure-request?clubId=c1')).toBe(true);
+        expect(isWriteLockExempt('POST', '/club-members/m1/data-export?clubId=c1')).toBe(true);
+        expect(isWriteLockExempt('PATCH', '/data-subject-requests/r1?clubId=c1')).toBe(true);
+        expect(isWriteLockExempt('PUT', '/notification-preferences')).toBe(true);
+        expect(isWriteLockExempt('POST', '/api/auth/sign-out')).toBe(true);
+        expect(isWriteLockExempt('POST', '/club-members?clubId=c1')).toBe(false);
+        expect(isWriteLockExempt('DELETE', '/documents/d1?clubId=c1')).toBe(false);
+    });
+
+    it('refuses a write without a network call, but lets reads and exempt writes through', async () => {
+        setWriteLock(true);
+        try {
+            const err = (await apiFetch('/club-members/m1?clubId=c1', { method: 'DELETE' }).catch((e: unknown) => e)) as ApiError;
+            expect(err).toBeInstanceOf(ApiError);
+            expect(err.status).toBe(403);
+            expect(err.code).toBe('CLUB_DELETION_PENDING');
+            expect(fetchMock).not.toHaveBeenCalled();
+            fetchMock.mockResolvedValue({ data: { ok: true }, error: null });
+            await expect(apiFetch('/club-members?clubId=c1')).resolves.toEqual({ ok: true });
+            await expect(apiFetch('/clubs/c1/deletion', { method: 'DELETE' })).resolves.toEqual({ ok: true });
+            expect(fetchMock).toHaveBeenCalledTimes(2);
+        } finally {
+            setWriteLock(false);
+        }
+        fetchMock.mockResolvedValue({ data: { ok: true }, error: null });
+        await expect(apiFetch('/club-members/m1', { method: 'DELETE' })).resolves.toEqual({ ok: true });
     });
 });

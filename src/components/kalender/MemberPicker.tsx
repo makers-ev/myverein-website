@@ -82,6 +82,7 @@ export default function MemberPicker({ clubId, label, exclude, onPick, disabled 
                         <li key={m.id} className="flex items-center justify-between gap-2 px-3 py-1.5 text-sm">
                             <span className="truncate text-foreground">{m.name}</span>
                             <button
+                                data-write
                                 type="button"
                                 disabled={disabled}
                                 onClick={() => {

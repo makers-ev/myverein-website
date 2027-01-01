@@ -125,12 +125,12 @@ function PurposeCard({ clubId, purpose, canManage, onChanged }: { clubId: string
                             {t('privacy.purpose.edit')}
                         </button>
                         {purpose.currentText && (
-                            <button type="button" disabled={busy} onClick={() => void patch({ active: !purpose.active })} className={secondaryButtonClass}>
+                            <button data-write type="button" disabled={busy} onClick={() => void patch({ active: !purpose.active })} className={secondaryButtonClass}>
                                 {t(purpose.active ? 'privacy.purpose.deactivate' : 'privacy.purpose.activate')}
                             </button>
                         )}
                         {!purpose.system && (
-                            <button type="button" disabled={busy} onClick={() => void patch({ archived: true })} className={secondaryButtonClass}>
+                            <button data-write type="button" disabled={busy} onClick={() => void patch({ archived: true })} className={secondaryButtonClass}>
                                 {t('privacy.purpose.archive')}
                             </button>
                         )}
@@ -138,7 +138,7 @@ function PurposeCard({ clubId, purpose, canManage, onChanged }: { clubId: string
                 </div>
             )}
             {canManage && archived && (
-                <button type="button" disabled={busy} onClick={() => void patch({ archived: false })} className={`mt-3 ${secondaryButtonClass}`}>
+                <button data-write type="button" disabled={busy} onClick={() => void patch({ archived: false })} className={`mt-3 ${secondaryButtonClass}`}>
                     {t('privacy.purpose.restore')}
                 </button>
             )}
@@ -224,7 +224,7 @@ export default function ConsentPurposesPanel({ clubId, canManage, onChanged }: {
             title={t('privacy.purposes.title')}
             action={
                 canManage && (
-                    <button type="button" onClick={() => setCreating(true)} className={primaryButtonClass}>
+                    <button data-write type="button" onClick={() => setCreating(true)} className={primaryButtonClass}>
                         {t('privacy.purpose.new')}
                     </button>
                 )

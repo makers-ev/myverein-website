@@ -79,7 +79,7 @@ export default function MemberNoticeStamp({ clubId, clubMemberId, canStamp }: { 
                 </p>
             )}
             {canStamp && status.currentVersion !== null && !status.upToDate && (
-                <button type="button" disabled={busy} onClick={() => void stamp()} className={secondaryButtonClass}>
+                <button data-write type="button" disabled={busy} onClick={() => void stamp()} className={secondaryButtonClass}>
                     {t('privacy.stamp.action', { version: status.currentVersion })}
                 </button>
             )}

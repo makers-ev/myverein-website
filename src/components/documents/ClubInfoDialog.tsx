@@ -123,7 +123,7 @@ export default function ClubInfoDialog({ clubId, slug, canWrite, existingSlugs =
                                 {t('docs.info.versions')}
                             </button>
                             {canWrite && (
-                                <button type="button" className={`${secondaryButtonClass} text-destructive`} onClick={() => void remove()}>
+                                <button data-write type="button" className={`${secondaryButtonClass} text-destructive`} onClick={() => void remove()}>
                                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                                     {t('docs.info.delete')}
                                 </button>
@@ -365,7 +365,7 @@ function VersionHistory({ clubId, detail, canWrite, onBack, onRestored }: { club
                     </p>
                     {open.contentMarkdown ? <Markdown source={open.contentMarkdown} className="mt-2" /> : <p className="mt-2 text-sm text-muted-foreground">{t('docs.info.version.noContent')}</p>}
                     {canWrite && !open.current && (
-                        <button type="button" className={`${primaryButtonClass} mt-3`} onClick={() => void restore(open.versionNo)}>
+                        <button data-write type="button" className={`${primaryButtonClass} mt-3`} onClick={() => void restore(open.versionNo)}>
                             {t('docs.info.restore')}
                         </button>
                     )}
@@ -389,7 +389,7 @@ function VersionHistory({ clubId, detail, canWrite, onBack, onRestored }: { club
                                     {t('docs.info.version.show')}
                                 </button>
                                 {canWrite && !v.current && (
-                                    <button type="button" className={secondaryButtonClass} onClick={() => void restore(v.versionNo)}>
+                                    <button data-write type="button" className={secondaryButtonClass} onClick={() => void restore(v.versionNo)}>
                                         {t('docs.info.restore')}
                                     </button>
                                 )}

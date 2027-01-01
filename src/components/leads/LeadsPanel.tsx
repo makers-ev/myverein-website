@@ -268,7 +268,7 @@ export default function LeadsPanel({ clubId, departments, canConvertMember }: { 
                                             extra={
                                                 <>
                                                     <span className="inline-flex min-h-11 items-center rounded-lg bg-muted px-3 text-sm font-bold text-foreground">{t('leads.waitlist.position', { n: l.position })}</span>
-                                                    <button type="button" onClick={() => void leaveWaitlist(l)} aria-label={`${t('leads.waitlist.leave')}: ${l.name}`} className={secondaryButtonClass}>
+                                                    <button data-write type="button" onClick={() => void leaveWaitlist(l)} aria-label={`${t('leads.waitlist.leave')}: ${l.name}`} className={secondaryButtonClass}>
                                                         {t('leads.waitlist.leave')}
                                                     </button>
                                                 </>

@@ -54,32 +54,32 @@ function CandidateRow({ clubId, election, candidate, canManage, ownId, busy, run
             </div>
             <div className="flex flex-wrap gap-2">
                 {(own || canManage) && (candidate.status === 'proposed' || candidate.status === 'declined' || candidate.status === 'withdrawn') && (
-                    <button type="button" disabled={busy} onClick={() => patch('willing')} className={`${secondaryBtn} !px-3 !py-1.5`}>
+                    <button data-write type="button" disabled={busy} onClick={() => patch('willing')} className={`${secondaryBtn} !px-3 !py-1.5`}>
                         {t('assembly.candidate.action.willing')}
                     </button>
                 )}
                 {(own || canManage) && candidate.status === 'proposed' && (
-                    <button type="button" disabled={busy} onClick={() => patch('declined')} className={`${secondaryBtn} !px-3 !py-1.5`}>
+                    <button data-write type="button" disabled={busy} onClick={() => patch('declined')} className={`${secondaryBtn} !px-3 !py-1.5`}>
                         {t('assembly.candidate.action.decline')}
                     </button>
                 )}
                 {(own || canManage) && candidate.status === 'willing' && (
-                    <button type="button" disabled={busy} onClick={() => patch('withdrawn')} className={`${secondaryBtn} !px-3 !py-1.5`}>
+                    <button data-write type="button" disabled={busy} onClick={() => patch('withdrawn')} className={`${secondaryBtn} !px-3 !py-1.5`}>
                         {t('assembly.candidate.action.withdraw')}
                     </button>
                 )}
                 {(own || canManage) && candidate.status === 'elected' && (
                     <>
-                        <button type="button" disabled={busy} onClick={() => accept(true)} className={`${primaryBtn} !px-3 !py-1.5`}>
+                        <button data-write type="button" disabled={busy} onClick={() => accept(true)} className={`${primaryBtn} !px-3 !py-1.5`}>
                             {t(own ? 'assembly.candidate.action.accept' : 'assembly.candidate.action.acceptFor')}
                         </button>
-                        <button type="button" disabled={busy} onClick={() => accept(false)} className={`${secondaryBtn} !px-3 !py-1.5`}>
+                        <button data-write type="button" disabled={busy} onClick={() => accept(false)} className={`${secondaryBtn} !px-3 !py-1.5`}>
                             {t('assembly.candidate.action.rejectOffice')}
                         </button>
                     </>
                 )}
                 {canManage && ['proposed', 'declined', 'withdrawn'].includes(candidate.status) && (
-                    <button type="button" disabled={busy} aria-label={`${t('assembly.candidate.action.remove')}: ${candidate.displayName ?? ''}`} onClick={() => run(() => apiFetch(`${base}?clubId=${clubId}`, { method: 'DELETE' }))} className={`${dangerBtn} !px-3 !py-1.5`}>
+                    <button data-write type="button" disabled={busy} aria-label={`${t('assembly.candidate.action.remove')}: ${candidate.displayName ?? ''}`} onClick={() => run(() => apiFetch(`${base}?clubId=${clubId}`, { method: 'DELETE' }))} className={`${dangerBtn} !px-3 !py-1.5`}>
                         {t('assembly.candidate.action.remove')}
                     </button>
                 )}
@@ -213,6 +213,7 @@ function ElectionDetail({ clubId, id, canManage, onBack }: { clubId: string; id:
                                 </p>
                             )}
                             <button
+                                data-write
                                 type="button"
                                 disabled={busy || !election.meetingId || selected.length === 0}
                                 onClick={() => void run(async () => { await apiFetch(`/elections/${election.id}/rounds?clubId=${clubId}`, { method: 'POST', body: { candidateIds: selected, secret } }); setSelected([]); })}
@@ -244,6 +245,7 @@ function ElectionDetail({ clubId, id, canManage, onBack }: { clubId: string; id:
                                 </fieldset>
                             )}
                             <button
+                                data-write
                                 type="button"
                                 disabled={busy || (lotIds !== null && (lotIds.length === 0 || lotNote.trim().length < 5))}
                                 onClick={async () => {

@@ -79,7 +79,7 @@ export default function ExitSection({
     const history = (requests ?? []).filter((r) => r.id !== active?.id);
 
     return (
-        <SectionCard title={t('verein.exit.title')}>
+        <div data-readonly-exempt=""><SectionCard title={t('verein.exit.title')}>
             {loadError ? (
                 <div role="alert" className="text-sm text-destructive">
                     {loadError}{' '}
@@ -202,7 +202,7 @@ export default function ExitSection({
                     }}
                 />
             )}
-        </SectionCard>
+        </SectionCard></div>
     );
 }
 
@@ -252,7 +252,7 @@ function CancelDialog({
 
     async function requestClose() {
         const touched = exitDialogTouched(desired, answers) || reason.trim() !== '';
-        if (touched && !(await confirm({ title: t('forms.confirm.discard.title'), body: t('verein.form.discard'), confirmLabel: t('forms.confirm.discard.confirm'), danger: true }))) return;
+        if (touched && !(await confirm({ title: t('forms.confirm.discard.title'), body: t('verein.form.discard'), confirmLabel: t('forms.confirm.discard.confirm'), nonWrite: true, danger: true }))) return;
         onClose();
     }
 

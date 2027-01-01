@@ -188,6 +188,7 @@ export default function ProfileModulesDialog({ clubId, canReadSensitive, onClose
                                                             )}
                                                         </div>
                                                         <button
+                                                            data-write
                                                             type="button"
                                                             onClick={() => void toggle(m)}
                                                             disabled={busyId !== null || block !== null}

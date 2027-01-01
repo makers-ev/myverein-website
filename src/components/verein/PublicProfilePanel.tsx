@@ -107,7 +107,7 @@ function ImageField({ label, id, clubId, url, onChange, onError }: { label: stri
                     // eslint-disable-next-line @next/next/no-img-element -- signed preview URL delivered by the media layer
                     <img src={url} alt={t('pcEditor.image.alt')} width={96} height={96} className="h-16 w-24 rounded-lg border border-hairline object-contain" referrerPolicy="no-referrer" />
                 )}
-                <input ref={input} id={id} type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(e) => void pick(e)} disabled={busy} />
+                <input data-write ref={input} id={id} type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(e) => void pick(e)} disabled={busy} />
                 <label htmlFor={id} className={`${UI_BTN_SECONDARY} cursor-pointer ${busy ? 'opacity-50' : ''}`}>
                     {t(busy ? 'pcEditor.image.busy' : url ? 'pcEditor.image.replace' : 'pcEditor.image.choose')}
                 </label>
@@ -173,7 +173,7 @@ function GalleryField({ clubId, keys, urls, onChange, onError }: { clubId: strin
             )}
             {keys.length < MAX_GALLERY_IMAGES && (
                 <>
-                    <input id="pce-gallery" type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(e) => void add(e)} disabled={busy} />
+                    <input data-write id="pce-gallery" type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(e) => void add(e)} disabled={busy} />
                     <label htmlFor="pce-gallery" className={`${UI_BTN_SECONDARY} cursor-pointer ${busy ? 'opacity-50' : ''}`}>
                         {t(busy ? 'pcEditor.image.busy' : 'pcEditor.gallery.add')}
                     </label>
@@ -459,11 +459,11 @@ export default function PublicProfilePanel({ clubId, clubName, departments, onDi
                         </label>
                     )}
                     <div className="flex flex-wrap items-center gap-3">
-                        <button type="button" disabled={!canPublish} onClick={() => void publish()} className={UI_BTN_SECONDARY}>
+                        <button data-write type="button" disabled={!canPublish} onClick={() => void publish()} className={UI_BTN_SECONDARY}>
                             {t(publishLabel)}
                         </button>
                         {data.publishedAt !== null && (
-                            <button type="button" disabled={busy} onClick={() => void unpublish()} className={UI_BTN_DANGER_OUTLINE}>
+                            <button data-write type="button" disabled={busy} onClick={() => void unpublish()} className={UI_BTN_DANGER_OUTLINE}>
                                 {t('pcEditor.unpublish')}
                             </button>
                         )}

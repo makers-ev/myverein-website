@@ -15,6 +15,10 @@ export interface ShellClub {
     roleTypes?: string[];
     /** Set while the platform has suspended the club (known before any club route answers 403). */
     suspension?: ClubSuspension | null;
+    /** The account's organisation role (`owner` for the club owner); absent for older backends. */
+    orgRole?: string;
+    /** ISO date the club is deleted on (Wave 18, grace period), `null`/absent when no deletion is announced. */
+    deletionScheduledFor?: string | null;
 }
 
 interface ActiveClubValue {
@@ -32,6 +36,10 @@ interface ActiveClubValue {
 
 function normalizeRoleTypes(value: unknown): string[] | undefined {
     return Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : undefined;
+}
+
+function normalizeScheduledFor(value: unknown): string | null {
+    return typeof value === 'string' && value.length > 0 ? value : null;
 }
 
 const Ctx = createContext<ActiveClubValue | null>(null);
@@ -61,7 +69,7 @@ export function ActiveClubProvider({ children }: { children: (key: number) => Re
         Promise.all([apiFetch<{ data: ShellClub[] }>('/my-clubs'), apiFetch<{ data: { wards: unknown[] }[] }>('/my-wards').catch(() => ({ data: [] as { wards: unknown[] }[] }))])
             .then(([c, w]) => {
                 if (cancelled) return;
-                setClubs(c.data.map((club) => ({ ...club, roleTypes: normalizeRoleTypes((club as { roleTypes?: unknown }).roleTypes), suspension: normalizeSuspension((club as { suspension?: unknown }).suspension) })));
+                setClubs(c.data.map((club) => ({ ...club, roleTypes: normalizeRoleTypes((club as { roleTypes?: unknown }).roleTypes), suspension: normalizeSuspension((club as { suspension?: unknown }).suspension), deletionScheduledFor: normalizeScheduledFor((club as { deletionScheduledFor?: unknown }).deletionScheduledFor) })));
                 setHasWards(w.data.some((x) => x.wards.length > 0));
                 setFailed(false);
             })

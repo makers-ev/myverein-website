@@ -78,7 +78,7 @@ export default function CustomFieldFormModal({
     }
 
     async function requestClose() {
-        if (dirty && !(await confirm({ title: t('forms.confirm.discard.title'), body: t('verein.form.discard'), confirmLabel: t('forms.confirm.discard.confirm'), danger: true }))) return;
+        if (dirty && !(await confirm({ title: t('forms.confirm.discard.title'), body: t('verein.form.discard'), confirmLabel: t('forms.confirm.discard.confirm'), nonWrite: true, danger: true }))) return;
         onClose();
     }
 
@@ -119,7 +119,7 @@ export default function CustomFieldFormModal({
                     <button type="button" onClick={() => void requestClose()} disabled={saving} className={secondaryButtonClass}>
                         {t('forms.editor.field.cancel')}
                     </button>
-                    <button type="button" onClick={() => void save()} disabled={saving} className={primaryButtonClass}>
+                    <button data-write type="button" onClick={() => void save()} disabled={saving} className={primaryButtonClass}>
                         {definition ? t('verein.profil.save') : t('forms.cf.create.submit')}
                     </button>
                 </div>

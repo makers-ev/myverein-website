@@ -161,7 +161,7 @@ export default function TimeTracking({ clubId, canTrack, canConfirm, canRates, o
                         ) : (
                             <div className="flex flex-wrap items-center gap-3">
                                 {run?.level !== 'stuck' && (
-                                    <button type="button" disabled={busy} onClick={() => void act(() => apiFetch(`/time-entries/clock-out?${q}`, { method: 'POST' }), clockOutErrorKey, (err) => eventErrorCode(err) === 'needs_end_time' && setEndingId(current.id))} className={`${primaryBtn} inline-flex items-center gap-1.5`}>
+                                    <button data-write type="button" disabled={busy} onClick={() => void act(() => apiFetch(`/time-entries/clock-out?${q}`, { method: 'POST' }), clockOutErrorKey, (err) => eventErrorCode(err) === 'needs_end_time' && setEndingId(current.id))} className={`${primaryBtn} inline-flex items-center gap-1.5`}>
                                         <Square className="h-4 w-4" aria-hidden />
                                         {t('time.clock.out')}
                                     </button>
@@ -172,7 +172,7 @@ export default function TimeTracking({ clubId, canTrack, canConfirm, canRates, o
                                         {t('time.end.open')}
                                     </button>
                                 )}
-                                <button type="button" disabled={busy} onClick={() => void discard(current)} className={`${secondaryBtn} inline-flex items-center gap-1.5`}>
+                                <button data-write type="button" disabled={busy} onClick={() => void discard(current)} className={`${secondaryBtn} inline-flex items-center gap-1.5`}>
                                     <Trash2 className="h-4 w-4" aria-hidden />
                                     {t('time.discard')}
                                 </button>
@@ -194,7 +194,7 @@ export default function TimeTracking({ clubId, canTrack, canConfirm, canRates, o
                                 ))}
                             </select>
                         </div>
-                        <button type="button" disabled={busy} onClick={() => void act(() => apiFetch(`/time-entries/clock-in?${q}`, { method: 'POST', body: clockEvent ? { eventId: clockEvent } : {} }))} className={`${primaryBtn} inline-flex items-center gap-1.5`}>
+                        <button data-write type="button" disabled={busy} onClick={() => void act(() => apiFetch(`/time-entries/clock-in?${q}`, { method: 'POST', body: clockEvent ? { eventId: clockEvent } : {} }))} className={`${primaryBtn} inline-flex items-center gap-1.5`}>
                             <Play className="h-4 w-4" aria-hidden />
                             {t('time.clock.in')}
                         </button>
@@ -212,7 +212,7 @@ export default function TimeTracking({ clubId, canTrack, canConfirm, canRates, o
                                 <span className="text-foreground">
                                     {new Date(s.startsAt).toLocaleDateString(language, { day: '2-digit', month: '2-digit' })} · {s.title}
                                 </span>
-                                <button type="button" disabled={busy} onClick={() => void act(() => apiFetch(`/time-entries/from-event?${q}`, { method: 'POST', body: { eventId: s.eventId } }))} className={`${secondaryBtn} !px-3 !py-1 text-xs`}>
+                                <button data-write type="button" disabled={busy} onClick={() => void act(() => apiFetch(`/time-entries/from-event?${q}`, { method: 'POST', body: { eventId: s.eventId } }))} className={`${secondaryBtn} !px-3 !py-1 text-xs`}>
                                     {t('time.suggestions.take')}
                                 </button>
                             </li>
@@ -347,10 +347,10 @@ export default function TimeTracking({ clubId, canTrack, canConfirm, canRates, o
                                             <div className="flex flex-wrap gap-1.5">
                                                 {canConfirm && e.status === 'offen' && !e.running && !own && (
                                                     <>
-                                                        <button type="button" disabled={busy} onClick={() => void act(() => apiFetch(`/time-entries/${e.id}/confirm?${q}`, { method: 'POST' }))} className={`${primaryBtn} !px-2.5 !py-1 text-xs`}>
+                                                        <button data-write type="button" disabled={busy} onClick={() => void act(() => apiFetch(`/time-entries/${e.id}/confirm?${q}`, { method: 'POST' }))} className={`${primaryBtn} !px-2.5 !py-1 text-xs`}>
                                                             {t('time.confirm')}
                                                         </button>
-                                                        <button type="button" disabled={busy} onClick={() => void rejectEntry(e)} className={`${secondaryBtn} !px-2.5 !py-1 text-xs`}>
+                                                        <button data-write type="button" disabled={busy} onClick={() => void rejectEntry(e)} className={`${secondaryBtn} !px-2.5 !py-1 text-xs`}>
                                                             {t('time.reject')}
                                                         </button>
                                                     </>
@@ -360,7 +360,7 @@ export default function TimeTracking({ clubId, canTrack, canConfirm, canRates, o
                                                         <button type="button" disabled={busy} aria-expanded={endingId === e.id} onClick={() => setEndingId(endingId === e.id ? null : e.id)} className={`${primaryBtn} min-h-[44px] !px-3 text-xs`}>
                                                             {t('time.close.open')}
                                                         </button>
-                                                        <button type="button" disabled={busy} onClick={() => void rejectEntry(e)} className={`${secondaryBtn} min-h-[44px] !px-3 text-xs`}>
+                                                        <button data-write type="button" disabled={busy} onClick={() => void rejectEntry(e)} className={`${secondaryBtn} min-h-[44px] !px-3 text-xs`}>
                                                             {t('time.reject')}
                                                         </button>
                                                     </>
@@ -371,7 +371,7 @@ export default function TimeTracking({ clubId, canTrack, canConfirm, canRates, o
                                                     </button>
                                                 )}
                                                 {own && e.status === 'offen' && (
-                                                    <button type="button" disabled={busy} onClick={() => void (e.running ? discard(e) : (async () => { if (await confirm({ title: t('time.delete'), body: t('time.delete.body'), confirmLabel: t('time.delete'), danger: true })) await act(() => apiFetch(`/time-entries/${e.id}?${q}`, { method: 'DELETE' })); })())} className={`${secondaryBtn} ${e.running ? 'min-h-[44px] !px-3' : '!px-2.5 !py-1'} text-xs`}>
+                                                    <button data-write type="button" disabled={busy} onClick={() => void (e.running ? discard(e) : (async () => { if (await confirm({ title: t('time.delete'), body: t('time.delete.body'), confirmLabel: t('time.delete'), danger: true })) await act(() => apiFetch(`/time-entries/${e.id}?${q}`, { method: 'DELETE' })); })())} className={`${secondaryBtn} ${e.running ? 'min-h-[44px] !px-3' : '!px-2.5 !py-1'} text-xs`}>
                                                         {e.running ? t('time.discard') : t('time.delete')}
                                                     </button>
                                                 )}
@@ -492,7 +492,7 @@ function RateCards({ clubId }: { clubId: string }) {
                                 <button type="button" disabled={busy} aria-label={`${t('time.rates.edit')}: ${cardTarget(c)}`} onClick={() => startEdit(c)} className={`${secondaryBtn} !px-3 !py-1 text-xs`}>
                                     {t('time.rates.edit')}
                                 </button>
-                                <button type="button" disabled={busy} aria-label={`${t('time.delete')}: ${cardTarget(c)}`} onClick={() => void remove(c)} className={`${secondaryBtn} !px-3 !py-1 text-xs`}>
+                                <button data-write type="button" disabled={busy} aria-label={`${t('time.delete')}: ${cardTarget(c)}`} onClick={() => void remove(c)} className={`${secondaryBtn} !px-3 !py-1 text-xs`}>
                                     {t('time.delete')}
                                 </button>
                             </span>

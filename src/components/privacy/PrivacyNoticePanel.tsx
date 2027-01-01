@@ -170,7 +170,7 @@ export default function PrivacyNoticePanel({ clubId, canManage }: { clubId: stri
                             </div>
                         )}
                         <div className="flex flex-wrap items-center gap-3">
-                            <button type="button" disabled={busy || !valid || !changed} onClick={() => void publish()} className={primaryButtonClass}>
+                            <button data-write type="button" disabled={busy || !valid || !changed} onClick={() => void publish()} className={primaryButtonClass}>
                                 {t('privacy.notice.publish', { version: (current?.version ?? 0) + 1 })}
                             </button>
                             <span className="text-xs text-muted-foreground">{t('privacy.notice.publishHint')}</span>

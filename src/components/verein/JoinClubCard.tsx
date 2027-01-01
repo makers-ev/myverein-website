@@ -383,7 +383,7 @@ export default function JoinClubCard({ onRefresh, className = 'mt-6', suggestedS
                                             {withdrawId === s.id ? (
                                                 <div className="flex flex-wrap items-center gap-2 text-xs text-foreground">
                                                     {t('forms.apply.withdraw.confirm')}
-                                                    <button type="button" disabled={withdrawBusy} onClick={() => void withdraw(s.id)} className="rounded-md bg-destructive-fill px-2.5 py-1 text-xs font-semibold text-white disabled:opacity-50">
+                                                    <button data-write type="button" disabled={withdrawBusy} onClick={() => void withdraw(s.id)} className="rounded-md bg-destructive-fill px-2.5 py-1 text-xs font-semibold text-white disabled:opacity-50">
                                                         {t('forms.apply.withdraw.yes')}
                                                     </button>
                                                     <button type="button" disabled={withdrawBusy} onClick={() => setWithdrawId(null)} className="text-xs text-muted-foreground hover:text-foreground">
@@ -391,7 +391,7 @@ export default function JoinClubCard({ onRefresh, className = 'mt-6', suggestedS
                                                     </button>
                                                 </div>
                                             ) : (
-                                                <button type="button" onClick={() => setWithdrawId(s.id)} className={secondaryButtonClass}>
+                                                <button data-write type="button" onClick={() => setWithdrawId(s.id)} className={secondaryButtonClass}>
                                                     {t('forms.apply.withdraw')}
                                                 </button>
                                             )}

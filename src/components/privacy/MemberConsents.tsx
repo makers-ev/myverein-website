@@ -140,10 +140,10 @@ export default function MemberConsents({
                         {c.confirmation?.pending && <p className="mt-1 text-xs text-muted-foreground">{t('privacy.member.confirmHint')}</p>}
                         {canDecide && (
                             <div className="mt-3 flex flex-wrap gap-2">
-                                <button type="button" disabled={busyId === c.purposeId || (c.state === 'granted' && !c.outdated && !c.confirmation?.pending)} onClick={() => void decide(c, true)} className={primaryButtonClass}>
+                                <button data-write type="button" disabled={busyId === c.purposeId || (c.state === 'granted' && !c.outdated && !c.confirmation?.pending)} onClick={() => void decide(c, true)} className={primaryButtonClass}>
                                     {t(c.confirmation?.pending ? 'privacy.member.confirmAction' : 'privacy.member.grant')}
                                 </button>
-                                <button type="button" disabled={busyId === c.purposeId || c.state === 'revoked'} onClick={() => void decide(c, false)} className={secondaryButtonClass}>
+                                <button data-write type="button" disabled={busyId === c.purposeId || c.state === 'revoked'} onClick={() => void decide(c, false)} className={secondaryButtonClass}>
                                     {t(c.state === 'granted' ? 'privacy.member.revoke' : 'privacy.member.decline')}
                                 </button>
                             </div>
@@ -164,10 +164,10 @@ export default function MemberConsents({
                                         </label>
                                     </div>
                                     <div className="flex flex-wrap gap-2">
-                                        <button type="button" onClick={() => submitProof(c, true)} className={primaryButtonClass}>
+                                        <button data-write type="button" onClick={() => submitProof(c, true)} className={primaryButtonClass}>
                                             {t('privacy.proof.grant')}
                                         </button>
-                                        <button type="button" onClick={() => submitProof(c, false)} className={secondaryButtonClass}>
+                                        <button data-write type="button" onClick={() => submitProof(c, false)} className={secondaryButtonClass}>
                                             {t('privacy.proof.decline')}
                                         </button>
                                         <button type="button" onClick={() => setProofFor(null)} className="text-sm text-muted-foreground hover:text-foreground">
